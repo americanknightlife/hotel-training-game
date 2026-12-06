@@ -1,0 +1,425 @@
+{
+  "id": "ch6-pnl",
+  "title": "Sales & The P&L",
+  "department": "Commercial · Profit & Loss",
+  "completion": "Trainer sign-off: Commercial. You can read the statement, find the story in the variance, and price a room with the whole profit in mind.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 8 · Reservations & Sales",
+      "title": "The truth page",
+      "text": [
+        "The reservations office smells like coffee and printer toner. On the wall: one printed page, framed like art, that everyone in this room can recite.",
+        "It's the [[p&l]] — the Profit and Loss statement. Revenue at the top, expenses in the middle, <b>Gross Operating Profit</b> at the bottom. \"Every decision we make,\" your new trainer says, \"eventually lands on this page.\"",
+        "You've spent weeks making guests happy. Now you'll learn what a happy guest is <i>worth</i> — and what it costs to deliver."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Start at the top — show me how a room night becomes a line on this page.\"",
+          "correct": true,
+          "feedback": "<b>The right way in.</b> A guest pays $181 → that's rooms revenue → minus the cost to serve them → contribution. Follow one room night all the way down and the whole page stops being abstract.",
+          "effects": { "xp": 40, "budget": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Is this page why the hotel watches labour costs?\"",
+          "feedback": "<b>Partly — and keep that instinct.</b> Labour is the largest controllable expense, which is why every hour you save on the floor shows up here. But revenue matters just as much: an empty room has a cost and no revenue at all.",
+          "effects": { "xp": 25, "budget": 2, "team": -1 }
+        },
+        {
+          "label": "\"I'm a people person, not a numbers person.\"",
+          "feedback": "Then think of this page as a story about people: who came, what they paid, what it took to serve them. Managers who say \"numbers aren't for me\" stop being managers very quickly.",
+          "effects": { "xp": 10, "budget": -3 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Reading the statement",
+      "title": "Your month, on one page",
+      "prompt": "February closes tomorrow. Here's the draft — study it, then answer: <b>which line would you defend first in the budget meeting?</b>",
+      "screen": {
+        "app": "FinanceSuite — P&L",
+        "theme": "light",
+        "crumb": "Statements › Monthly › February",
+        "tabs": ["P&L", "Budget vs Actual", "Department Detail"],
+        "active": "P&L",
+        "fields": [
+          { "l": "Rooms available", "v": "7,504 (268 × 28)" },
+          { "l": "Rooms sold", "v": "5,928 (79%)" }
+        ],
+        "table": {
+          "cols": ["Line", "February"],
+          "rows": [
+            ["Rooms revenue", "$1,072,968"],
+            ["F&B revenue", "$318,400"],
+            ["Other revenue (spa, parking)", "$96,200"],
+            ["Total revenue", "$1,487,568"],
+            ["Labour", "$482,500"],
+            ["Utilities & maintenance", "$134,000"],
+            ["OTA commissions", "$76,400"],
+            ["Supplies & amenities", "$112,000"],
+            ["Marketing", "$59,500"],
+            ["Gross Operating Profit", "$623,168"]
+          ]
+        },
+        "note": "GOP margin: <b>41.9%</b>. Rooms revenue per available room: <b>$143</b>."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Rooms revenue — it's 72% of everything the hotel earns; protect the engine first.",
+          "correct": true,
+          "feedback": "<b>Rooms is the core.</b> A hotel can survive a poor lunch service; it cannot survive a room that never sells. Note the two ratios your trainer pointed at: 72% of revenue from rooms, and $143 earned per room available whether it sold or not.",
+          "effects": { "xp": 45, "budget": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Marketing — it's the smallest line, so cut it and profit rises immediately.",
+          "correct": false,
+          "feedback": "The cheapest-looking line is often the feeder for the biggest one. Cut marketing in a soft month and next month's [[pickup]] dries up — you'd trade $59,500 of spend for a six-figure revenue hole.",
+          "effects": { "xp": 15, "budget": -5 }
+        },
+        {
+          "label": "Labour — it's the biggest expense, so it's obviously the problem.",
+          "correct": false,
+          "feedback": "Biggest ≠ worst. Labour at 32% of revenue is healthy for full service. The question isn't the size of a line — it's whether it's <i>on plan</i> and whether it's buying you something.",
+          "effects": { "xp": 15, "budget": -2, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "The two numbers",
+      "title": "ADR",
+      "prompt": "February: rooms revenue <b>$1,072,968</b>, rooms sold <b>5,928</b>. What is the ADR?",
+      "options": [
+        { "label": "$181.00", "correct": true },
+        { "label": "$143.00" },
+        { "label": "$178.00" },
+        { "label": "$79.00" }
+      ],
+      "answer": 0,
+      "explain": "<b>ADR = rooms revenue ÷ rooms sold = $181.</b> It answers: what did we get, on average, for each room we actually sold? ($143 is the RevPAR — next question. $79 is occupancy's percentage mistaken for dollars.)",
+      "effects": { "xp": 35, "budget": 3 }
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "The two numbers",
+      "title": "RevPAR",
+      "prompt": "Same month: <b>$1,072,968</b> revenue across <b>7,504</b> available room-nights. What is the RevPAR?",
+      "options": [
+        { "label": "$143.00", "correct": true },
+        { "label": "$181.00" },
+        { "label": "$1,073.00" },
+        { "label": "$157.00" }
+      ],
+      "answer": 0,
+      "explain": "<b>RevPAR = revenue ÷ available rooms = $143</b> — or ADR × occupancy ($181 × 79%). This is the number that punishes empty rooms: it counts every room you <i>could</i> have sold. Two hotels can share an ADR and be worlds apart in RevPAR.",
+      "effects": { "xp": 35, "budget": 3 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Pricing · Slow Tuesday",
+      "title": "42% occupancy, no events",
+      "text": [
+        "Next Tuesday: forecast is 113 arrivals against 268 rooms — 42% occupancy. No [[forecast]] events, no groups. Last Tuesday did 51% at an ADR of $165.",
+        "Your trainer slides two options across the desk: hold the $189 flexible rate, or drop to a $149 promotion to chase volume."
+      ],
+      "choices": [
+        {
+          "k": "Best",
+          "label": "Hold the rate — discount only if [[pickup]] for the date stays behind pace after Thursday.",
+          "correct": true,
+          "feedback": "<b>Discounting is a lever, not a reflex.</b> A 21% cut to win marginal guests usually loses money: you'd need far more than 21% extra rooms to break even, and you'd reset the rate the rest of the week is built on. Watch [[pace]] first; cut only with a trigger and an end date.",
+          "effects": { "xp": 50, "budget": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Drop to $149 now — a full hotel at a lower rate beats an empty one.",
+          "correct": false,
+          "feedback": "\"Always be full\" is the most expensive belief in hotels. At $149 you'd need 27% more occupied rooms just to match the revenue — and you'd still pay the same per-guest cost to serve them.",
+          "effects": { "xp": 15, "budget": -6 }
+        },
+        {
+          "label": "Hold the rate but stop selling the date on the OTAs.",
+          "correct": false,
+          "feedback": "Closing distribution kills your last source of demand while the date is still soft. If the date is weak, you <i>need</i> every channel open — the fix is price and value, not hiding the inventory.",
+          "effects": { "xp": 15, "budget": -4 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Pricing · Festival weekend",
+      "title": "The city is full",
+      "text": [
+        "The music festival lands Saturday: citywide 96% forecast, and you're already at 88% with three weeks to go. Walk-in demand will be enormous.",
+        "Your rate sits at $249. A colleague suggests $349 — \"they'll pay it, everyone's charging it.\""
+      ],
+      "choices": [
+        {
+          "k": "Best",
+          "label": "Raise to $299 with a festival package (late checkout + breakfast), and hold $249 for returning guests.",
+          "correct": true,
+          "feedback": "<b>Raise with the market, add value with it.</b> Price is what the market supports; a package justifies the jump and protects you from \"gouging\" headlines. Loyalty rates keep your regulars from feeling punished for their loyalty.",
+          "effects": { "xp": 50, "budget": 7, "guest": -1 },
+          "tone": "good"
+        },
+        {
+          "label": "Go to $349 — demand is demand, and the board wants maximum revenue.",
+          "correct": false,
+          "feedback": "Maximum rate, maximum exposure. Citywide gouging complaints trend on social media every festival season, and rate parity means your regulars see it too. Push the market, don't break it.",
+          "effects": { "xp": 20, "budget": 4, "guest": -7 }
+        },
+        {
+          "label": "Stay at $249 — you'll sell out anyway, so why risk it?",
+          "correct": false,
+          "feedback": "Selling out at the wrong price is still leaving money on the table — that's 88% pre-sold with a city full of desperate walk-ins. Revenue management exists for exactly this Saturday.",
+          "effects": { "xp": 20, "budget": -6 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Channels",
+      "title": "The commission arithmetic",
+      "prompt": "Two bookings, same room, same night. <b>Which one leaves more money in the hotel?</b>",
+      "screen": {
+        "app": "RevenueDesk — Channel Mix",
+        "theme": "light",
+        "crumb": "Channels › Net contribution",
+        "tabs": ["Rates", "Channel Mix", "Net Contribution"],
+        "active": "Net Contribution",
+        "table": {
+          "cols": ["Channel", "Rate", "Cost", "Nets"],
+          "rows": [
+            ["OTA (18% commission)", "$189.00", "−$34.02", "$154.98"],
+            ["Direct website ($10 card + $4 loyalty)", "$179.00", "−$14.00", "$165.00"],
+            ["Walk-in desk", "$189.00", "−$0.00", "$189.00"],
+            ["Corporate negotiated", "$156.00", "−$0.00", "$156.00"]
+          ]
+        },
+        "note": "The OTA guest pays <b>more</b> and nets the hotel <b>less</b> than the direct guest at a lower rate."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Push direct at $179 — a lower rate that nets $10 more, and you own the guest relationship.",
+          "correct": true,
+          "feedback": "<b>Net, not headline.</b> The direct guest nets more <i>and</i> returns to your own database for next time, at zero [[commission]]. Note the real lesson: you can be $10 cheaper and still win — which is exactly why rate parity rules exist to stop you.",
+          "effects": { "xp": 50, "budget": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Push the OTA at $189 — it's the higher headline rate.",
+          "correct": false,
+          "feedback": "$189 minus 18% is $154.98 — the OTA guest pays more and gives you less. Headline rates are vanity; net contribution is sanity.",
+          "effects": { "xp": 15, "budget": -5 }
+        },
+        {
+          "label": "Push corporate — same as OTA money, but steadier business.",
+          "correct": false,
+          "feedback": "Corporate at $156 nets less than both, though reliability has value. For a single room night, direct wins; corporate earns its place through volume and shoulder-night fill, not one booking.",
+          "effects": { "xp": 15, "budget": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Upselling",
+      "title": "The suite at the desk",
+      "text": [
+        "A couple checking in to a standard king asks about the suite above the lounge. It's vacant tonight, priced $120 above their rate. You could sell it — or upgrade them free because it's quiet and you like the cut of them.",
+        "The P&L is watching. So is the guest."
+      ],
+      "choices": [
+        {
+          "k": "Best",
+          "label": "\"The suite is $120 more tonight — but I can do it for $60, and I'll include breakfast for two.\"",
+          "correct": true,
+          "feedback": "<b>[[upsell]] done properly:</b> a real offer of real value at a real discount. They get a bargain they can compare, you get $60 of pure contribution, and nobody feels played. Free upgrades train guests to expect them.",
+          "effects": { "xp": 50, "budget": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Upgrade them free — goodwill, and the suite would sit empty anyway.",
+          "correct": false,
+          "feedback": "An empty suite costs almost nothing to hold — which is exactly why it's worth $60 to somebody. Free upgrades also spoil the guests who paid full price in the lobby behind them.",
+          "effects": { "xp": 20, "guest": 3, "budget": -6 }
+        },
+        {
+          "label": "Quote full price $120 — the rate is the rate.",
+          "correct": false,
+          "feedback": "Correct number, cold delivery. A $120 jump quoted flat at 21:00 reads as a wall; the $60 offer with breakfast reads as an opportunity. Same product, different conversation.",
+          "effects": { "xp": 15, "guest": -3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Groups",
+      "title": "The 40-room block",
+      "text": [
+        "A conference wants 40 rooms × 3 nights in April at $149 — 22% off your $191 forecast rate — plus a banquet worth $24,000 at 30% margin.",
+        "April is pacing 8% behind. The release date is Friday."
+      ],
+      "choices": [
+        {
+          "k": "Best",
+          "label": "Accept: rooms fill soft dates, and the banquet margin more than covers the discount.",
+          "correct": true,
+          "feedback": "<b>Judge the whole package, not the room rate.</b> $149 on otherwise-soft nights beats 42% occupancy, and $7,200 of banquet contribution sweetens it. The condition: attrition clauses so a shrinking block still pays.",
+          "effects": { "xp": 50, "budget": 7 },
+          "tone": "good"
+        },
+        {
+          "label": "Decline — the rate is below your forecast and groups are complicated.",
+          "correct": false,
+          "feedback": "April was pacing behind. Declining guaranteed revenue to protect a rate that wasn't filling anyway is how a soft month gets softer — and the banquet walks to your competitor.",
+          "effects": { "xp": 15, "budget": -7 }
+        },
+        {
+          "label": "Accept but counter at $179 with no banquet discount.",
+          "correct": false,
+          "feedback": "Counter too hard and the whole package leaves: groups compare hotels in minutes, and your [[pace]] line was already red. Negotiate from weakness carefully — hold the banquet, concede the room.",
+          "effects": { "xp": 20, "budget": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Labour",
+      "title": "The 34.6%",
+      "text": [
+        "The GM's dashboard blinks: labour is running 34.6% of revenue against a 32% plan. On the same screen: guest satisfaction at 91 (target 90) and two housekeepers short next week.",
+        "\"Something has to give by Friday,\" your trainer says. \"What gives?\""
+      ],
+      "choices": [
+        {
+          "k": "Best",
+          "label": "Freeze agency spend and overtime on low-impact shifts, keep floor coverage — and say why out loud to the team.",
+          "correct": true,
+          "feedback": "<b>Cut fat, not muscle.</b> Overtime on quiet shifts and premium agency cover are the flexible dollars; room inspection and turndown are not. Telling the team <i>what</i> you cut — and that you protected theirs — is what keeps morale intact during a squeeze.",
+          "effects": { "xp": 50, "budget": 6, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Cut two hours a day from housekeeping — the biggest labour line.",
+          "correct": false,
+          "feedback": "Two hours is one fewer inspection or two more shortcuts per attendant. You'd buy ~0.3% of labour percentage with a visible drop in room quality — the [[variance]] closes as the satisfaction score opens.",
+          "effects": { "xp": 15, "budget": 3, "guest": -8, "team": -6 }
+        },
+        {
+          "label": "Do nothing until the GM raises it with you.",
+          "correct": false,
+          "feedback": "Managers who wait to be told get told by someone else — usually publicly. Bringing a plan to the number is what the dashboard exists to provoke.",
+          "effects": { "xp": 10, "budget": -4 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Budget vs actual",
+      "title": "The variance meeting",
+      "prompt": "March closes. The GM asks one question: <b>\"Where did the month actually go wrong?\"</b> Give her the two lines that tell the story.",
+      "screen": {
+        "app": "FinanceSuite — Budget vs Actual",
+        "theme": "light",
+        "crumb": "Statements › Budget vs Actual › March",
+        "tabs": ["P&L", "Budget vs Actual", "Department Detail"],
+        "active": "Budget vs Actual",
+        "table": {
+          "cols": ["Line", "Budget", "Actual", "Var"],
+          "rows": [
+            ["Rooms revenue", "$1,050,000", "$1,072,968", "+$22,968"],
+            ["ADR", "$178.00", "$181.00", "+$3.00"],
+            ["Occupancy", "80%", "79%", "−1 pt"],
+            ["F&B revenue", "$340,000", "$318,400", "−$21,600"],
+            ["Labour", "$455,000", "$482,500", "+$27,500"],
+            ["OTA commissions", "$62,000", "$76,400", "+$14,400"]
+          ]
+        },
+        "note": "Rooms beat plan on rate. Everything around them slipped."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "F&B shortfall and labour overspend — rooms won, but the hotel around them underperformed.",
+          "correct": true,
+          "feedback": "<b>The full story:</b> rooms beat plan by $23k on rate, yet F&B missed by $22k and labour overspent by $27.5k — the property worked harder around a winning rooms department. And commissions up $14.4k on 1 point <i>less</i> occupancy means the mix shifted to OTAs: more expensive bookings, fewer direct ones.",
+          "effects": { "xp": 55, "budget": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Occupancy missed by a point — that's the whole problem.",
+          "correct": false,
+          "feedback": "One point of occupancy at higher ADR is a rounding error compared with $27.5k of overspend. Variance analysis is about materiality: find the dollars first.",
+          "effects": { "xp": 15, "budget": -3 }
+        },
+        {
+          "label": "Rooms revenue beat budget — everything's fine.",
+          "correct": false,
+          "feedback": "One department green doesn't make a month. The GM's question was where it <i>went wrong</i> — and $63.5k of combined F&B, labour, and commission misses is the answer.",
+          "effects": { "xp": 15, "budget": -5 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Friday gate",
+      "title": "The week's three numbers",
+      "prompt": "Before you leave for the weekend, your trainer pulls the dashboard: \"Your week as a commercial desk ends on three numbers. Did you hold them all?\"",
+      "checks": [
+        { "meter": "budget", "min": 65, "label": "Budget — rate and mix discipline" },
+        { "meter": "guest", "min": 65, "label": "Guest — nobody sold an unhappy stay" },
+        { "meter": "team", "min": 65, "label": "Team — no one was squeezed to hit the number" }
+      ],
+      "passText": "<b>All three held.</b> That's the whole job in one sentence: make money without buying it with guests or staff. This is the tightrope you'll walk as a property manager.",
+      "failText": "<b>One of the three slipped.</b> Look at which — a number crushed to hit another number isn't a result, it's a debt your successor pays next month.",
+      "passEffects": { "xp": 70, "budget": 4 },
+      "failEffects": { "xp": 20, "team": -2 },
+      "cta": "Check the dashboard"
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Week 8 · Debrief",
+      "title": "Why you'll read this page forever",
+      "text": [
+        "\"New GMs skim the [[p&l]],\" your trainer says. \"Great ones read it like a newspaper — the headline, the story, the byline.\"",
+        "You now know the shapes: [[adr]] and [[revpar]] as the pulse, [[variance]] as the plot twist, labour and [[commission]] as the recurring characters.",
+        "Next week you're covering the [[pre-shift]] as a supervisor — because someone has to turn all of this into a plan for eighty people by 07:00."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Can I get tomorrow's pickup report before I leave? I want to see if Tuesday moved.\"",
+          "correct": true,
+          "feedback": "<b>The habit that makes managers.</b> Asking for the next data point unprompted — twice now you've done it. That's the difference between reading numbers and thinking in them.",
+          "effects": { "xp": 50, "budget": 4, "team": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Good week. I'll see you Monday.\"",
+          "effects": { "xp": 25 },
+          "feedback": "Solid. Add one curiosity habit and you'll be reading variance reports before they're printed."
+        },
+        {
+          "label": "\"I'm glad that's over — back to real work with people.\"",
+          "effects": { "xp": 15, "budget": -3, "team": -2 },
+          "feedback": "Careful — this <i>is</i> work with people: every dollar on that page pays somebody's wage and funds somebody's room. Numbers and hospitality are the same story told twice."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Commercial — signed off",
+      "text": [
+        "You can now open a [[p&l]] and find the story: what earned, what leaked, and what to do about it by Monday.",
+        "Priced a slow Tuesday, defended a festival rate, done the commission arithmetic, upsold with integrity, and read a variance like a detective.",
+        "Next: the supervisor's chair — rosters, coaching, and the art of getting eighty people to execute your plan before breakfast."
+      ]
+    }
+  ]
+}

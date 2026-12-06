@@ -349,6 +349,7 @@
     if (s.type === 'narrative' || s.type === 'quiz' || s.type === 'pms') renderText(host, s, i);
     else if (s.type === 'timer') renderTimer(host, s, i);
     else if (s.type === 'checklist' || s.type === 'folio') renderChecklist(host, s, i);
+    else if (s.type === 'target') renderTarget(host, s, i);
     else renderText(host, s, i); // fallback
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -357,7 +358,7 @@
   /* ----- fake PMS screen mock ----- */
   function screenBlock(sc) {
     if (!sc) return '';
-    var html = '<div class="pms">';
+    var html = '<div class="pms' + (sc.theme === 'light' ? ' light' : '') + '">';
     html += '<div class="pms-bar"><span class="pms-dot"></span><b>' + esc(sc.app || 'HorizonPMS') + '</b>' +
       '<span class="pms-crumb">' + esc(sc.crumb || '') + '</span></div>';
     if (sc.tabs && sc.tabs.length) {
@@ -619,6 +620,41 @@
         if (detail.length) msg += '<br><span class="muted">' + esc(detail.join(' · ')) + '</span>';
       }
 
+      showFeedback(host, pass ? 'good' : 'bad', msg,
+        pass ? s.passEffects : s.failEffects,
+        'Continue', function () { goTo(i + 1); });
+    };
+  }
+
+  /* ----- target: dynamic verdict against the three meters ----- */
+  function renderTarget(host, s, i) {
+    var labels = { guest: 'Guest', team: 'Team', budget: 'Budget' };
+    var checks = (s.checks || []).map(function (c) {
+      var value = state[c.meter] || 0;
+      return { label: c.label || labels[c.meter] || c.meter, value: value, min: c.min, pass: value >= c.min };
+    });
+    var pass = checks.length > 0 && checks.every(function (c) { return c.pass; });
+
+    var html = textBlock(s);
+    html += '<div class="target-grid">';
+    checks.forEach(function (c) {
+      html += '<div class="target-item ' + (c.pass ? 'ok' : 'no') + '">' +
+        '<b>' + (c.pass ? '✓' : '✗') + '</b>' +
+        '<span>' + esc(c.label) + '<br><small>' + c.value + ' / needs ' + c.min + '</small></span></div>';
+    });
+    html += '</div>';
+    html += '<div id="fbSlot"></div>' + deltaChips();
+    html += '<div class="btn-stack"><button class="btn brass" id="nextBtn">' + (s.cta || 'See the verdict') + '</button></div>';
+    host.innerHTML = html;
+
+    var revealed = false;
+    host.querySelector('#nextBtn').onclick = function () {
+      if (revealed) { goTo(i + 1); return; }
+      revealed = true;
+      this.style.display = 'none'; // showFeedback injects its own Continue
+      var msg = pass
+        ? richH(s.passText || '<b>Target met.</b> All three numbers held.')
+        : richH(s.failText || '<b>Target missed.</b> One of the numbers slipped — study what happened.');
       showFeedback(host, pass ? 'good' : 'bad', msg,
         pass ? s.passEffects : s.failEffects,
         'Continue', function () { goTo(i + 1); });

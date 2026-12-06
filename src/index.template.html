@@ -267,6 +267,37 @@
   .folio-total b { font-size: 17px; color: var(--brass-soft); font-variant-numeric: tabular-nums; }
   .folio-total.posted b { color: #fff; }
 
+  /* ---------- PMS light theme (printed statements) ---------- */
+  .pms.light { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+  .pms.light .pms-bar { background: var(--navy); }
+  .pms.light .pms-tabs { background: #eef1f7; }
+  .pms.light .pms-tabs span { color: var(--ink-soft); }
+  .pms.light .pms-tabs span.on { background: #fff; color: var(--navy); box-shadow: 0 -1px 0 var(--line); }
+  .pms.light .pms-body { background: #fff; color: var(--ink); }
+  .pms.light .pf b { color: var(--ink-soft); }
+  .pms.light .pf span { color: var(--navy); font-weight: 600; }
+  .pms.light .pms-table th { color: var(--ink-soft); border-bottom-color: var(--line); }
+  .pms.light .pms-table td { color: var(--ink); border-bottom-color: var(--line); }
+  .pms.light .pms-table td.neg { color: var(--bad); font-weight: 700; }
+  .pms.light .pms-table td.pos { color: var(--good); font-weight: 700; }
+  .pms.light .pms-table td.total { font-weight: 800; color: var(--navy); border-top: 2px solid var(--navy); }
+  .pms.light .pms-note { background: #fdf9ee; color: var(--ink); border-left-color: var(--brass); }
+  .pms.light .pms-note .term { color: inherit; border-bottom-color: var(--brass); }
+
+  /* ---------- Target verdict ---------- */
+  .target-grid { display: grid; gap: 8px; margin: 12px 0 4px; }
+  .target-item {
+    display: flex; align-items: center; gap: 12px;
+    border-radius: 10px; padding: 11px 13px; font-size: 15px;
+    background: #f4f6fb; border: 2px solid var(--line);
+  }
+  .target-item b { font-size: 19px; width: 24px; text-align: center; }
+  .target-item small { color: var(--ink-soft); font-size: 12.5px; }
+  .target-item.ok { background: #f0f9f4; border-color: #bfe3ce; }
+  .target-item.ok b { color: var(--good); }
+  .target-item.no { background: #fdf1ef; border-color: #f0c8c2; }
+  .target-item.no b { color: var(--bad); }
+
   /* ---------- End / summary ---------- */
   .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .summary-grid .s { background: #f4f6fb; border-radius: 10px; padding: 10px 12px; }

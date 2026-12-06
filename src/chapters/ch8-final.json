@@ -1,0 +1,386 @@
+{
+  "id": "ch8-final",
+  "title": "Run the Hotel",
+  "department": "Final Exam · Whole Property",
+  "win": "Every department, every number, every crisis — handled as one team. You didn't just pass the training; you earned the property. <b>Professional Property Manager.</b>",
+  "completion": "The whole property, for one week, was yours — and all three meters held.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Final week · Monday 06:30",
+      "title": "The whole property",
+      "text": [
+        "Your GM slides you a laptop and a room key. \"I'm at the owners' conference. This hotel is yours for seven days. The [[p&l]], the roster, the [[pre-shift]], the [[escalation]] matrix — all of it. Three numbers on Friday: <b>guest, team, budget.</b>\"",
+        "On the screen: occupancy 84% for the week, a brand inspection on Thursday, a festival Saturday at 96% citywide, and two departments already short-staffed.",
+        "You've been every person in this building. Now you're the one they all report to."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Walk the house at 06:30 before the day starts — see the state of the building with your own eyes, then set the day's one priority.",
+          "correct": true,
+          "feedback": "<b>Manage by walking around — the oldest wisdom in hotels.</b> Dashboards tell you the numbers; the walk tells you why. And setting <i>one</i> priority (not seven) is what lets eighty people pull the same direction today.",
+          "effects": { "xp": 50, "team": 4, "guest": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Sit at the desk and work through the reports first — you need the full picture.",
+          "correct": false,
+          "feedback": "You'll get the full picture of yesterday by noon — after the day has already decided itself. Reports are for 18:00; the building is for 06:30.",
+          "effects": { "xp": 20, "team": -2, "guest": -2 }
+        },
+        {
+          "label": "Call each department head and ask what they need.",
+          "correct": false,
+          "feedback": "Better — but six phone calls before you've seen anything gives you six opinions and no facts. Walk first, then call the two who need it.",
+          "effects": { "xp": 25, "team": 2 }
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "eyebrow": "06:45 · Monday",
+      "title": "Three fires",
+      "timerLabel": "Breakfast opens in 15 minutes",
+      "seconds": 45,
+      "prompt": "Radios live: <b>(1)</b> Laundry's washer-down — 900 linens waiting. <b>(2)</b> Night auditor reports a $2,500 discrepancy from yesterday. <b>(3)</b> A guest is arguing with the breakfast host right now. <b>Triage.</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Guest first (visible, live), then authorise the discrepancy freeze + audit recheck, then laundry — with a cross-department linen ration until the machine's fixed.",
+          "correct": true,
+          "feedback": "<b>The GM's triage: live guest → financial exposure → operational.</b> The argument becomes a review if ignored; the discrepancy is frozen and traceable; laundry is serious but has a workaround (borrow from the sister property's run at 09:00). You also just used every department you ever worked in.",
+          "effects": { "xp": 60, "guest": 5, "budget": 4, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Discrepancy first — $2,500 is the biggest number on the board.",
+          "correct": false,
+          "feedback": "Biggest ≠ most urgent. Money discrepancies sit still; a guest arguing in public multiplies by the minute. Freeze it in one radio call, then turn around.",
+          "effects": { "xp": 25, "guest": -6, "budget": 2 }
+        },
+        {
+          "label": "Laundry first — without linens the whole day collapses by noon.",
+          "correct": false,
+          "feedback": "Correct that it cascades — wrong that it's first. Linen has a 4-hour runway and a sister-property workaround; the breakfast argument has a 4-minute one.",
+          "effects": { "xp": 25, "guest": -5, "team": -2 }
+        }
+      ],
+      "timeout": {
+        "feedback": "By 07:15 the guest has posted about \"rude staff\" — the discrepancy has moved twice more, and laundry is rationing towels to arrivals. Three fires, all still burning.",
+        "effects": { "guest": -7, "budget": -3, "xp": 5 }
+      }
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Daily report",
+      "title": "Monday's numbers",
+      "prompt": "Yesterday closed. Study the report — <b>what's today's commercial priority?</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "theme": "light",
+        "crumb": "Reports › Daily Manager Report",
+        "tabs": ["Yesterday", "Pickup", "Forecast", "P&L"],
+        "active": "Yesterday",
+        "fields": [
+          { "l": "Business date", "v": "Mon (closed 02:14)" },
+          { "l": "House count", "v": "225 / 268 (84%)" }
+        ],
+        "table": {
+          "cols": ["Metric", "Yesterday", "MTD"],
+          "rows": [
+            ["ADR", "$186.00", "$181.00"],
+            ["RevPAR", "$156.00", "$143.00"],
+            ["Direct mix", "38%", "52%"],
+            ["OTA commissions", "$1,140", "$76,400"],
+            ["Complaints logged", "4", "31"],
+            ["Rooms out of order", "6", "—"]
+          ]
+        },
+        "note": "Saturday's festival is 3 days out — [[pace]] is running 12% ahead of last year."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Push direct bookings for the festival now — 38% direct vs 52% month-to-date is the leak, and Saturday's nearly sold out.",
+          "correct": true,
+          "feedback": "<b>Read the trend, act before the date.</b> Direct mix collapsed to 38% while OTA commissions climbed — you're paying 18% for guests who were booking free last month. With Saturday at 96% citywide, a direct-only flash offer fills remaining rooms at full margin.",
+          "effects": { "xp": 60, "budget": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Discount Friday — it's the softest date left this week.",
+          "correct": false,
+          "feedback": "Friday's already pacing fine, and discounting a healthy date to chase a metric you misread costs rate across the weekend. Fix the mix, not the rate.",
+          "effects": { "xp": 25, "budget": -5 }
+        },
+        {
+          "label": "Close walk-in inventory early — six rooms OOO means fewer to sell.",
+          "correct": false,
+          "feedback": "Closing inventory on the eve of a citywide event is self-sabotage: those six OOO rooms are maintenance's problem, not a reason to hide. Fix the rooms, keep selling.",
+          "effects": { "xp": 25, "budget": -6, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Tuesday · People",
+      "title": "The overtime question",
+      "text": [
+        "Saturday's festival will need every room turned by 15:00. Your housekeeping lead asks for 16 hours of overtime across four attendants — it would push labour to 33.8% for the week against a 32% plan.",
+        "Her alternative, she says flatly, is \"guests waiting in the lobby with bags.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Approve the overtime with a condition: redeploy public-area staff to assist floors first, and log both costs so Friday's P&L shows the full story.",
+          "correct": true,
+          "feedback": "<b>Approve, mitigate, document.</b> 1.8 points over plan on the year's biggest Saturday is cheaper than a lobby full of waiting guests — and logging the trade means the variance meeting gets your narrative instead of a mystery line.",
+          "effects": { "xp": 60, "budget": -3, "team": 7, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Deny it — the plan is the plan, and 32% is the commitment.",
+          "correct": false,
+          "feedback": "Discipline about numbers is admirable until it meets a citywide sell-out. A budget is a plan for normal conditions; Saturday is not normal, and your lead did the math <i>for</i> you.",
+          "effects": { "xp": 25, "budget": 5, "guest": -7, "team": -8 }
+        },
+        {
+          "label": "Approve it all — no conditions, the team needs to feel trusted.",
+          "correct": false,
+          "feedback": "Trust and control aren't opposites: without the redeploy-and-log condition, you've bought goodwill at full price and learned nothing about whether it was needed. Approve generously, but measure it.",
+          "effects": { "xp": 35, "budget": -7, "team": 6 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Wednesday · Escalation",
+      "title": "The review threat",
+      "text": [
+        "A guest who waited 40 minutes for his room at check-in is at the desk with his phone recording: \"I'm posting this unless I get the whole stay free.\"",
+        "The lobby is full. Your front desk agent looks at you like a lifeline."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Take it out of the public eye, [[LEARN]] it properly, offer a real fix within policy (tonight's stay plus a genuine apology), and give the agent a debrief afterwards.",
+          "correct": true,
+          "feedback": "<b>Remove the audience, then solve it.</b> Recording guests perform for an audience; give them privacy and the performance ends. You applied LEARN, compensated within policy (not beyond it), and — the move most managers miss — you coached the agent who lived through it.",
+          "effects": { "xp": 60, "guest": 5, "team": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Match the phone: \"Post what you like — the policy is clear.\"",
+          "correct": false,
+          "feedback": "Policy wins the argument and loses the story: his clip has your uniform in it and no context. You're right for 40 seconds and wrong for 40,000 views.",
+          "effects": { "xp": 25, "guest": -9, "budget": -2 }
+        },
+        {
+          "label": "Comp the entire stay immediately to end the recording.",
+          "correct": false,
+          "feedback": "It ends tonight's scene and starts tomorrow's: guests learn that escalation pays full price, and your [[service recovery]] budget becomes a ransom. Fix generously within policy — never under threat.",
+          "effects": { "xp": 30, "guest": 3, "budget": -8 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Wednesday · Operations",
+      "title": "The inspection eve",
+      "text": [
+        "Brand inspection is tomorrow at 09:00. Your [[department head]] for housekeeping needs four hours of deep-clean time — which collides with 63 arrivals and a conference banquet.",
+        "The inspector scores what guests experience: public areas, room detail, response times."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Split the team: deep-clean public areas and ten flex rooms in the morning window, protect arrival service at 14:00, and accept a slightly thinner corridor detail on floors 5–6.",
+          "correct": true,
+          "feedback": "<b>Prioritise what's scored and what's lived.</b> You protected the two things that matter — the spaces every guest walks and the arrival moment every guest feels — and named the compromise out loud to your team instead of letting them discover it.",
+          "effects": { "xp": 60, "guest": 4, "team": 4, "budget": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Cancel arrivals' early-check-in promises — inspection is everything this week.",
+          "correct": false,
+          "feedback": "Trading a guaranteed guest experience for a hypothetical one: arrivals are real people with real waits, and the inspector scores response time too. Preparation shouldn't eat the operation.",
+          "effects": { "xp": 30, "guest": -7, "team": -3 }
+        },
+        {
+          "label": "Run the day normally — inspectors should see us as we are.",
+          "correct": false,
+          "feedback": "Admirable honesty, poor stewardship: you'd be spending a year's worth of brand points because nobody scheduled preparation. Standards don't happen by accident — that's what the four hours were for.",
+          "effects": { "xp": 25, "budget": -4 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Thursday · Inspection",
+      "title": "The finding",
+      "text": [
+        "The inspector finds it: a hairline crack in the 715 bathroom tile — cosmetic, technically, but on the checklist. She notes it and moves on. Your [[department head]] mutters, \"We could've hidden that if we'd moved rooms.\"",
+        "The GM is still at the conference. It's 11:40."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Tell her it's ours to fix tonight, put the room OOO for tomorrow's arrivals, and email the GM the finding with your remedy attached — before she hears it from anyone else.",
+          "correct": true,
+          "feedback": "<b>Own it early, fix it fast, report it first.</b> Inspectors remember properties that self-report and self-repair. And the GM reading your email with the solution attached — rather than the inspector's report without one — is how a finding becomes evidence of good management.",
+          "effects": { "xp": 65, "budget": -3, "team": 4, "guest": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Fix the tile quietly tonight and hope it's re-checked before anyone files the report.",
+          "correct": false,
+          "feedback": "Half-right: fix it tonight — but quietly means the finding sits unreported, and if the record says open while the tile says fixed, you've created a discrepancy nobody can explain.",
+          "effects": { "xp": 30, "budget": -3 }
+        },
+        {
+          "label": "Argue it's cosmetic — request it be struck from the report.",
+          "correct": false,
+          "feedback": "Cosmetic cracks become guest complaints and water damage in month eight. Arguing the finding protects nothing except the thing that will cost you later.",
+          "effects": { "xp": 20, "guest": -4, "budget": -5 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Wednesday gate",
+      "title": "Midweek check",
+      "prompt": "Wednesday closes with the hotel full and tomorrow's inspection packed. Pull the dashboard — three numbers, no excuses.",
+      "checks": [
+        { "meter": "guest", "min": 70, "label": "Guest satisfaction" },
+        { "meter": "team", "min": 70, "label": "Team morale" },
+        { "meter": "budget", "min": 70, "label": "Budget discipline" }
+      ],
+      "passText": "<b>Midweek: all three holding.</b> Overtime approved with conditions, a complaint turned into a review, an inspection finding owned — and the numbers didn't flinch. This is what running a hotel actually looks like.",
+      "failText": "<b>One meter under 70.</b> Friday is still winnable — but find the meter now. Managers fix week-long problems on Wednesday, not on Friday afternoon.",
+      "passEffects": { "xp": 80, "budget": 4 },
+      "failEffects": { "xp": 25, "guest": -3 },
+      "cta": "Pull the dashboard"
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Friday · Owner call",
+      "title": "Your numbers, your story",
+      "text": [
+        "The GM is back. At 16:00 you both join the owners' call — and she turns to you: <b>\"Walk them through the week.\"</b>",
+        "Six faces on the screen. You have ninety seconds, and the [[p&l]] open in front of you."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Week at 87% and $186 ADR — rooms beat plan. Two pressures: festival labour at +1.8 points, and OTA mix slipped midweek, now corrected with a direct push. Team held, guest score up. One inspection finding, fixed and reported same day.\"",
+          "correct": true,
+          "feedback": "<b>The structure owners trust: result → pressures → actions → proof.</b> You led with performance, named your own variances before they found them, and closed with evidence of control. Nine seconds in, they stopped taking notes and started nodding.",
+          "effects": { "xp": 70, "budget": 6, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Everything's on track — any questions?\"",
+          "correct": false,
+          "feedback": "\"On track\" invites the only question you didn't want: <i>which track?</i> Owners don't need reassurance, they need the shape of the week — the good and the variances, in that order.",
+          "effects": { "xp": 30, "budget": -3 }
+        },
+        {
+          "label": "Read every line of the P&L aloud, top to bottom, to be thorough.",
+          "correct": false,
+          "feedback": "They have the page; they gave you ninety seconds for the <i>story</i>. Reading the document they already own is how managers get described as \"detailed but not strategic\".",
+          "effects": { "xp": 30, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Saturday · 14:00",
+      "title": "Festival sell-out",
+      "timerLabel": "43 arrivals pending, city at 96%",
+      "seconds": 45,
+      "prompt": "The festival day: 63 arrivals to place, 12 rooms left, a walk-in queue at the door, and housekeeping reporting three rooms still in progress. <b>Make the call.</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Stop selling walk-ins at the last three rooms, hold them for early arrivals in progress, and offer the queue a festival rate at sister property with transfer paid.",
+          "correct": true,
+          "feedback": "<b>Protect confirmed guests, redirect new demand, pay to fix it.</b> Rooms in progress aren't rooms yet; selling them double-books your own arrivals. And the sister-property offer turns a turned-away walk-in into a booked guest who remembers how you handled it.",
+          "effects": { "xp": 65, "guest": 6, "budget": -4, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Sell all twelve now — walk-ins pay full rate and rooms get cleaned eventually.",
+          "correct": false,
+          "feedback": "\"Eventually\" is where arrivals wait with luggage at a festival hotel. You'd be [[overbooking]] yourself into a midnight room-move scramble you already lived through at the desk.",
+          "effects": { "xp": 30, "guest": -8, "team": -5 }
+        },
+        {
+          "label": "Turn the walk-in queue away — confirmed guests only.",
+          "correct": false,
+          "feedback": "Half the queue becomes a competitor's guest and a one-star story about \"no rooms available\". Redirect with a solution — sister property, transfer paid — and the story changes completely.",
+          "effects": { "xp": 30, "guest": -5, "budget": -4 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The queue films the turn-away, arrivals find rooms still being cleaned at 15:30, and your best attendant quits on the spot. Sell-out week, meet sell-out mistake.",
+        "effects": { "guest": -8, "team": -8, "xp": 5 }
+      }
+    },
+    {
+      "type": "target",
+      "eyebrow": "Friday 23:59",
+      "title": "The final gate",
+      "prompt": "The week is closed, the audit is balanced, and the GM is on the line waiting for your three numbers. <b>Did the property hold?</b>",
+      "checks": [
+        { "meter": "guest", "min": 70, "label": "Guest satisfaction — would they return?" },
+        { "meter": "team", "min": 70, "label": "Team morale — would they work for you again?" },
+        { "meter": "budget", "min": 70, "label": "Budget — did the property make money?" }
+      ],
+      "passText": "<b>All three held — that's the whole job.</b> Guests who'd return, a team that'd follow you back in on Monday, and a property that made money doing it. Hotels don't fail on one number; they fail when one number eats the other two. You didn't let that happen.",
+      "failText": "<b>One meter finished the week under 70.</b> The training ends here either way — but take the failing meter with you: that's the muscle the next property needs from you.",
+      "passEffects": { "xp": 150, "budget": 5, "team": 5, "guest": 5 },
+      "failEffects": { "xp": 60 },
+      "cta": "Submit the week"
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Saturday · Debrief",
+      "title": "What the seven days taught",
+      "text": [
+        "The GM reads your week back to you in one line: <b>\"You triaged like a porter, logged like a housekeeper, fixed like an engineer, reconciled like an auditor, priced like a revenue manager, and led like a GM.\"</b>",
+        "\"That's not a metaphor. That's why you're ready.\"",
+        "She closes the laptop. \"Hospitality is the only industry where the product is how people <i>feel</i> — and the job is making eighty people feel like producing that, every day, at 06:00. Get that right and the numbers follow.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"The numbers follow the team — I learned that carrying luggage in week one.\"",
+          "correct": true,
+          "feedback": "<b>Full circle.</b> You started by being visible, useful, and honest at the bell stand. The seven days in between gave that sentence a [[p&l]], a roster, and a night audit — but the sentence was always the point.",
+          "effects": { "xp": 70, "team": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"So — what's my property?\"",
+          "effects": { "xp": 40, "budget": 3 },
+          "feedback": "Appetite for more — the promotion conversation starts exactly here. Ask it with that sentence about the team still in the air and you'll have both the property and the philosophy."
+        },
+        {
+          "label": "\"I'm just glad the week's over.\"",
+          "effects": { "xp": 25, "team": -2 },
+          "feedback": "Honest — but the great ones will tell you the week you're proudest of is the one that nearly got away. Save your relief for a week you can't fix."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Professional Property Manager",
+      "text": [
+        "You started as a porter with a luggage trolley and a brass pin. You've laundered the linen, turned the rooms, fixed the pipes, balanced the night audit, priced the festival, built the roster, and run the whole property for a week.",
+        "<b>Every department. Every number. One team.</b>",
+        "Claim your certificate — and remember the rule from your first morning: <i>be visible, be useful, be honest.</i> Everything else in this industry is commentary."
+      ]
+    }
+  ]
+}

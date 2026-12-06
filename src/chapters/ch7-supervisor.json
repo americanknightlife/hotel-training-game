@@ -1,0 +1,377 @@
+{
+  "id": "ch7-supervisor",
+  "title": "Supervisor → Assistant Manager",
+  "department": "People · Rosters · Escalation",
+  "completion": "Trainer sign-off: Supervision. You can build a roster, run a pre-shift, handle a complaint with LEARN, and coach without belittling.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 11 · The supervisor's chair",
+      "title": "Your first roster",
+      "text": [
+        "The badge says SUPERVISOR now. On your desk: next week's draft [[roster]], three call-out requests, and a note that Sunday is forecast at 96%.",
+        "Your trainer stands in the doorway. \"A supervisor's shift isn't done when the work is done — it's done when everyone else's shift can run without you.\"",
+        "The roster is your first act of leadership. It's also the most-read document in the building: every person on it is deciding whether you're fair."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Build it around coverage first, then fairness — critical shifts covered, every person gets a full rest day.",
+          "correct": true,
+          "feedback": "<b>Coverage, then fairness, then preference — in that order.</b> A roster that gives everyone Saturday off leaves the hotel empty; one that never gives anyone a weekend off leaves you with no team. Publish it early and people will plan their lives around you.",
+          "effects": { "xp": 45, "team": 6, "budget": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Ask everyone what shifts they want and try to accommodate all of it.",
+          "correct": false,
+          "feedback": "Kind instinct, impossible arithmetic — somebody wants every Saturday and nobody wants 04:00 laundry. Accommodate what you can <i>after</i> coverage is safe, and be transparent about why not.",
+          "effects": { "xp": 15, "team": 3, "budget": -4 }
+        },
+        {
+          "label": "Keep last week's roster and only change the call-outs.",
+          "correct": false,
+          "feedback": "Last week's patterns don't match this week's demand — Sunday is 96%, Tuesday is 42%. Copy-paste rosters are how departments end up overstaffed on slow days and drowning on busy ones.",
+          "effects": { "xp": 15, "team": -3, "budget": -3 }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Roster",
+      "title": "Sign off the week",
+      "prompt": "Before the roster goes out, tick everything that must be true:",
+      "items": [
+        "Every attendant gets one full consecutive rest day",
+        "Night audit is double-staffed — one trained backup at minimum",
+        "Sunday (96% forecast) has full floor coverage plus a flex attendant",
+        "The bilingual agent is rostered on the group arrival day",
+        "Nobody is rostered more than six days straight",
+        "Everyone gets their preferred shifts",
+        "Training hour protected for the two new starters on Tuesday afternoon"
+      ],
+      "required": [0, 1, 2, 3, 4, 6],
+      "submitLabel": "Publish roster",
+      "passFeedback": "<b>Publishable.</b> Rest days, double cover on the audit, demand-matched Sunday, skill-matched arrival day, no six-day runs, and training protected — the six things that quietly decide whether a week succeeds.",
+      "failFeedback": "<b>Hold the roster.</b> One missing principle here becomes a burnt-out attendant, an untested backup, or a group arrival handled by someone who can't greet them in their language.",
+      "passEffects": { "xp": 50, "team": 7, "budget": 3 },
+      "failEffects": { "xp": 15, "team": -5 }
+    },
+    {
+      "type": "timer",
+      "eyebrow": "06:20 · Sunday",
+      "title": "Two call-outs",
+      "timerLabel": "Buses arrive at 07:00",
+      "seconds": 40,
+      "prompt": "Two housekeepers just called out. The house is full, floors don't turn until 11:00, and your flex attendant is on leave. <b>What do you do in the next minute?</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Triage: prioritise departure rooms for early arrivals, pull the public-area attendant to floors, radio the GM with a plan — not just the problem.",
+          "correct": true,
+          "feedback": "<b>Every crisis answer has three parts: sequence, resource, escalation.</b> Sequence the work (departures that block arrivals first), move the resource you have (public areas can wait an hour), and tell your manager the plan while there's still time to change it.",
+          "effects": { "xp": 55, "team": 5, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Start cleaning rooms yourself — lead from the front.",
+          "correct": false,
+          "feedback": "Admirable, and wrong this morning: with two people down, your hands on a bed are eyes off the floor. The supervisor's leverage is redeployment and escalation, not a mop.",
+          "effects": { "xp": 20, "team": -4, "guest": -3 }
+        },
+        {
+          "label": "Call agency cover and wait for them to arrive.",
+          "correct": false,
+          "feedback": "Agency won't badge in before 08:00 — and waiting is a plan with a two-hour hole in it. Use what's in the building now, then chase agency as your second wave.",
+          "effects": { "xp": 15, "guest": -6, "budget": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The first arrival buses unload into a lobby full of unmade rooms on the board. Not unrecoverable — but you'll spend the morning apologising instead of operating.",
+        "effects": { "guest": -5, "xp": 5 }
+      }
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Complaints",
+      "title": "The LEARN method",
+      "prompt": "A guest is furious: noisy room until 02:00, and the agent who answered at midnight offered him points without fixing anything. He's at your desk now. Put the steps in order:",
+      "ordered": true,
+      "items": [
+        "Resolve it — offer the room change and the morning breakfast",
+        "Listen — let him finish the whole story without interrupting",
+        "Notify — log it and brief the duty manager before end of shift",
+        "Apologise plainly — \"I'm sorry we kept you awake\", no \"if\".",
+        "Empathise — acknowledge the wasted evening and the meeting he has at 09:00"
+      ],
+      "required": [1, 4, 3, 0, 2],
+      "submitLabel": "Handle the complaint",
+      "passFeedback": "<b>Textbook [[LEARN]].</b> Listen, Empathise, Apologise, Resolve, Notify. The points-only agent skipped straight to a transaction; you gave him a story, a fix, and a record — the three things that turn a one-star review into a returning guest.",
+      "failFeedback": "<b>Out of order.</b> Resolving before listening feels efficient but lands as dismissal — and a complaint nobody logs is a complaint that repeats for the next guest in 406.",
+      "passEffects": { "xp": 55, "guest": 7, "team": 3 },
+      "failEffects": { "xp": 15, "guest": -5 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Coaching",
+      "title": "The porter who forgets",
+      "text": [
+        "Your newest porter has been flagged twice for skipping the luggage-tag check. He's fast, he's keen, and he's now standing in front of you expecting to be shouted at.",
+        "The floor is quiet. You have four minutes."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"You're one of the fastest on the team. Two tag misses this week — here's the risk, here's the check. What would help you remember it?\"",
+          "correct": true,
+          "feedback": "<b>Specific, private, forward-looking.</b> Name the behaviour (not the person), state the risk, then ask <i>him</i> for the fix — people defend solutions they invent. A clipboard by the lift came out of exactly this conversation.",
+          "effects": { "xp": 55, "team": 7 },
+          "tone": "good"
+        },
+        {
+          "label": "\"If this happens again, I'm writing you up. Tag checks — every time.\"",
+          "correct": false,
+          "feedback": "The message is right; the delivery buys compliance through fear, and fear hides mistakes instead of preventing them. He'll be perfect for a week and invisible about the next miss.",
+          "effects": { "xp": 20, "team": -5 }
+        },
+        {
+          "label": "Say nothing — he's new, he'll learn by watching.",
+          "correct": false,
+          "feedback": "He watched you notice and stay silent. Un-coached small errors become the guest's story about luggage in the wrong room. Four minutes now saves the incident later.",
+          "effects": { "xp": 10, "team": -3, "guest": -3 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Escalation",
+      "title": "The $240 minibar dispute",
+      "prompt": "An in-house guest disputes a $240 minibar posting: \"I had two sodas.\" Housekeeping's usage card says otherwise. <b>Your [[escalation]] path?</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Folio › Dispute › 604",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Folio",
+        "fields": [
+          { "l": "Folio", "v": "604-1 · Delgado, M." },
+          { "l": "Disputed", "v": "$240.00 minibar" },
+          { "l": "Evidence", "v": "Usage card + restock log" }
+        ],
+        "table": {
+          "cols": ["Item", "Card", "Restock"],
+          "rows": [
+            ["Soda ×2", "Yes", "Yes"],
+            ["Snack tray", "Yes", "Yes"],
+            ["Mini wine ×3", "Yes", "Yes"],
+            ["Water ×4", "Yes", "Yes"]
+          ]
+        },
+        "note": "Two independent records agree. Guest is a returning member, 14 stays."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Show him both records respectfully, void the wine lines in goodwill, log the dispute outcome, then brief the duty manager.",
+          "correct": true,
+          "feedback": "<b>Evidence with empathy, then a record.</b> You protect $180 of revenue, absorb a goodwill gesture on the ambiguous lines, and — crucially — log it: a pattern across stays is what turns a dispute into a conversation about behaviour.",
+          "effects": { "xp": 55, "budget": 5, "guest": 3, "team": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Void the whole $240 — he's a regular and it's only minibar.",
+          "correct": false,
+          "feedback": "One conversation you win quietly teaches the next guest that disputing works. Revenue integrity and member care aren't opposites — present the record, then decide on the ambiguous items.",
+          "effects": { "xp": 20, "budget": -8, "guest": 2 }
+        },
+        {
+          "label": "Hold the posting — housekeeping said what they said, end of story.",
+          "correct": false,
+          "feedback": "Correct data, catastrophically delivered. You've turned a $240 question into a member complaint with two departments cited. Evidence should be shown, not read out like a verdict.",
+          "effects": { "xp": 15, "guest": -8, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Cross-department",
+      "title": "Room 612",
+      "text": [
+        "Housekeeping won't release 612: the bathroom caulk is still damp — maintenance painted it at 09:00 and said it was \"fine by noon\". Maintenance says housekeeping is \"being precious\". The room is sold tonight to a VIP.",
+        "Both department heads are looking at you."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Get both in the room for two minutes: agree the standard, agree a re-check time, and put the VIP's name on the decision.",
+          "correct": true,
+          "feedback": "<b>Mediate on the standard, not the personalities.</b> \"What does the guest get either way\" ends most inter-department wars — damp caulk is a mould complaint waiting to happen, so the re-check stands, and the VIP gives everyone a shared clock.",
+          "effects": { "xp": 55, "team": 7, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Override housekeeping — the room is sold, release it now.",
+          "correct": false,
+          "feedback": "Sold ≠ finished. You'd be trading a caulk complaint next month for tonight's convenience — and telling your housekeepers their judgement doesn't count, which they will remember.",
+          "effects": { "xp": 20, "guest": -4, "team": -7 }
+        },
+        {
+          "label": "Side with maintenance and move the VIP to a lower floor.",
+          "correct": false,
+          "feedback": "Now you've demoted a paying guest <i>and</i> overruled inspection. The standard either exists or it doesn't — rooms don't get sold before they pass.",
+          "effects": { "xp": 20, "guest": -6, "team": -4 }
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Radio discipline",
+      "title": "Three voices at once",
+      "timerLabel": "Peak arrival hour",
+      "seconds": 30,
+      "prompt": "Your radio: the front desk needs an approval, an attendant is reporting a spill in the lounge, and maintenance is asking which order is priority. <b>Answer in the right order.</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Safety first (spill), then the approval (it's blocking a guest), then the priority question (one sentence).",
+          "correct": true,
+          "feedback": "<b>Safety → blocked guest → everything else.</b> That ordering never changes, whatever the department. And one crisp sentence each beats three long transmissions nobody can parse over a busy channel.",
+          "effects": { "xp": 45, "guest": 4, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Answer maintenance first — it's the oldest request.",
+          "correct": false,
+          "feedback": "Age isn't urgency. A wet lounge floor is a slip risk with witnesses; an order queue can wait thirty seconds.",
+          "effects": { "xp": 15, "guest": -4 }
+        },
+        {
+          "label": "Tell all three to hold and you'll come round the floor.",
+          "correct": false,
+          "feedback": "Walking the floor is real work, but it parks three live problems behind your footsteps. Triage on the radio, then move.",
+          "effects": { "xp": 15, "guest": -3, "team": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "Channel congestion, three repeat calls, and a guest who slipped near the lounge door. Radio discipline is a safety skill, not a courtesy.",
+        "effects": { "guest": -6, "xp": 5 }
+      }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Budget",
+      "title": "The training hour",
+      "text": [
+        "Finance flags your department: training hours are running over budget while supply spend is under. The easy fix is to cancel Thursday's training block and call the month balanced.",
+        "Two of your attendants are booked on that block — it's their room-inspection certification."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Keep the certification, find the money elsewhere (agency overtime was over-budget anyway), and show finance the trade.",
+          "correct": true,
+          "feedback": "<b>Protect the investment, justify the number.</b> A certified inspector prevents the complaints that cost more than the training hour ever will — and arriving at finance with the trade <i>documented</i> is how supervisors become assistant managers.",
+          "effects": { "xp": 55, "budget": 4, "team": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Cancel the block — budget is budget, and they can certify next month.",
+          "correct": false,
+          "feedback": "You've balanced the page and unbalanced the floor: uncertified inspectors are exactly how a 91 satisfaction score drifts to 84. Next month's complaint costs more than this month's training.",
+          "effects": { "xp": 20, "budget": 3, "team": -6, "guest": -4 }
+        },
+        {
+          "label": "Keep training and say nothing — the variance will sort itself out.",
+          "correct": false,
+          "feedback": "Variances don't sort themselves out; they get discovered in someone else's meeting with less context than you have. Keep the decision, own the explanation.",
+          "effects": { "xp": 25, "budget": -3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Handover",
+      "title": "The note you leave",
+      "text": [
+        "It's 22:45. Your successor takes over at 23:00 for the night audit. On the [[handover]] note so far you've written: \"Full house, audit ready.\"",
+        "There are four things she actually needs to know."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"406 DND since 14:00 — welfare check at 23:30 if silent. 604 minibar dispute voided in goodwill, logged. VIP 801 late arrival ~01:00, key held. Two call-outs tomorrow — roster updated, flex from public areas.\"",
+          "correct": true,
+          "feedback": "<b>The four categories: open loops, decisions made, expected arrivals, tomorrow's risk.</b> A handover like this means she never has to wake you up — and the DND welfare check is the one item that might become a real incident tonight.",
+          "effects": { "xp": 55, "team": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Full house, audit ready, all quiet.\"",
+          "correct": false,
+          "feedback": "\"All quiet\" is what the note says five minutes before it isn't. Four lines of context is the cheapest insurance in the building.",
+          "effects": { "xp": 15, "team": -4, "guest": -3 }
+        },
+        {
+          "label": "Tell her verbally as she arrives and skip the note.",
+          "correct": false,
+          "feedback": "Verbal handovers evaporate at 03:00 when she's juggling a discrepancy and needs to re-read the DND time. Say it <i>and</i> write it.",
+          "effects": { "xp": 20, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Mid-management gate",
+      "title": "Your department's week",
+      "prompt": "Sunday closes and the dashboard is yours. Three numbers, three witnesses: the guests, the team, and the ledger.",
+      "checks": [
+        { "meter": "guest", "min": 65, "label": "Guest satisfaction" },
+        { "meter": "team", "min": 65, "label": "Team morale" },
+        { "meter": "budget", "min": 65, "label": "Budget discipline" }
+      ],
+      "passText": "<b>Department held.</b> You covered the shifts, coached in public, mediated the fight, and still landed the numbers. This is the week the GM notices your name.",
+      "failText": "<b>One number broke.</b> Supervisors who miss here usually over-rotated: too much time on one witness and the other two testify against you. Note which one — that's your next week's focus.",
+      "passEffects": { "xp": 70, "team": 5, "budget": 3 },
+      "failEffects": { "xp": 20 },
+      "cta": "Pull the dashboard"
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Week 11 · Debrief",
+      "title": "The recommendation",
+      "text": [
+        "Your GM's weekly note ends with a sentence your trainer reads out loud twice: <b>*ready for assistant manager shadowing.*</b>",
+        "\"They don't say that for people who finish their lists,\" she says. \"They say it for people whose teams keep working after they go home.\"",
+        "Next week you shadow the whole property — because the last chapter of this training is the one where everything stops being someone else's department."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Can I sit in on the owners' call? I want to hear the questions they ask about our numbers.\"",
+          "correct": true,
+          "feedback": "<b>Ask to hear the questions, not just the answers.</b> The owners' call is where the [[p&l]] becomes strategy — and asking to listen, not to speak, is exactly the right posture for a shadow week.",
+          "effects": { "xp": 55, "budget": 5, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "\"I'll keep the department humming while you're away.\"",
+          "effects": { "xp": 30, "team": 4 },
+          "feedback": "Dependable — the trait every GM builds on. Add one ask to it and you're building the strategic muscle too."
+        },
+        {
+          "label": "\"About time — I've been running this floor already.\"",
+          "effects": { "xp": 20, "team": -5 },
+          "feedback": "Confidence reads differently from the receiving side: \"I've been running it\" erases the team who ran it with you. Own your readiness without borrowing their credit."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Supervision — signed off",
+      "text": [
+        "Roster signed off, crisis triaged, complaint handled with [[LEARN]], a coaching conversation that stuck, a dispute balanced, two departments reconciled, and a handover worth reading.",
+        "You've learned the supervisor's real product: <b>other people's good decisions, made when you're not in the room.</b>",
+        "Next — and last — the whole property is yours for a week. The three meters are now your personal report card."
+      ]
+    }
+  ]
+}

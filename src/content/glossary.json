@@ -43,5 +43,18 @@
   "early arrival": "A guest arriving before standard check-in time. Requires a ready room or a realistic promise with luggage storage.",
   "late departure": "A guest staying past standard check-out time. May require a late-checkout fee or an approval.",
   "turn-down": "Evening service in occupied rooms: beds prepared, curtains closed, amenities refreshed.",
-  "LEARN": "A complaint-handling method: Listen, Empathize, Apologize, Resolve, Notify. Used in the front office and by every department."
+  "LEARN": "A complaint-handling method: Listen, Empathize, Apologize, Resolve, Notify. Used in the front office and by every department.",
+  "p&l": "Profit and Loss statement. The monthly summary of everything the hotel earned and spent, ending in Gross Operating Profit. The single page the owner reads.",
+  "commission": "The percentage an OTA takes from every booking it delivers — typically 15–25%. Comes straight off the top of the room rate.",
+  "forecast": "The projected demand for future dates based on bookings already on the books, history, and local events. Drives pricing and staffing decisions.",
+  "pace": "How fast bookings are building for a future date compared to the same point last year. Ahead of pace means demand is strong; behind pace means act.",
+  "variance": "The gap between what the budget planned and what actually happened, in dollars or percentage. Variance analysis is the daily reading of the P&L.",
+  "budget": "The approved financial plan for the period: revenue targets and expense limits by department. Every manager owns a piece of it.",
+  "walk": "To be 'walked' is to be sent to another hotel because yours is overbooked — always with a confirmed room, transport, and compensation.",
+  "pre-shift": "The short team briefing before a shift begins: arrivals, VIPs, issues from the last shift, and the day's goal.",
+  "handover": "The formal pass of information between shifts: what's done, what's open, who's waiting. A missed handover becomes tomorrow's complaint.",
+  "department head": "The manager responsible for one department — housekeeping, front office, F&B, engineering. Reports to the GM.",
+  "pickup": "New reservations booked since the last report for a given date. Watching daily pickup is how revenue managers spot demand changes early.",
+  "walk-in": "A guest who arrives without a reservation. Usually charged the best available rate, and a chance to earn a direct guest.",
+  "service recovery": "What you do after a service failure to restore the guest's trust — the fix, done promptly and generously, often turns a complainer into a loyal guest."
 }
