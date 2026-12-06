@@ -680,10 +680,43 @@
       '</div>' +
       '<div class="btn-stack">' +
         '<button class="btn brass" id="finishCh">' + (s.cta || 'Complete chapter') + '</button>' +
+        (ch.cert ? '<button class="btn secondary" id="viewCert">View certificate</button>' : '') +
       '</div>' +
       '</div>';
     screen.innerHTML = html;
     document.getElementById('finishCh').onclick = function () { completeChapter(ch); };
+    var vc = document.getElementById('viewCert');
+    if (vc) vc.onclick = function () { renderChapterCert(ch); };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- Per-chapter certificate ---------- */
+  function renderChapterCert(ch) {
+    var c = ch.cert || {};
+    var date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    var skills = (c.skills || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    screen.innerHTML =
+      '<div class="card cert" id="certCard">' +
+      '<div class="eyebrow">Certificate of Completion</div>' +
+      '<h2>' + esc(BRAND.brandName || 'Hotel Training') + '</h2>' +
+      '<p class="cert-lede">This certifies that the holder has completed the practical training and assessment in</p>' +
+      '<p class="cert-competency">' + esc(c.competency || ch.title) + '</p>' +
+      '<ul class="cert-skills">' + skills + '</ul>' +
+      '<p class="cert-statement">' + esc(c.statement || 'Completed all practical scenarios to standard.') + '</p>' +
+      '<div class="summary-grid">' +
+        '<div class="s"><b>Guest</b><span>' + state.guest + '</span></div>' +
+        '<div class="s"><b>Team</b><span>' + state.team + '</span></div>' +
+        '<div class="s"><b>Budget</b><span>' + state.budget + '</span></div>' +
+        '<div class="s"><b>Rank</b><span style="font-size:14px">' + esc(rankTitle()) + '</span></div>' +
+      '</div>' +
+      '<p class="muted">Issued ' + esc(date) + ' · ' + state.xp + ' XP</p>' +
+      '<div class="btn-stack">' +
+        '<button class="btn brass" id="printCert">Print / Save as PDF</button>' +
+        '<button class="btn secondary" id="backDebrief">Back to debrief</button>' +
+      '</div>' +
+      '</div>';
+    document.getElementById('printCert').onclick = function () { window.print(); };
+    document.getElementById('backDebrief').onclick = function () { renderScene(); };
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -691,7 +724,7 @@
   function renderCertificate() {
     var date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     screen.innerHTML =
-      '<div class="card" style="text-align:center;border:3px double var(--brass)">' +
+      '<div class="card cert" id="certCard">' +
       '<div class="eyebrow">Certificate of Completion</div>' +
       '<h2 style="font-size:24px">' + esc(BRAND.brandName || 'Hotel Management') + '</h2>' +
       '<p style="font-size:15px;margin-top:14px">This certifies that the holder has completed every department —</p>' +
@@ -705,8 +738,12 @@
         '<div class="s"><b>Budget</b><span>' + state.budget + '</span></div>' +
         '<div class="s"><b>Chapters</b><span>' + state.done.length + '/' + CHAPTERS.length + '</span></div>' +
       '</div>' +
-      '<div class="btn-stack"><button class="btn secondary" id="backHome">Back to career path</button></div>' +
+      '<div class="btn-stack">' +
+        '<button class="btn brass" id="printCert">Print / Save as PDF</button>' +
+        '<button class="btn secondary" id="backHome">Back to career path</button>' +
+      '</div>' +
       '</div>';
+    document.getElementById('printCert').onclick = function () { window.print(); };
     document.getElementById('backHome').onclick = renderHome;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }

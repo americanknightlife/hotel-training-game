@@ -4,6 +4,17 @@
   "department": "Final Exam · Whole Property",
   "win": "Every department, every number, every crisis — handled as one team. You didn't just pass the training; you earned the property. <b>Professional Property Manager.</b>",
   "completion": "The whole property, for one week, was yours — and all three meters held.",
+  "cert": {
+    "competency": "Property Management",
+    "statement": "Ran a full simulated week as acting property manager, holding guest, team, and budget targets.",
+    "skills": [
+      "Whole-property triage",
+      "Daily report analysis",
+      "Owner communication",
+      "Sell-out execution",
+      "Three-metre budget stewardship"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

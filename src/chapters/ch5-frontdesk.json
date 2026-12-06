@@ -3,6 +3,17 @@
   "title": "Front Desk: The PMS",
   "department": "Front Office · Property Management System",
   "completion": "Trainer sign-off: Front Office. You can now sit down at any PMS in the industry and know exactly where to look.",
+  "cert": {
+    "competency": "Front Office",
+    "statement": "Completed all practical scenarios to standard, demonstrating competence across the full property management system.",
+    "skills": [
+      "PMS navigation: reservations to night audit",
+      "Check-in three checks",
+      "Folio posting accuracy",
+      "No-show and overbooking policy",
+      "Night audit procedure"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

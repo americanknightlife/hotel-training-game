@@ -3,6 +3,17 @@
   "title": "Porter / Houseman",
   "department": "Public Areas & Bell Stand",
   "completion": "Trainer sign-off: Public Areas. Your name badge now reads PORTER — the first of many.",
+  "cert": {
+    "competency": "Public Areas & Bell",
+    "statement": "Completed all practical scenarios to standard, demonstrating safe, anticipatory service in public areas.",
+    "skills": [
+      "10-foot greeting standard",
+      "Luggage tagging and delivery",
+      "VIP arrival handling",
+      "Public area inspection rounds",
+      "Lost & found chain of custody"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

@@ -3,6 +3,17 @@
   "title": "Supervisor → Assistant Manager",
   "department": "People · Rosters · Escalation",
   "completion": "Trainer sign-off: Supervision. You can build a roster, run a pre-shift, handle a complaint with LEARN, and coach without belittling.",
+  "cert": {
+    "competency": "Supervision",
+    "statement": "Completed all practical scenarios to standard, demonstrating people leadership and escalation discipline.",
+    "skills": [
+      "Roster building",
+      "LEARN complaint handling",
+      "Coaching conversations",
+      "Escalation and handover",
+      "Cross-department mediation"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

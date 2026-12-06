@@ -3,6 +3,17 @@
   "title": "Laundry",
   "department": "Linen & Uniforms",
   "completion": "Trainer sign-off: Laundry. You can sort, dose, finish, and defend a PAR level — and you know why the chemical cabinet has rules.",
+  "cert": {
+    "competency": "Linen & Uniforms",
+    "statement": "Completed all practical scenarios to standard, demonstrating safe chemical handling and linen quality control.",
+    "skills": [
+      "Chemical safety and SDS reading",
+      "Sort stream separation",
+      "PAR level management",
+      "Stain treatment chemistry",
+      "Machine interlock safety"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

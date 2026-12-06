@@ -3,6 +3,17 @@
   "title": "Sales & The P&L",
   "department": "Commercial · Profit & Loss",
   "completion": "Trainer sign-off: Commercial. You can read the statement, find the story in the variance, and price a room with the whole profit in mind.",
+  "cert": {
+    "competency": "Sales & Revenue",
+    "statement": "Completed all practical scenarios to standard, demonstrating commercial judgement grounded in the numbers.",
+    "skills": [
+      "ADR and RevPAR calculation",
+      "P&L statement reading",
+      "Pricing decisions",
+      "Channel net contribution",
+      "Variance analysis"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

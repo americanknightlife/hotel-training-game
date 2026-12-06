@@ -3,6 +3,17 @@
   "title": "Housekeeping",
   "department": "Guest Floors",
   "completion": "Trainer sign-off: Housekeeping. You can turn a departure in under thirty minutes, pass an inspection, and know exactly when not to enter a room.",
+  "cert": {
+    "competency": "Guest Floors",
+    "statement": "Completed all practical scenarios to standard, demonstrating consistent room standards under time pressure.",
+    "skills": [
+      "Room sequence of service",
+      "DND and stayover policy",
+      "Departure wave triage",
+      "Inspection standards",
+      "Minibar and found-item protocol"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

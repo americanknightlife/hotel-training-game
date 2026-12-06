@@ -6,11 +6,13 @@ Built for phones first: portrait layout, big touch targets, tap-to-define glossa
 
 ## Play it
 
-- **From the repo:** open `index.html` in any browser (double-click it — no server needed).
-- **On a phone:** open the GitHub Pages link, then use your browser's *"Add to Home Screen"* / *"Save page"* — it keeps working offline.
+- **Online (recommended):** https://americanknightlife.github.io/hotel-training-game/ — works on any phone, no install.
+- **Offline:** open `index.html` in any browser (double-click it — no server needed), or save the page from the link above.
 - **Share it:** send the single `index.html` file by email or messaging app. It's fully self-contained.
 
-Progress is saved automatically in the browser (`localStorage`).
+Progress is saved automatically in the browser (`localStorage`), with a copyable progress code as backup.
+
+**Certificates:** every chapter debrief has a **View certificate** button — print it or save it as a PDF from the browser dialog (works per chapter and for the final Professional Property Manager certificate).
 
 ## The career path
 

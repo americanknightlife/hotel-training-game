@@ -3,6 +3,17 @@
   "title": "Maintenance",
   "department": "Engineering",
   "completion": "Trainer sign-off: Engineering. You can triage a work-order board, isolate safely, and explain an ETA to a guest without a single false promise.",
+  "cert": {
+    "competency": "Engineering",
+    "statement": "Completed all practical scenarios to standard, demonstrating safe isolation and guest-impact triage.",
+    "skills": [
+      "Work order triage",
+      "Lockout/tagout procedure",
+      "Honest guest ETAs",
+      "Deferred maintenance analysis",
+      "Preventive maintenance scheduling"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",

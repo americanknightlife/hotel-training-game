@@ -4,6 +4,17 @@
   "department": "Capstone · Emergency & Safety",
   "win": "Every department, every number, every crisis — handled as one team. And at the end of it, every guest and every colleague went home safe. That's the job. <b>Professional Property Manager.</b>",
   "completion": "Capstone signed off: Safety. The house runs because nothing on it runs ahead of people.",
+  "cert": {
+    "competency": "Safety & Emergency Response",
+    "statement": "Completed all safety scenarios to standard, demonstrating correct response under pressure.",
+    "skills": [
+      "Fire alarm and evacuation response",
+      "Welfare check procedure",
+      "Emergency first response",
+      "Chemical spill response",
+      "Incident reporting"
+    ]
+  },
   "scenes": [
     {
       "type": "narrative",
