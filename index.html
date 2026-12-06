@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>General Manager — Hotel Training Game</title>
+<style>
+  :root {
+    --navy: #14213d;
+    --navy-2: #1d3055;
+    --brass: #c9a227;
+    --brass-soft: #e7cf7a;
+    --cream: #f7f3ea;
+    --card: #ffffff;
+    --ink: #22252e;
+    --ink-soft: #5b6070;
+    --line: #e4ded1;
+    --good: #2e8b57;
+    --warn: #d9822b;
+    --bad: #c0392b;
+    --team: #3d7ea6;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(20, 33, 61, 0.10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    overscroll-behavior-y: none;
+  }
+  button { font-family: inherit; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand-row h1 { font-size: 15px; margin: 0; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-row h1 span { color: var(--brass-soft); }
+  .rank-chip {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    background: var(--brass-soft); border-radius: 999px; padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .meters { display: flex; gap: 8px; margin-top: 8px; }
+  .meter { flex: 1; min-width: 0; }
+  .meter .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #b9c2d6; display: flex; justify-content: space-between; }
+  .meter .lbl b { color: #fff; font-variant-numeric: tabular-nums; }
+  .bar { height: 7px; background: rgba(255,255,255,.16); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .bar i { display: block; height: 100%; border-radius: 99px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+  .m-guest i { background: #58c48a; }
+  .m-team  i { background: #63b3e0; }
+  .m-budget i { background: var(--brass-soft); }
+  .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 11px; color: #b9c2d6; }
+  .xp-row .bar { flex: 1; margin-top: 0; }
+  .xp-row .bar i { background: var(--brass); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 520px; margin: 0 auto; padding: 16px 14px 60px; }
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px 16px; margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+  .card h3 { margin: 16px 0 6px; font-size: 15px; color: var(--navy); text-transform: uppercase; letter-spacing: .05em; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
+  .muted { color: var(--ink-soft); font-size: 14px; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: block; width: 100%; min-height: 50px;
+    background: var(--navy); color: #fff; border: none;
+    border-radius: 12px; font-size: 17px; font-weight: 600;
+    padding: 12px 16px; cursor: pointer; text-align: center;
+    transition: transform .08s ease, background .2s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.secondary { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .btn.brass { background: var(--brass); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); min-height: 44px; font-size: 15px; }
+  .btn:disabled { opacity: .45; }
+  .btn-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+  /* ---------- Choice buttons ---------- */
+  .choice {
+    display: block; width: 100%; text-align: left;
+    background: #fff; border: 2px solid var(--line);
+    border-radius: 12px; padding: 14px 14px;
+    font-size: 16px; color: var(--ink); cursor: pointer;
+    min-height: 52px; line-height: 1.4;
+    transition: border-color .15s, background .15s, transform .08s;
+  }
+  .choice:active { transform: scale(.99); }
+  .choice:hover { border-color: var(--brass); }
+  .choice.correct { border-color: var(--good); background: #f0f9f4; }
+  .choice.wrong { border-color: var(--bad); background: #fdf1ef; }
+  .choice .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--brass); text-transform: uppercase; margin-bottom: 3px; }
+
+  /* ---------- Feedback ---------- */
+  .feedback {
+    border-left: 4px solid var(--brass);
+    background: #fdf9ee; border-radius: 0 10px 10px 0;
+    padding: 12px 14px; margin-top: 14px; font-size: 15.5px;
+  }
+  .feedback.good { border-color: var(--good); background: #f0f9f4; }
+  .feedback.bad { border-color: var(--bad); background: #fdf1ef; }
+  .feedback b { color: var(--navy); }
+
+  /* ---------- Deltas ---------- */
+  .deltas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .delta {
+    font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #eef1f7; color: var(--ink-soft);
+    animation: pop .3s ease;
+  }
+  .delta.up { background: #e5f5ec; color: var(--good); }
+  .delta.down { background: #fbeae7; color: var(--bad); }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* ---------- Timer ---------- */
+  .timer-wrap { background: #eef1f7; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  .timer-wrap .tl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .timer-wrap .bar { height: 10px; background: #d8deea; margin-top: 0; }
+  .timer-wrap .bar i { background: var(--team); width: 100%; }
+  .timer-wrap.hurry .bar i { background: var(--warn); }
+  .timer-wrap.urgent .bar i { background: var(--bad); }
+  .timer-wrap.urgent .tl { color: var(--bad); }
+
+  /* ---------- Checklist ---------- */
+  .checklist { display: grid; gap: 8px; margin-top: 6px; }
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    background: #fff; border: 2px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font-size: 15.5px; cursor: pointer; min-height: 50px;
+    text-align: left; color: var(--ink);
+  }
+  .check-item .box {
+    width: 24px; height: 24px; flex: 0 0 24px; border-radius: 6px;
+    border: 2px solid var(--line); background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: transparent;
+  }
+  .check-item.on { border-color: var(--good); background: #f0f9f4; }
+  .check-item.on .box { background: var(--good); border-color: var(--good); color: #fff; }
+
+  /* ---------- Chapter list ---------- */
+  .chapter {
+    display: flex; align-items: center; gap: 13px; width: 100%;
+    background: #fff; border: 2px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; min-height: 64px; cursor: pointer; text-align: left;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .chapter:disabled { opacity: .5; cursor: default; }
+  .chapter .num {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+    background: var(--navy); color: var(--brass-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+  }
+  .chapter.done .num { background: var(--good); color: #fff; }
+  .chapter.locked .num { background: #c9cfdb; color: #fff; }
+  .chapter .t { flex: 1; min-width: 0; }
+  .chapter .t b { display: block; font-size: 16px; color: var(--navy); }
+  .chapter .t span { font-size: 13px; color: var(--ink-soft); }
+  .chapter .state { font-size: 12px; font-weight: 700; color: var(--brass); text-transform: uppercase; letter-spacing: .06em; }
+  .chapter.done .state { color: var(--good); }
+  .chapter.locked .state { color: #9aa2b4; }
+
+  /* ---------- Scene bits ---------- */
+  .scene-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .scene-head .prog { font-size: 12px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .term {
+    background: none; border: none; padding: 0; font: inherit;
+    color: inherit; cursor: pointer;
+    border-bottom: 2px dotted var(--brass);
+  }
+  .term:active { background: #fdf3d3; }
+
+  /* ---------- Modal ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    background: rgba(20,33,61,.55); padding: 20px 14px;
+    overflow-y: auto;
+  }
+  .modal.open { display: block; }
+  .modal .sheet {
+    max-width: 520px; margin: 40px auto; background: #fff;
+    border-radius: 16px; padding: 20px 18px 24px; box-shadow: var(--shadow);
+  }
+  .modal .sheet h2 { margin-top: 0; color: var(--navy); }
+  .gloss-search {
+    width: 100%; padding: 12px 14px; font-size: 16px;
+    border: 2px solid var(--line); border-radius: 10px; margin-bottom: 12px;
+  }
+  .gloss-list { display: grid; gap: 4px; max-height: 50vh; overflow-y: auto; }
+  .gloss-list .g { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  .gloss-list .g b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .05em; display: block; }
+  .gloss-list .g span { font-size: 14.5px; color: var(--ink); }
+  .gloss-empty { color: var(--ink-soft); font-size: 14px; padding: 10px 0; }
+
+  .fab {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+    width: 54px; height: 54px; border-radius: 50%; border: none;
+    background: var(--brass); color: var(--navy); font-size: 22px; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(20,33,61,.3); cursor: pointer;
+  }
+
+  /* ---------- End / summary ---------- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .summary-grid .s { background: #f4f6fb; border-radius: 10px; padding: 10px 12px; }
+  .summary-grid .s b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+  .summary-grid .s span { font-size: 20px; font-weight: 800; color: var(--navy); }
+
+  .banner {
+    background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .banner b { color: var(--brass-soft); }
+  .banner .btn { margin-top: 10px; background: var(--brass); color: var(--navy); }
+
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 24px; }
+  .footer-note button { background: none; border: none; color: var(--ink-soft); text-decoration: underline; font-size: 12px; cursor: pointer; padding: 6px; }
+
+  @media (min-width: 600px) {
+    body { font-size: 18px; }
+    main { max-width: 560px; padding-top: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <h1>General Manager <span>· Hotel Training</span></h1>
+    <div class="rank-chip" id="rankChip">Porter / Houseman</div>
+  </div>
+  <div class="meters">
+    <div class="meter m-guest">
+      <div class="lbl"><span>Guest</span><b id="valGuest">70</b></div>
+      <div class="bar"><i id="barGuest" style="width:70%"></i></div>
+    </div>
+    <div class="meter m-team">
+      <div class="lbl"><span>Team</span><b id="valTeam">70</b></div>
+      <div class="bar"><i id="barTeam" style="width:70%"></i></div>
+    </div>
+    <div class="meter m-budget">
+      <div class="lbl"><span>Budget</span><b id="valBudget">70</b></div>
+      <div class="bar"><i id="barBudget" style="width:70%"></i></div>
+    </div>
+  </div>
+  <div class="xp-row">
+    <span id="xpLabel">0 XP</span>
+    <div class="bar"><i id="barXp" style="width:0%"></i></div>
+    <span id="xpNext">100 to next rank</span>
+  </div>
+</header>
+
+<main id="screen"></main>
+
+<button class="fab" id="glossFab" title="Glossary" aria-label="Open glossary">G</button>
+
+<div class="modal" id="glossModal">
+  <div class="sheet">
+    <h2>Hotel Glossary</h2>
+    <input class="gloss-search" id="glossSearch" type="search" placeholder="Search a term… (folio, PAR, night audit)" autocomplete="off">
+    <div class="gloss-list" id="glossList"></div>
+    <div class="btn-stack"><button class="btn secondary" id="glossClose">Close</button></div>
+  </div>
+</div>
+
+<script type="application/json" id="glossary-data">{"porte-cochere":"A covered vehicle entrance where guests arrive and depart; the bell stand and doorman work here.","bellman":"A public-area attendant who greets guests, carries luggage, and runs errands. Also called a bellhop or bell attendant.","houseman":"A public-area housekeeping attendant: lobbies, corridors, restrooms, spill cleanup, and heavy cleaning. (Porter/houseman is your starting role.)","vip":"Very Important Person. A guest receiving special handling: pre-arrival preparation, priority rooms, and often a personal greeting.","pre-arrival":"Work done before a guest arrives — notes on the reservation, room choice, amenities, and special requests.","par level":"The stock of linen, amenities, or supplies set to cover a set number of days of operation. Running below PAR means the hotel may run short.","lost and found":"The controlled process for logging, storing, and returning guest belongings. Every item must be logged — never pocketed or tossed.","dnd":"Do Not Disturb. The guest has asked not to be entered. Housekeeping skips the room and reports it to the supervisor.","ooo":"Out of Order. A room taken out of inventory because it cannot be sold (maintenance issue, deep clean, etc.).","ooa":"Out of Service / Out of Arrival. Often used for rooms held for maintenance or held back from sale.","turnaround":"The process of taking a departed guest room back to sellable status: strip, clean, inspect, and release.","vacant ready":"A room that has been cleaned and inspected and can be sold immediately.","occupied":"A room with a guest currently staying in it. Enter only with permission or under policy.","work order":"A maintenance request log: what is broken, where, priority, who is assigned, and when it was fixed.","pm":"Preventive maintenance. Scheduled checks that prevent breakdowns — the cheapest work in the building.","folio":"The guest's account ledger inside the PMS: every charge and payment posted line by line.","pms":"Property Management System. The core hotel software: reservations, check-in/out, folios, room status, reporting.","night audit":"The overnight reconciliation: room charges posted, revenues balanced, statistics (occupancy, ADR) produced, and the business date rolled forward.","adr":"Average Daily Rate. Rooms revenue divided by rooms sold. A measure of rate performance.","revpar":"Revenue Per Available Room. Rooms revenue divided by total rooms available. Combines occupancy and rate into one number.","occupancy":"Rooms sold divided by rooms available, expressed as a percentage.","gop":"Gross Operating Profit. Revenue minus departmental operating expenses, before rent, tax, and depreciation.","no-show":"A guest with a reservation who never arrived and never cancelled. Usually charged one night per policy.","overbooking":"Selling more rooms than the hotel has available. Common and planned — but it must be handled gracefully with rebooking and compensation.","rate code":"A short code attached to a reservation describing the price plan (BAR, corporate, group, promo) and its rules.","bar":"Best Available Rate. The standard flexible public rate with no discounts or restrictions.","ota":"Online Travel Agency — booking.com, Expedia, etc. They charge commission on each booking.","direct booking":"A reservation made on the hotel's own website or by phone — no commission paid.","upsell":"Offering a guest a better room, suite, or package at an additional cost — a genuine upgrade in value, not a bait-and-switch.","group block":"A block of rooms held for a group (wedding, conference) with a contract, rooming list, and release date.","room move":"Transferring a guest to a different room mid-stay. Requires coordination: bell, housekeeping, and the front desk must all know.","incidentals":"Charges other than room and tax — minibar, restaurant, parking, spa — posted to the folio.","minibar":"In-room refreshment refrigerator. Usage must be checked out and posted accurately.","wake-up call":"A scheduled telephone call to wake a guest. Missed wake-ups are logged as service failures.","escalation":"Handing a problem to a higher level of authority with a clear summary — never silently dropping it.","roster":"The staff work schedule: who works which shift, where, on which day.","labor cost":"Wages and benefits as a percentage of revenue. The largest controllable expense in most hotels.","channel manager":"Software that distributes room availability and rates to OTAs and the hotel website in sync.","sell-out":"A night when every sellable room is booked. The hotel's best revenue night — and its most stressful.","house count":"The number of guests actually staying in the hotel tonight.","rooming list":"The list of guests in a group, with room assignments, given to the front desk before arrival.","early arrival":"A guest arriving before standard check-in time. Requires a ready room or a realistic promise with luggage storage.","late departure":"A guest staying past standard check-out time. May require a late-checkout fee or an approval.","turn-down":"Evening service in occupied rooms: beds prepared, curtains closed, amenities refreshed.","LEARN":"A complaint-handling method: Listen, Empathize, Apologize, Resolve, Notify. Used in the front office and by every department."}</script>
+<script type="application/json" id="chapter-data">[{"id":"ch1-porter","title":"Porter / Houseman","department":"Public Areas & Bell Stand","completion":"Trainer sign-off: Public Areas. Your name badge now reads PORTER — the first of many.","scenes":[{"type":"narrative","eyebrow":"Day 1 · 06:45","title":"Your first morning","text":["The lobby is empty at 06:45, but the hotel is already awake: housekeeping radios crackle, the breakfast team sets up, and last night's [[night audit]] has just closed the business day.","You're the new [[bellman]] — porter and [[houseman]] — reporting to the bell captain at the [[porte-cochere]]. Your trainer hands you a radio, a brass pin, and three rules: *be visible, be useful, be honest.*","The first hour of your shift sets the tone. What's your opening move?"],"choices":[{"k":"Recommended","label":"Walk the lobby and public areas before anything else — spot what needs doing while it's quiet.","correct":true,"feedback":"<b>Exactly right.<\/b> The best public-area staff work <i>ahead<\/i> of the mess. A quick loop — spills, ashtrays, wrinkled runners, crooked chairs — means you fix problems before a guest ever sees them.","effects":{"xp":30,"guest":3},"tone":"good"},{"label":"Wait at the bell stand for someone to tell you what to do.","feedback":"Waiting is how corners get missed. In this business, initiative is noticed — your trainer marks you down for standing still while there's a lobby to walk.","effects":{"xp":10,"guest":-2}},{"label":"Start with the staff canteen and see who else is on.","feedback":"Meeting the team matters, but the guests come first at this hour. Save the canteen for your break — the lobby won't clean itself.","effects":{"xp":10,"team":2,"guest":-3}}]},{"type":"narrative","eyebrow":"07:10 · Lobby","title":"The guest who wasn't greeted","text":["A couple walks in with two large cases. They look around uncertainly — you're 15 feet away, carrying a stack of folded towels.","In most brands the standard is to acknowledge a guest within 10 feet: eye contact, a smile, a verbal greeting. Nobody else is close."],"choices":[{"k":"Recommended","label":"\"Good morning! Welcome in — may I take those bags for you?\" Set the towels on the nearest service ledge and step over.","correct":true,"feedback":"<b>Right instinct.<\/b> Guests judge a hotel in the first 10 seconds. A named greeting and an offer of help costs you nothing and is remembered for the whole stay.","effects":{"xp":30,"guest":5},"tone":"good"},{"label":"Finish the towels first, then greet them — you don't want to drop anything.","feedback":"The towels could wait. The couple was already reaching for a bell desk that had nobody at it — and by the time you turned around, the front desk had already engaged them.","effects":{"xp":10,"guest":-3}},{"label":"Nod at them and point toward the front desk.","feedback":"A point is not a welcome. You're the first face of the hotel — a nod reads as indifference.","effects":{"xp":5,"guest":-4}}]},{"type":"quiz","eyebrow":"Standards check","title":"The 10-foot rule","prompt":"Your trainer tests you on the brand greeting standard. Within what distance should you acknowledge an arriving guest?","options":[{"label":"10 feet — eye contact, smile, verbal greeting","correct":true},{"label":"Only if they speak to you first"},{"label":"10 metres — close enough to be seen"},{"label":"Only VIPs and members"}],"answer":0,"explain":"<b>10 feet (about 3 metres).<\/b> Every guest, every time — not just VIPs. Consistency is what turns a lobby from a waiting room into a welcome.","effects":{"xp":25,"guest":3}},{"type":"timer","eyebrow":"07:40 · Luggage run","title":"Three bags, one lift","timerLabel":"Guest waiting in room","seconds":35,"prompt":"A guest in **412** called: three cases are held at the bell store, and the lift is stopping at every floor. The guest is already in the room. What do you do first?","options":[{"k":"Best","label":"Confirm the bag tags against the room number, take the express lift, and knock with the trolley.","correct":true,"feedback":"<b>Correct sequence.<\/b> Verify tags first — delivering bags to the wrong room is a privacy incident — then move fast, then announce yourself properly before entering the corridor outside the door.","effects":{"xp":35,"guest":5},"tone":"good"},{"label":"Grab the nearest three cases and run — the guest is waiting.","feedback":"Speed without checking tags is how luggage ends up in 412 belonging to the guest in 518. The guest would rather wait 60 seconds than have a stranger's belongings at their door.","effects":{"xp":10,"guest":-4}},{"label":"Radio housekeeping to send the bags up when they're next on that floor.","feedback":"Housekeeping moves rooms, not luggage — and a guest waiting on a promise nobody made is a complaint waiting to happen. That's your delivery to make.","effects":{"xp":5,"guest":-5,"team":-2}}],"timeout":{"feedback":"The guest called the desk to ask where their bags were. Not a catastrophe — but the front desk had to chase you, and the guest's first impression of your team was a delay.","effects":{"guest":-3,"xp":5}}},{"type":"narrative","eyebrow":"09:00 · [[VIP]] arrival","title":"The returning guest","text":["A black car pulls up. The bell captain says quietly: \"Ms. Alvarez, suite 801 — third stay this year. She checks the lobby before she checks in.\"","You're the closest staff member to the door. Her driver is already opening the boot."],"choices":[{"k":"Recommended","label":"Open the door, greet her by name from the [[pre-arrival]] note, and walk her to the desk — bags handled after she's settled.","correct":true,"feedback":"<b>This is the job.<\/b> The reservation note said she prefers to be acknowledged by name and dislikes waiting at the desk. Service that anticipates beats service that reacts.","effects":{"xp":40,"guest":6},"tone":"good"},{"label":"Take all her bags up to the room immediately so they're waiting for her.","feedback":"Good instinct, wrong order — she'd arrive at the desk to find her cases already gone upstairs, which reads as her belongings being handled before she'd even registered. Bags go up once she's checked in.","effects":{"xp":15,"guest":-2}},{"label":"Wave her in and stay with the car — there are two more cases.","feedback":"The driver handles luggage; you handle the welcome. You were the only uniform at the door and you let her walk in unacknowledged.","effects":{"xp":10,"guest":-5}}]},{"type":"checklist","eyebrow":"10:00 · Opening round","title":"Public area inspection","prompt":"Your trainer sends you alone on the opening round of the ground floor. Tick everything that belongs on your list:","items":["Empty and reline all lobby waste bins","Wipe fingerprints from the [[porte-cochere]] glass doors","Report a flickering corridor light to Maintenance as a [[work order]]","Straighten chairs and align table settings in the lounge","Check the restrooms: soap, towels, no standing water","Knock on a guest room door to see if anyone needs help","Refill the bell stand luggage trolleys and shoe mitts","Move the heavy floor plant to catch more sunlight"],"required":[0,1,2,3,4,6],"submitLabel":"Submit round","passFeedback":"<b>Spotless round.<\/b> Cleaning, safety reporting, and readiness — all six covered. The plant stays where it is: heavy furniture and decor are engineer work, not yours.","failFeedback":"<b>Not the full round.<\/b> A public area is judged on what a guest happens to see — the one bin you skip is the one they photograph.","passEffects":{"xp":45,"guest":4,"team":2},"failEffects":{"xp":10,"guest":-3}},{"type":"narrative","eyebrow":"11:20 · Service corridor","title":"The spill","text":["Turning the corner by the restaurant you find a full coffee cup on the carpet — and a guest standing over it, embarrassed.","Behind her, another guest is approaching with a pram. Wet carpet, two guests, and a cleaning cart two corridors away."],"choices":[{"k":"Recommended","label":"Escort the guest around the wet area, place a wet-floor sign immediately, then fetch the cart and clean it.","correct":true,"feedback":"<b>Safety first, then speed.<\/b> Nobody should walk into a hazard — including the guest with the pram. Sign it, clear it, and the corridor is back to standard in two minutes.","effects":{"xp":40,"guest":5,"team":2},"tone":"good"},{"label":"Leave the cup and go get the cart — it's faster to clean first, sign second.","feedback":"The two minutes it takes to fetch the cart is exactly the window someone slips in. Signs go down before you turn your back, every time.","effects":{"xp":15,"guest":-5}},{"label":"Apologise to the guest, then radio housekeeping to handle it.","feedback":"Radioing is right — but you don't leave the hazard unattended while you wait. Sign it, watch it, and housekeeping arrives to find it already being handled.","effects":{"xp":15,"guest":-2,"team":-2}}]},{"type":"narrative","eyebrow":"13:00 · Front desk","title":"The watch","text":["A guest approaches the desk and says: \"I left my watch in the room this morning — housekeeping must have it.\"","The desk agent looks at you. Housekeeping hasn't brought anything in. You remember a silver watch on the ledge of the public restroom near the restaurant at 11:50."],"choices":[{"k":"Recommended","label":"Tell them exactly where and when you saw it, walk with them to check, and log it in [[lost and found]] with the time and your name.","correct":true,"feedback":"<b>Chain of custody.<\/b> Every found item gets logged: description, location, time, finder. That log is what proves the hotel is trustworthy — and it protects you too.","effects":{"xp":40,"guest":6,"team":2},"tone":"good"},{"label":"Tell the guest it's probably in the room and send them back upstairs.","feedback":"\"Probably\" wastes a guest's afternoon. You <i>knew<\/i> where it might be — a five-minute walk costs nothing.","effects":{"xp":10,"guest":-6}},{"label":"Hand it over directly once you find it — no need to involve the logbook.","feedback":"Handing valuables over undocumented means nobody can verify what was found or who returned it. The logbook exists for the guest's protection as much as yours.","effects":{"xp":10,"guest":-2,"team":-3}}]},{"type":"quiz","eyebrow":"Policy check","title":"Lost & found rules","prompt":"You find a wallet containing cash in the lobby lounge. What is the correct procedure?","options":[{"label":"Seal it, log it with a description, and hand it to the duty manager for the safe","correct":true},{"label":"Count the cash in front of a colleague and note the amount, then store it at the bell stand"},{"label":"Post it on the staff group chat asking if anyone lost a wallet"},{"label":"Hold it until the end of shift in case someone comes looking"}],"answer":0,"explain":"<b>Seal, log, escalate.<\/b> Never open, never post, never pocket — and never store guest property in an unlocked drawer. Valuables go to the duty manager's safe with a written record.","effects":{"xp":30,"guest":3,"team":2}},{"type":"narrative","eyebrow":"15:30 · Group check-in","title":"The tour buses","text":["Two coaches pull up with 46 guests and a [[rooming list]] that hasn't been printed. The front desk has two agents and a line forming into the lobby.","Your bell captain is on a radio call. Luggage is piling up at the door and the first guests are already asking where to check in."],"choices":[{"k":"Recommended","label":"Start a controlled luggage line with tags by surname, keep the door clear, and radio the desk that bags are staged — then help hand out room keys.","correct":true,"feedback":"<b>This is teamwork.<\/b> The desk needs the doorway clear, the guests need order, and tagged bags by surname mean the [[bellman]] runs aren't chaos. One porter thinking ahead holds the whole arrival together.","effects":{"xp":45,"guest":5,"team":6},"tone":"good"},{"label":"Carry bags up one at a time as they arrive — keep the door moving.","feedback":"Admirable effort, but you'd vanish upstairs exactly when the lobby needs order. Bags can wait ten minutes; a blocked entrance cannot.","effects":{"xp":20,"guest":-3,"team":-4}},{"label":"Stand at the door directing guests to the desk and leave luggage where it falls.","feedback":"Direction helps, but unclaimed luggage in a doorway is both a trip hazard and a security question. Tag and stage it — that's the piece only you can do.","effects":{"xp":15,"guest":-2,"team":-2}}]},{"type":"narrative","eyebrow":"17:00 · Housekeeping hand-off","title":"The carts","text":["Housekeeping is short-staffed on floor 6 and the linen [[par level]] cart is stuck in the service lift. A housekeeper you've worked with all week looks exhausted.","Your shift technically ends at 18:00, and the [[turnaround]] queue for tomorrow's early arrivals depends on those carts."],"choices":[{"k":"Recommended","label":"Help free and re-load the cart with her, then radio for a second pair of hands so it doesn't happen again tonight.","correct":true,"feedback":"<b>Team &gt; department.<\/b> Hotels don't run on org charts, they run on people who cover for each other. Your trainer notices who helps when it isn't their job — that's who gets promoted.","effects":{"xp":40,"team":8,"guest":3},"tone":"good"},{"label":"Point her to the freight lift and head for the staff exit.","feedback":"The freight lift is two corridors away and she'd be making the trip alone with a full cart. Technically your shift was ending. Practically, the floor wasn't done.","effects":{"xp":10,"team":-6}},{"label":"Help, but only until your shift ends at 18:00 exactly.","feedback":"You helped — that counts. But the cart still needed a second trip, and she finished the floor alone at 21:00. Flexibility is the currency of a good team.","effects":{"xp":25,"team":3}}]},{"type":"narrative","eyebrow":"19:30 · Night shift","title":"The restaurant question","text":["A guest asks you where to eat tonight. You know the hotel restaurant is fully booked — and that the kitchen down the street is, in your opinion, overrated.","You're off the clock in thirty minutes and this is the last guest you'll speak to today."],"choices":[{"k":"Recommended","label":"Give two honest, current options: the hotel restaurant's last seating at the desk's help, and one nearby place you genuinely endorse.","correct":true,"feedback":"<b>Honest recommendations build trust.<\/b> Note that the desk can still try the hotel's last seating first — you routed business to your own property while being straight about what's available.","effects":{"xp":40,"guest":6,"budget":2},"tone":"good"},{"label":"Say the hotel restaurant is great and send them to the desk to book it.","feedback":"They'll be turned away at a full desk and remember that you oversold it. Enthusiasm is fine; inaccuracy costs credibility.","effects":{"xp":15,"guest":-5,"budget":1}},{"label":"Say you don't know — you're just the porter.","feedback":"\"Just the porter\" isn't how this works. Every employee is a concierge to someone. A shrug is a missed moment.","effects":{"xp":5,"guest":-4}}]},{"type":"narrative","eyebrow":"End of shift","title":"Handing over the stand","text":["You're doing the final pass of the lobby: chairs aligned, stand tidied, trolleys charged, lost-and-found log handed to the night manager.","The bell captain asks how your first day went. One honest sentence — what do you say?"],"choices":[{"k":"Recommended","label":"\"Busy. I learned the greeting standard, the lost-and-found log, and that the lift is slowest at 7:40. I'd like the early shift again Friday.\"","correct":true,"feedback":"<b>Specifics plus appetite.<\/b> Trainers remember who can name what they learned and who asks for more responsibility. This is how the laundry posting gets your name on it.","effects":{"xp":45,"team":4},"tone":"good"},{"label":"\"Good. Ready for tomorrow.\"","feedback":"Fine — but forgettable. Every promotion conversation starts with what someone noticed on their own.","effects":{"xp":20,"team":1}},{"label":"\"Tiring. The guests are a lot.\"","feedback":"Honest, and honesty is valued — but say it as a learning request next time: <i>\"I found the arrival rush hard; can we practise it?\"<\/i> The first phrasing sounds like the job; the second sounds like you.","effects":{"xp":15,"team":-2}}]},{"type":"end","title":"Public Areas — signed off","text":["Week one complete. Your trainer's note reads: <b>*visible, useful, honest.*<\/b> The front desk manager has noticed how you handle arrivals — but first, you're being pulled to the laundry.","Next up: linen, chemicals, and the machines that keep every bed in the hotel moving.","Remember what you learned today: every hotel standard exists because a guest once had a bad morning — and somebody wrote down how to prevent it."]}]}]</script>
+<script type="application/json" id="brand-data">{"brandName":"Your Hotel","standards":{"greeting":"Good morning, and welcome.","inspectionChecklist":[],"escalationMatrix":{},"amenities":[]}}</script>
+<script>
+/* =========================================================
+   General Manager — Hotel Training Game
+   Engine: state, saves, screens, scene types, glossary
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var SAVE_KEY = 'hotelTrainingGame.v1';
+
+  var GLOSSARY = JSON.parse(document.getElementById('glossary-data').textContent);
+  var CHAPTERS = JSON.parse(document.getElementById('chapter-data').textContent);
+  var BRAND = JSON.parse(document.getElementById('brand-data').textContent);
+
+  /* ---------- Career ladder ---------- */
+  var RANKS = [
+    'Porter / Houseman',
+    'Laundry Attendant',
+    'Housekeeper',
+    'Maintenance Technician',
+    'Front Desk Agent',
+    'Front Office & Sales',
+    'Supervisor',
+    'Assistant Manager',
+    'Property Manager'
+  ];
+  var XP_STEP = 500; // XP needed per rank band (display only)
+
+  /* ---------- State ---------- */
+  var state = load() || freshState();
+
+  function freshState() {
+    return {
+      xp: 0,
+      guest: 70,
+      team: 70,
+      budget: 70,
+      done: [],          // completed chapter ids
+      cur: null,         // { ch: chapterId, i: sceneIndex }
+      plays: 0
+    };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (typeof s.xp !== 'number' || !Array.isArray(s.done)) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function save() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------- Helpers ---------- */
+  var screen = document.getElementById('screen');
+
+  function clamp(n) { return Math.max(0, Math.min(100, Math.round(n))); }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // [[term]] -> tappable glossary button
+  function rich(s) {
+    return esc(s).replace(/\[\[([^\]]+)\]\]/g, function (_, t) {
+      var key = t.toLowerCase().trim();
+      var known = Object.prototype.hasOwnProperty.call(GLOSSARY, key) ? key : findKey(t);
+      return '<button class="term" data-term="' + esc(known || key) + '">' + t + '</button>';
+    });
+  }
+
+  function findKey(t) {
+    var low = t.toLowerCase();
+    for (var k in GLOSSARY) {
+      if (k === low || k.indexOf(low) === 0 || low.indexOf(k) === 0) return k;
+    }
+    return null;
+  }
+
+  function chapterIndex(id) {
+    for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return i;
+    return -1;
+  }
+
+  function unlockedCount() {
+    // chapters unlock sequentially
+    return Math.min(CHAPTERS.length, state.done.length + 1);
+  }
+
+  function rankTitle() {
+    var completed = state.done.length;
+    if (completed >= CHAPTERS.length && CHAPTERS.length >= RANKS.length) return RANKS[RANKS.length - 1];
+    return RANKS[Math.min(completed, RANKS.length - 1)] || RANKS[0];
+  }
+
+  /* ---------- HUD ---------- */
+  function renderHud() {
+    document.getElementById('valGuest').textContent = state.guest;
+    document.getElementById('valTeam').textContent = state.team;
+    document.getElementById('valBudget').textContent = state.budget;
+    document.getElementById('barGuest').style.width = state.guest + '%';
+    document.getElementById('barTeam').style.width = state.team + '%';
+    document.getElementById('barBudget').style.width = state.budget + '%';
+    document.getElementById('rankChip').textContent = rankTitle();
+
+    var band = Math.floor(state.xp / XP_STEP);
+    var inBand = state.xp % XP_STEP;
+    document.getElementById('xpLabel').textContent = state.xp + ' XP';
+    document.getElementById('xpNext').textContent = inBand + ' / ' + XP_STEP + ' to next band';
+    document.getElementById('barXp').style.width = (inBand / XP_STEP) * 100 + '%';
+    void band;
+  }
+
+  /* ---------- Effects ---------- */
+  var pendingDeltas = [];
+
+  function applyEffects(fx) {
+    if (!fx) return;
+    var d = { guest: 0, team: 0, budget: 0, xp: 0 };
+    if (fx.guest) { state.guest = clamp(state.guest + fx.guest); d.guest = fx.guest; }
+    if (fx.team) { state.team = clamp(state.team + fx.team); d.team = fx.team; }
+    if (fx.budget) { state.budget = clamp(state.budget + fx.budget); d.budget = fx.budget; }
+    if (fx.xp) { state.xp = Math.max(0, state.xp + fx.xp); d.xp = fx.xp; }
+    if (d.guest || d.team || d.budget || d.xp) pendingDeltas.push(d);
+    save();
+    renderHud();
+  }
+
+  function deltaChips() {
+    if (!pendingDeltas.length) return '';
+    var out = '';
+    var labels = { guest: 'Guest', team: 'Team', budget: 'Budget', xp: 'XP' };
+    pendingDeltas.forEach(function (d) {
+      Object.keys(labels).forEach(function (k) {
+        if (!d[k]) return;
+        var v = d[k];
+        out += '<span class="delta ' + (v > 0 ? 'up' : 'down') + '">' +
+          labels[k] + ' ' + (v > 0 ? '+' : '') + v + '</span>';
+      });
+    });
+    pendingDeltas = [];
+    return '<div class="deltas">' + out + '</div>';
+  }
+
+  /* ---------- Coaching: a meter at zero ---------- */
+  function coachingCheck() {
+    if (state.guest > 0 && state.team > 0 && state.budget > 0) return false;
+    var culprit = state.guest <= 0 ? 'guest satisfaction' : state.team <= 0 ? 'team morale' : 'the budget';
+    state.guest = Math.max(state.guest, 35);
+    state.team = Math.max(state.team, 35);
+    state.budget = Math.max(state.budget, 35);
+    state.xp = Math.max(0, state.xp - 100);
+    save(); renderHud();
+    screen.innerHTML =
+      '<div class="card">' +
+      '<div class="eyebrow">Coaching Intervention</div>' +
+      '<h2>Slow down — your ' + culprit + ' has hit zero</h2>' +
+      '<p>In a real hotel, one number at zero means a guest complaint, a staff resignation, or a call from ownership. ' +
+      'The General Manager\'s job is to keep <b>all three</b> in play at once: happy guests, a team that wants to work with you, and a property that makes money.</p>' +
+      '<p class="muted">You\'ve been reset to 35 on all three meters and lost 100 XP. Your department trainer walks you through it tomorrow — for now, take the lesson.</p>' +
+      '<div class="btn-stack"><button class="btn brass" id="cOk">Understood — continue</button></div>' +
+      '</div>';
+    document.getElementById('cOk').onclick = function () {
+      state.cur = null; save(); renderHome();
+    };
+    return true;
+  }
+
+  /* ---------- Home screen ---------- */
+  function renderHome() {
+    if (coachingCheck()) return;
+    renderHud();
+
+    var hasSave = !!state.cur;
+    var html = '';
+
+    if (hasSave) {
+      var ci = chapterIndex(state.cur.ch);
+      var ch = CHAPTERS[ci];
+      html += '<div class="banner">' +
+        '<b>Progress saved.</b> You were in <b>' + esc(ch.title) + '</b>.' +
+        '<button class="btn" id="resumeBtn">Resume ' + esc(ch.title) + '</button>' +
+        '</div>';
+    }
+
+    if (state.done.length >= CHAPTERS.length && CHAPTERS.length > 0) {
+      var last = CHAPTERS[CHAPTERS.length - 1];
+      if (last && last.win) {
+        html += '<div class="card">' +
+          '<div class="eyebrow">Career Complete</div>' +
+          '<h2>' + esc(RANKS[RANKS.length - 1]) + '</h2>' +
+          '<p>' + rich(last.win) + '</p>' +
+          '<div class="btn-stack"><button class="btn brass" id="certBtn">View your certificate</button></div>' +
+          '</div>';
+      }
+    }
+
+    html += '<div class="card">' +
+      '<div class="eyebrow">Welcome to the team</div>' +
+      '<h2>' + esc(BRAND.brandName || 'Your Hotel') + '</h2>' +
+      '<p>You start at the bottom — every great hotel manager did. Work every department, learn how the building really runs, then take the desk, the numbers, and finally the whole property.</p>' +
+      '<p class="muted">Keep all three meters healthy: <b>Guest</b>, <b>Team</b>, and <b>Budget</b>. You cannot win by sacrificing one for the others.</p>' +
+      '</div>';
+
+    html += '<div class="card"><div class="eyebrow">Career Path</div><h2>Chapters</h2><div style="margin-top:12px">';
+
+    CHAPTERS.forEach(function (c, i) {
+      var done = state.done.indexOf(c.id) !== -1;
+      var locked = i >= unlockedCount() && !done;
+      var cls = done ? 'done' : locked ? 'locked' : '';
+      var stateLbl = done ? 'Complete' : locked ? 'Locked' : (i === state.done.length ? 'Start' : 'Open');
+      html += '<button class="chapter ' + cls + '" data-ch="' + esc(c.id) + '" ' + (locked ? 'disabled' : '') + '>' +
+        '<span class="num">' + (done ? '✓' : locked ? '🔒' : (i + 1)) + '</span>' +
+        '<span class="t"><b>' + esc(c.title) + '</b><span>' + esc(c.department || '') + '</span></span>' +
+        '<span class="state">' + stateLbl + '</span>' +
+        '</button>';
+    });
+
+    html += '</div></div>';
+    html += '<div class="footer-note">Tap any dotted term in the game for a definition. ' +
+      '<button id="resetBtn">Reset all progress</button><br>' +
+      '<button id="exportBtn">Copy progress code</button> · ' +
+      '<button id="importBtn">Load progress code</button></div>';
+
+    screen.innerHTML = html;
+
+    var rb = document.getElementById('resumeBtn');
+    if (rb) rb.onclick = function () { startScene(state.cur.ch, state.cur.i); };
+
+    var cb = document.getElementById('certBtn');
+    if (cb) cb.onclick = renderCertificate;
+
+    Array.prototype.forEach.call(screen.querySelectorAll('.chapter'), function (b) {
+      if (b.disabled) return;
+      b.onclick = function () { startScene(b.getAttribute('data-ch'), 0); };
+    });
+
+    document.getElementById('resetBtn').onclick = function () {
+      if (confirm('Erase all progress and start over as a new porter?')) {
+        state = freshState(); save(); renderHome();
+      }
+    };
+
+    // Progress code: backup/restore across devices or browsers where
+    // file:// storage is blocked (some mobile browsers, private mode).
+    document.getElementById('exportBtn').onclick = function () {
+      var code = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      var ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code);
+          ok = true;
+        }
+      } catch (e) {}
+      if (ok) alert('Progress code copied to your clipboard:\n\n' + code);
+      else prompt('Copy this progress code and keep it somewhere safe:', code);
+    };
+    document.getElementById('importBtn').onclick = function () {
+      var code = prompt('Paste your progress code:');
+      if (!code) return;
+      try {
+        var s = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+        if (typeof s.xp !== 'number' || !Array.isArray(s.done)) throw new Error('bad shape');
+        state = s; save(); renderHome();
+      } catch (e) {
+        alert('That code doesn\'t look right. Codes are long strings of letters and numbers.');
+      }
+    };
+  }
+
+  /* ---------- Scene flow ---------- */
+  function currentChapter() { return CHAPTERS[chapterIndex(state.cur.ch)]; }
+
+  function startScene(chId, i) {
+    var idx = chapterIndex(chId);
+    if (idx === -1) { renderHome(); return; }
+    state.cur = { ch: chId, i: i };
+    save();
+    renderScene();
+  }
+
+  function goTo(i) {
+    var ch = currentChapter();
+    if (i >= ch.scenes.length) { completeChapter(ch); return; }
+    state.cur.i = i;
+    save();
+    renderScene();
+  }
+
+  function completeChapter(ch) {
+    if (state.done.indexOf(ch.id) === -1) {
+      state.done.push(ch.id);
+      applyEffects({ xp: 200 });
+    }
+    state.cur = null;
+    save();
+    renderHome();
+    var card = screen.querySelector('.card');
+    if (card) {
+      var note = document.createElement('div');
+      note.className = 'feedback good';
+      note.innerHTML = '<b>Chapter complete: ' + esc(ch.title) + '</b><br>' +
+        (ch.completion || 'Your trainer signs off your competency record.') + deltaChips();
+      card.parentNode.insertBefore(note, card);
+    }
+  }
+
+  var timerHandle = null;
+  function clearTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+
+  function renderScene() {
+    clearTimer();
+    renderHud();
+    var ch = currentChapter();
+    var i = state.cur.i;
+    var s = ch.scenes[i];
+    state.cur = { ch: ch.id, i: i };
+    save();
+
+    if (!s) { completeChapter(ch); return; }
+    if (s.type === 'end') return renderEnd(ch, s, i);
+
+    var body =
+      '<div class="card">' +
+      '<div class="scene-head">' +
+        '<div class="eyebrow">' + esc(s.eyebrow || ch.title) + '</div>' +
+        '<div class="prog">Scene ' + (i + 1) + ' / ' + ch.scenes.length + '</div>' +
+      '</div>' +
+      (s.title ? '<h2>' + esc(s.title) + '</h2>' : '') +
+      '<div id="sceneBody"></div>' +
+      '</div>';
+
+    screen.innerHTML = body;
+    var host = document.getElementById('sceneBody');
+
+    if (s.type === 'narrative' || s.type === 'quiz') renderText(host, s, i);
+    else if (s.type === 'timer') renderTimer(host, s, i);
+    else if (s.type === 'checklist') renderChecklist(host, s, i);
+    else renderText(host, s, i); // fallback
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function textBlock(s) {
+    var out = '';
+    if (s.prompt) out += '<p>' + rich(s.prompt) + '</p>';
+    (s.text || []).forEach(function (p) { out += '<p>' + rich(p) + '</p>'; });
+    return out;
+  }
+
+  function feedbackBlock(fxHtml) {
+    return '<div id="fbSlot"></div>' + deltaChips();
+  }
+
+  function showFeedback(host, tone, html, effects, nextLabel, nextFn) {
+    applyEffects(effects);
+    var slot = host.querySelector('#fbSlot') || host;
+    slot.innerHTML = '<div class="feedback ' + (tone || '') + '">' + html + deltaChips() + '</div>' +
+      '<div class="btn-stack"><button class="btn brass" id="nextBtn">' + (nextLabel || 'Continue') + '</button></div>';
+    slot.querySelector('#nextBtn').onclick = nextFn;
+    // disable choices
+    Array.prototype.forEach.call(host.querySelectorAll('.choice, .check-item'), function (b) { b.disabled = true; });
+    slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  /* ----- narrative: prompt + choices ----- */
+  function renderText(host, s, i) {
+    if (s.type === 'quiz' && s.options && !s.choices) {
+      s = Object.assign({}, s, {
+        choices: s.options.map(function (o, oi) {
+          var right = oi === (typeof s.answer === 'number' ? s.answer : -1);
+          return {
+            label: o.label,
+            correct: right,
+            tone: right ? 'good' : 'bad',
+            feedback: right
+              ? (s.explain || 'Correct.')
+              : (s.explain || 'Not quite — review the standard.'),
+            effects: right ? s.effects : (s.wrongEffects || { xp: 5 })
+          };
+        })
+      });
+    }
+    var html = textBlock(s);
+    html += feedbackBlock();
+    if (s.choices && s.choices.length) {
+      html += '<div class="btn-stack" style="gap:10px">';
+      s.choices.forEach(function (c, ci) {
+        html += '<button class="choice" data-ci="' + ci + '">' +
+          (c.k ? '<span class="k">' + esc(c.k) + '</span>' : '') + rich(c.label) + '</button>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="btn-stack"><button class="btn brass" id="nextBtn">' + (s.nextLabel || 'Continue') + '</button></div>';
+    }
+    host.innerHTML = html;
+
+    if (s.choices && s.choices.length) {
+      Array.prototype.forEach.call(host.querySelectorAll('.choice'), function (b) {
+        b.onclick = function () {
+          var c = s.choices[+b.getAttribute('data-ci')];
+          var tone = c.tone || '';
+          if (c.correct === true) b.classList.add('correct');
+          if (c.correct === false) b.classList.add('wrong');
+          showFeedback(host, tone, rich(c.feedback || 'Your trainer notes your decision.'), c.effects,
+            'Continue', function () {
+              goTo(typeof c.next === 'number' ? c.next : i + 1);
+            });
+        };
+      });
+    } else {
+      host.querySelector('#nextBtn').onclick = function () {
+        if (s.effects) applyEffects(s.effects);
+        goTo(i + 1);
+      };
+    }
+  }
+
+  /* ----- quiz ----- */
+  // quizzes use narrative rendering with c.correct true/false
+  // (kept as its own type for content clarity)
+
+  /* ----- timer ----- */
+  function renderTimer(host, s, i) {
+    var total = s.seconds || 30;
+    var left = total;
+    var answered = false;
+
+    var html = '<div class="timer-wrap" id="tw">' +
+      '<div class="tl"><span>' + (s.timerLabel || 'Time pressure') + '</span><span id="tSec">' + left + 's</span></div>' +
+      '<div class="bar"><i id="tBar"></i></div></div>';
+    html += textBlock(s);
+    html += feedbackBlock();
+    html += '<div class="btn-stack" style="gap:10px">';
+    (s.options || []).forEach(function (o, oi) {
+      html += '<button class="choice" data-oi="' + oi + '">' +
+        (o.k ? '<span class="k">' + esc(o.k) + '</span>' : '') + rich(o.label) + '</button>';
+    });
+    html += '</div>';
+    host.innerHTML = html;
+
+    var bar = host.querySelector('#tBar');
+    var sec = host.querySelector('#tSec');
+    var wrap = host.querySelector('#tw');
+
+    function paint() {
+      var pct = (left / total) * 100;
+      bar.style.width = pct + '%';
+      sec.textContent = left + 's';
+      wrap.classList.toggle('hurry', pct <= 50 && pct > 25);
+      wrap.classList.toggle('urgent', pct <= 25);
+    }
+    paint();
+
+    function finish(fn) {
+      if (answered) return;
+      answered = true;
+      clearTimer();
+      fn();
+    }
+
+    Array.prototype.forEach.call(host.querySelectorAll('.choice'), function (b) {
+      b.onclick = function () {
+        var o = s.options[+b.getAttribute('data-oi')];
+        finish(function () {
+          if (o.correct === true) b.classList.add('correct');
+          if (o.correct === false) b.classList.add('wrong');
+          showFeedback(host, o.tone || '', rich(o.feedback || 'Handled.'), o.effects,
+            'Continue', function () { goTo(i + 1); });
+        });
+      };
+    });
+
+    timerHandle = setInterval(function () {
+      left--;
+      if (left <= 0) {
+        left = 0; paint();
+        finish(function () {
+          var t = s.timeout || {};
+          showFeedback(host, 'bad',
+            '<b>Too late.</b> ' + rich(t.feedback || 'The moment passed — in a hotel, delays become guest complaints.'), t.effects,
+            'Learn from it', function () { goTo(i + 1); });
+        });
+        return;
+      }
+      paint();
+    }, 1000);
+  }
+
+  /* ----- checklist ----- */
+  function renderChecklist(host, s, i) {
+    var picked = {};
+    var html = textBlock(s);
+    html += '<div class="checklist">';
+    (s.items || []).forEach(function (it, ii) {
+      html += '<button class="check-item" data-ii="' + ii + '">' +
+        '<span class="box">✓</span><span>' + rich(it) + '</span></button>';
+    });
+    html += '</div>';
+    html += feedbackBlock();
+    html += '<div class="btn-stack"><button class="btn" id="submitChk" disabled>' + (s.submitLabel || 'Submit checklist') + '</button></div>';
+    host.innerHTML = html;
+
+    var submit = host.querySelector('#submitChk');
+    Array.prototype.forEach.call(host.querySelectorAll('.check-item'), function (b) {
+      b.onclick = function () {
+        var ii = b.getAttribute('data-ii');
+        picked[ii] = !picked[ii];
+        b.classList.toggle('on', !!picked[ii]);
+        submit.disabled = Object.keys(picked).filter(function (k) { return picked[k]; }).length === 0;
+      };
+    });
+
+    submit.onclick = function () {
+      var chosen = Object.keys(picked).filter(function (k) { return picked[k]; }).map(Number);
+      var required = s.required || [];
+      var missed = required.filter(function (r) { return chosen.indexOf(r) === -1; });
+      var extra = chosen.filter(function (c) { return required.indexOf(c) === -1; });
+      var pass = missed.length === 0 && extra.length === 0;
+
+      Array.prototype.forEach.call(host.querySelectorAll('.check-item'), function (b, bi) {
+        b.disabled = true;
+        if (required.indexOf(bi) !== -1 && !picked[bi]) b.style.borderColor = 'var(--bad)';
+        if (picked[bi] && required.indexOf(bi) === -1) b.style.borderColor = 'var(--warn)';
+      });
+      submit.disabled = true;
+
+      var msg = pass
+        ? (s.passFeedback || '<b>Perfect round.</b> Nothing missed.')
+        : (s.failFeedback || '<b>Not quite.</b> Missed: ' + missed.length + ', wrong extras: ' + extra.length + '.');
+      showFeedback(host, pass ? 'good' : 'bad', msg,
+        pass ? s.passEffects : s.failEffects,
+        'Continue', function () { goTo(i + 1); });
+    };
+  }
+
+  /* ----- end / chapter summary ----- */
+  function renderEnd(ch, s, i) {
+    var html = '<div class="card">' +
+      '<div class="eyebrow">' + esc(ch.title) + ' — Debrief</div>' +
+      '<h2>' + esc(s.title || 'Shift complete') + '</h2>' +
+      (s.text || []).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
+      '<div class="summary-grid">' +
+        '<div class="s"><b>Guest</b><span>' + state.guest + '</span></div>' +
+        '<div class="s"><b>Team</b><span>' + state.team + '</span></div>' +
+        '<div class="s"><b>Budget</b><span>' + state.budget + '</span></div>' +
+        '<div class="s"><b>Total XP</b><span>' + state.xp + '</span></div>' +
+      '</div>' +
+      '<div class="btn-stack">' +
+        '<button class="btn brass" id="finishCh">' + (s.cta || 'Complete chapter') + '</button>' +
+      '</div>' +
+      '</div>';
+    screen.innerHTML = html;
+    document.getElementById('finishCh').onclick = function () { completeChapter(ch); };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- Certificate ---------- */
+  function renderCertificate() {
+    var date = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    screen.innerHTML =
+      '<div class="card" style="text-align:center;border:3px double var(--brass)">' +
+      '<div class="eyebrow">Certificate of Completion</div>' +
+      '<h2 style="font-size:24px">' + esc(BRAND.brandName || 'Hotel Management') + '</h2>' +
+      '<p style="font-size:15px;margin-top:14px">This certifies that the holder has completed every department —</p>' +
+      '<p style="font-size:16px"><b>Porter · Laundry · Housekeeping · Maintenance · Front Desk · Sales &amp; P&amp;L · Supervision</b></p>' +
+      '<p style="font-size:15px">— and demonstrated the standards required of</p>' +
+      '<p style="font-size:22px;font-weight:800;color:var(--navy);margin:10px 0">Professional Property Manager</p>' +
+      '<p class="muted">Issued ' + esc(date) + ' · Final score ' + state.xp + ' XP</p>' +
+      '<div class="summary-grid">' +
+        '<div class="s"><b>Guest</b><span>' + state.guest + '</span></div>' +
+        '<div class="s"><b>Team</b><span>' + state.team + '</span></div>' +
+        '<div class="s"><b>Budget</b><span>' + state.budget + '</span></div>' +
+        '<div class="s"><b>Chapters</b><span>' + state.done.length + '/' + CHAPTERS.length + '</span></div>' +
+      '</div>' +
+      '<div class="btn-stack"><button class="btn secondary" id="backHome">Back to career path</button></div>' +
+      '</div>';
+    document.getElementById('backHome').onclick = renderHome;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---------- Glossary modal ---------- */
+  var modal = document.getElementById('glossModal');
+  var listEl = document.getElementById('glossList');
+  var searchEl = document.getElementById('glossSearch');
+
+  function renderGloss(filter) {
+    var q = (filter || '').toLowerCase().trim();
+    var keys = Object.keys(GLOSSARY).sort();
+    var out = '';
+    var n = 0;
+    keys.forEach(function (k) {
+      if (q && k.indexOf(q) === -1 && GLOSSARY[k].toLowerCase().indexOf(q) === -1) return;
+      n++;
+      out += '<div class="g"><b>' + esc(k) + '</b><span>' + rich(GLOSSARY[k]) + '</span></div>';
+    });
+    listEl.innerHTML = out || '<div class="gloss-empty">No term matches — try another word.</div>';
+    void n;
+  }
+
+  document.getElementById('glossFab').onclick = function () {
+    renderGloss('');
+    searchEl.value = '';
+    modal.classList.add('open');
+    searchEl.focus();
+  };
+  document.getElementById('glossClose').onclick = function () { modal.classList.remove('open'); };
+  modal.onclick = function (e) { if (e.target === modal) modal.classList.remove('open'); };
+  searchEl.oninput = function () { renderGloss(searchEl.value); };
+
+  // inline term taps (delegated)
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('term')) {
+      var key = t.getAttribute('data-term');
+      renderGloss('');
+      searchEl.value = '';
+      modal.classList.add('open');
+      var target = listEl.querySelector('.g b');
+      // highlight matching entry by scrolling
+      Array.prototype.forEach.call(listEl.querySelectorAll('.g'), function (g) {
+        var b = g.querySelector('b');
+        if (b && b.textContent === key) {
+          g.style.background = '#fdf3d3';
+          g.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      void target;
+    }
+  });
+
+  /* ---------- Boot ---------- */
+  renderHud();
+  if (state.cur) {
+    var ci = chapterIndex(state.cur.ch);
+    if (ci === -1 || ci >= unlockedCount()) { state.cur = null; save(); renderHome(); }
+    else renderScene();
+  } else {
+    renderHome();
+  }
+})();
+
+</script>
+</body>
+</html>

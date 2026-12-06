@@ -1,0 +1,9 @@
+{
+  "brandName": "Your Hotel",
+  "standards": {
+    "greeting": "Good morning, and welcome.",
+    "inspectionChecklist": [],
+    "escalationMatrix": {},
+    "amenities": []
+  }
+}

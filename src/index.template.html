@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>General Manager — Hotel Training Game</title>
+<style>
+  :root {
+    --navy: #14213d;
+    --navy-2: #1d3055;
+    --brass: #c9a227;
+    --brass-soft: #e7cf7a;
+    --cream: #f7f3ea;
+    --card: #ffffff;
+    --ink: #22252e;
+    --ink-soft: #5b6070;
+    --line: #e4ded1;
+    --good: #2e8b57;
+    --warn: #d9822b;
+    --bad: #c0392b;
+    --team: #3d7ea6;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(20, 33, 61, 0.10);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 17px;
+    overscroll-behavior-y: none;
+  }
+  button { font-family: inherit; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+  }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand-row h1 { font-size: 15px; margin: 0; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-row h1 span { color: var(--brass-soft); }
+  .rank-chip {
+    font-size: 12px; font-weight: 700; color: var(--navy);
+    background: var(--brass-soft); border-radius: 999px; padding: 3px 10px;
+    white-space: nowrap;
+  }
+  .meters { display: flex; gap: 8px; margin-top: 8px; }
+  .meter { flex: 1; min-width: 0; }
+  .meter .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #b9c2d6; display: flex; justify-content: space-between; }
+  .meter .lbl b { color: #fff; font-variant-numeric: tabular-nums; }
+  .bar { height: 7px; background: rgba(255,255,255,.16); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .bar i { display: block; height: 100%; border-radius: 99px; transition: width .6s cubic-bezier(.22,1,.36,1); }
+  .m-guest i { background: #58c48a; }
+  .m-team  i { background: #63b3e0; }
+  .m-budget i { background: var(--brass-soft); }
+  .xp-row { display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 11px; color: #b9c2d6; }
+  .xp-row .bar { flex: 1; margin-top: 0; }
+  .xp-row .bar i { background: var(--brass); }
+
+  /* ---------- Layout ---------- */
+  main { max-width: 520px; margin: 0 auto; padding: 16px 14px 60px; }
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 18px 16px; margin-bottom: 14px;
+    border: 1px solid var(--line);
+  }
+  .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--navy); }
+  .card h3 { margin: 16px 0 6px; font-size: 15px; color: var(--navy); text-transform: uppercase; letter-spacing: .05em; }
+  .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); margin-bottom: 4px; }
+  .muted { color: var(--ink-soft); font-size: 14px; }
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: block; width: 100%; min-height: 50px;
+    background: var(--navy); color: #fff; border: none;
+    border-radius: 12px; font-size: 17px; font-weight: 600;
+    padding: 12px 16px; cursor: pointer; text-align: center;
+    transition: transform .08s ease, background .2s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn.secondary { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
+  .btn.brass { background: var(--brass); color: var(--navy); }
+  .btn.ghost { background: transparent; color: var(--ink-soft); border: 1px solid var(--line); min-height: 44px; font-size: 15px; }
+  .btn:disabled { opacity: .45; }
+  .btn-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+  /* ---------- Choice buttons ---------- */
+  .choice {
+    display: block; width: 100%; text-align: left;
+    background: #fff; border: 2px solid var(--line);
+    border-radius: 12px; padding: 14px 14px;
+    font-size: 16px; color: var(--ink); cursor: pointer;
+    min-height: 52px; line-height: 1.4;
+    transition: border-color .15s, background .15s, transform .08s;
+  }
+  .choice:active { transform: scale(.99); }
+  .choice:hover { border-color: var(--brass); }
+  .choice.correct { border-color: var(--good); background: #f0f9f4; }
+  .choice.wrong { border-color: var(--bad); background: #fdf1ef; }
+  .choice .k { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--brass); text-transform: uppercase; margin-bottom: 3px; }
+
+  /* ---------- Feedback ---------- */
+  .feedback {
+    border-left: 4px solid var(--brass);
+    background: #fdf9ee; border-radius: 0 10px 10px 0;
+    padding: 12px 14px; margin-top: 14px; font-size: 15.5px;
+  }
+  .feedback.good { border-color: var(--good); background: #f0f9f4; }
+  .feedback.bad { border-color: var(--bad); background: #fdf1ef; }
+  .feedback b { color: var(--navy); }
+
+  /* ---------- Deltas ---------- */
+  .deltas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .delta {
+    font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #eef1f7; color: var(--ink-soft);
+    animation: pop .3s ease;
+  }
+  .delta.up { background: #e5f5ec; color: var(--good); }
+  .delta.down { background: #fbeae7; color: var(--bad); }
+  @keyframes pop { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* ---------- Timer ---------- */
+  .timer-wrap { background: #eef1f7; border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; }
+  .timer-wrap .tl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .timer-wrap .bar { height: 10px; background: #d8deea; margin-top: 0; }
+  .timer-wrap .bar i { background: var(--team); width: 100%; }
+  .timer-wrap.hurry .bar i { background: var(--warn); }
+  .timer-wrap.urgent .bar i { background: var(--bad); }
+  .timer-wrap.urgent .tl { color: var(--bad); }
+
+  /* ---------- Checklist ---------- */
+  .checklist { display: grid; gap: 8px; margin-top: 6px; }
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    background: #fff; border: 2px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font-size: 15.5px; cursor: pointer; min-height: 50px;
+    text-align: left; color: var(--ink);
+  }
+  .check-item .box {
+    width: 24px; height: 24px; flex: 0 0 24px; border-radius: 6px;
+    border: 2px solid var(--line); background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: transparent;
+  }
+  .check-item.on { border-color: var(--good); background: #f0f9f4; }
+  .check-item.on .box { background: var(--good); border-color: var(--good); color: #fff; }
+
+  /* ---------- Chapter list ---------- */
+  .chapter {
+    display: flex; align-items: center; gap: 13px; width: 100%;
+    background: #fff; border: 2px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; min-height: 64px; cursor: pointer; text-align: left;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .chapter:disabled { opacity: .5; cursor: default; }
+  .chapter .num {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 50%;
+    background: var(--navy); color: var(--brass-soft);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+  }
+  .chapter.done .num { background: var(--good); color: #fff; }
+  .chapter.locked .num { background: #c9cfdb; color: #fff; }
+  .chapter .t { flex: 1; min-width: 0; }
+  .chapter .t b { display: block; font-size: 16px; color: var(--navy); }
+  .chapter .t span { font-size: 13px; color: var(--ink-soft); }
+  .chapter .state { font-size: 12px; font-weight: 700; color: var(--brass); text-transform: uppercase; letter-spacing: .06em; }
+  .chapter.done .state { color: var(--good); }
+  .chapter.locked .state { color: #9aa2b4; }
+
+  /* ---------- Scene bits ---------- */
+  .scene-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .scene-head .prog { font-size: 12px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+  .term {
+    background: none; border: none; padding: 0; font: inherit;
+    color: inherit; cursor: pointer;
+    border-bottom: 2px dotted var(--brass);
+  }
+  .term:active { background: #fdf3d3; }
+
+  /* ---------- Modal ---------- */
+  .modal {
+    position: fixed; inset: 0; z-index: 60; display: none;
+    background: rgba(20,33,61,.55); padding: 20px 14px;
+    overflow-y: auto;
+  }
+  .modal.open { display: block; }
+  .modal .sheet {
+    max-width: 520px; margin: 40px auto; background: #fff;
+    border-radius: 16px; padding: 20px 18px 24px; box-shadow: var(--shadow);
+  }
+  .modal .sheet h2 { margin-top: 0; color: var(--navy); }
+  .gloss-search {
+    width: 100%; padding: 12px 14px; font-size: 16px;
+    border: 2px solid var(--line); border-radius: 10px; margin-bottom: 12px;
+  }
+  .gloss-list { display: grid; gap: 4px; max-height: 50vh; overflow-y: auto; }
+  .gloss-list .g { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  .gloss-list .g b { color: var(--navy); text-transform: uppercase; font-size: 13px; letter-spacing: .05em; display: block; }
+  .gloss-list .g span { font-size: 14.5px; color: var(--ink); }
+  .gloss-empty { color: var(--ink-soft); font-size: 14px; padding: 10px 0; }
+
+  .fab {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
+    width: 54px; height: 54px; border-radius: 50%; border: none;
+    background: var(--brass); color: var(--navy); font-size: 22px; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(20,33,61,.3); cursor: pointer;
+  }
+
+  /* ---------- End / summary ---------- */
+  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .summary-grid .s { background: #f4f6fb; border-radius: 10px; padding: 10px 12px; }
+  .summary-grid .s b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-soft); }
+  .summary-grid .s span { font-size: 20px; font-weight: 800; color: var(--navy); }
+
+  .banner {
+    background: var(--navy); color: #fff; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 14px;
+  }
+  .banner b { color: var(--brass-soft); }
+  .banner .btn { margin-top: 10px; background: var(--brass); color: var(--navy); }
+
+  .footer-note { text-align: center; font-size: 12px; color: var(--ink-soft); margin-top: 24px; }
+  .footer-note button { background: none; border: none; color: var(--ink-soft); text-decoration: underline; font-size: 12px; cursor: pointer; padding: 6px; }
+
+  @media (min-width: 600px) {
+    body { font-size: 18px; }
+    main { max-width: 560px; padding-top: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <h1>General Manager <span>· Hotel Training</span></h1>
+    <div class="rank-chip" id="rankChip">Porter / Houseman</div>
+  </div>
+  <div class="meters">
+    <div class="meter m-guest">
+      <div class="lbl"><span>Guest</span><b id="valGuest">70</b></div>
+      <div class="bar"><i id="barGuest" style="width:70%"></i></div>
+    </div>
+    <div class="meter m-team">
+      <div class="lbl"><span>Team</span><b id="valTeam">70</b></div>
+      <div class="bar"><i id="barTeam" style="width:70%"></i></div>
+    </div>
+    <div class="meter m-budget">
+      <div class="lbl"><span>Budget</span><b id="valBudget">70</b></div>
+      <div class="bar"><i id="barBudget" style="width:70%"></i></div>
+    </div>
+  </div>
+  <div class="xp-row">
+    <span id="xpLabel">0 XP</span>
+    <div class="bar"><i id="barXp" style="width:0%"></i></div>
+    <span id="xpNext">100 to next rank</span>
+  </div>
+</header>
+
+<main id="screen"></main>
+
+<button class="fab" id="glossFab" title="Glossary" aria-label="Open glossary">G</button>
+
+<div class="modal" id="glossModal">
+  <div class="sheet">
+    <h2>Hotel Glossary</h2>
+    <input class="gloss-search" id="glossSearch" type="search" placeholder="Search a term… (folio, PAR, night audit)" autocomplete="off">
+    <div class="gloss-list" id="glossList"></div>
+    <div class="btn-stack"><button class="btn secondary" id="glossClose">Close</button></div>
+  </div>
+</div>
+
+<script type="application/json" id="glossary-data">__GLOSSARY_DATA__</script>
+<script type="application/json" id="chapter-data">__CHAPTER_DATA__</script>
+<script type="application/json" id="brand-data">__BRAND_DATA__</script>
+<script>
+/*__ENGINE__*/
+</script>
+</body>
+</html>

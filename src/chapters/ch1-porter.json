@@ -1,0 +1,363 @@
+{
+  "id": "ch1-porter",
+  "title": "Porter / Houseman",
+  "department": "Public Areas & Bell Stand",
+  "completion": "Trainer sign-off: Public Areas. Your name badge now reads PORTER — the first of many.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Day 1 · 06:45",
+      "title": "Your first morning",
+      "text": [
+        "The lobby is empty at 06:45, but the hotel is already awake: housekeeping radios crackle, the breakfast team sets up, and last night's [[night audit]] has just closed the business day.",
+        "You're the new [[bellman]] — porter and [[houseman]] — reporting to the bell captain at the [[porte-cochere]]. Your trainer hands you a radio, a brass pin, and three rules: *be visible, be useful, be honest.*",
+        "The first hour of your shift sets the tone. What's your opening move?"
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Walk the lobby and public areas before anything else — spot what needs doing while it's quiet.",
+          "correct": true,
+          "feedback": "<b>Exactly right.</b> The best public-area staff work <i>ahead</i> of the mess. A quick loop — spills, ashtrays, wrinkled runners, crooked chairs — means you fix problems before a guest ever sees them.",
+          "effects": { "xp": 30, "guest": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Wait at the bell stand for someone to tell you what to do.",
+          "feedback": "Waiting is how corners get missed. In this business, initiative is noticed — your trainer marks you down for standing still while there's a lobby to walk.",
+          "effects": { "xp": 10, "guest": -2 }
+        },
+        {
+          "label": "Start with the staff canteen and see who else is on.",
+          "feedback": "Meeting the team matters, but the guests come first at this hour. Save the canteen for your break — the lobby won't clean itself.",
+          "effects": { "xp": 10, "team": 2, "guest": -3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "07:10 · Lobby",
+      "title": "The guest who wasn't greeted",
+      "text": [
+        "A couple walks in with two large cases. They look around uncertainly — you're 15 feet away, carrying a stack of folded towels.",
+        "In most brands the standard is to acknowledge a guest within 10 feet: eye contact, a smile, a verbal greeting. Nobody else is close."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Good morning! Welcome in — may I take those bags for you?\" Set the towels on the nearest service ledge and step over.",
+          "correct": true,
+          "feedback": "<b>Right instinct.</b> Guests judge a hotel in the first 10 seconds. A named greeting and an offer of help costs you nothing and is remembered for the whole stay.",
+          "effects": { "xp": 30, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Finish the towels first, then greet them — you don't want to drop anything.",
+          "feedback": "The towels could wait. The couple was already reaching for a bell desk that had nobody at it — and by the time you turned around, the front desk had already engaged them.",
+          "effects": { "xp": 10, "guest": -3 }
+        },
+        {
+          "label": "Nod at them and point toward the front desk.",
+          "feedback": "A point is not a welcome. You're the first face of the hotel — a nod reads as indifference.",
+          "effects": { "xp": 5, "guest": -4 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Standards check",
+      "title": "The 10-foot rule",
+      "prompt": "Your trainer tests you on the brand greeting standard. Within what distance should you acknowledge an arriving guest?",
+      "options": [
+        { "label": "10 feet — eye contact, smile, verbal greeting", "correct": true },
+        { "label": "Only if they speak to you first" },
+        { "label": "10 metres — close enough to be seen" },
+        { "label": "Only VIPs and members" }
+      ],
+      "answer": 0,
+      "explain": "<b>10 feet (about 3 metres).</b> Every guest, every time — not just VIPs. Consistency is what turns a lobby from a waiting room into a welcome.",
+      "effects": { "xp": 25, "guest": 3 }
+    },
+    {
+      "type": "timer",
+      "eyebrow": "07:40 · Luggage run",
+      "title": "Three bags, one lift",
+      "timerLabel": "Guest waiting in room",
+      "seconds": 35,
+      "prompt": "A guest in **412** called: three cases are held at the bell store, and the lift is stopping at every floor. The guest is already in the room. What do you do first?",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Confirm the bag tags against the room number, take the express lift, and knock with the trolley.",
+          "correct": true,
+          "feedback": "<b>Correct sequence.</b> Verify tags first — delivering bags to the wrong room is a privacy incident — then move fast, then announce yourself properly before entering the corridor outside the door.",
+          "effects": { "xp": 35, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Grab the nearest three cases and run — the guest is waiting.",
+          "feedback": "Speed without checking tags is how luggage ends up in 412 belonging to the guest in 518. The guest would rather wait 60 seconds than have a stranger's belongings at their door.",
+          "effects": { "xp": 10, "guest": -4 }
+        },
+        {
+          "label": "Radio housekeeping to send the bags up when they're next on that floor.",
+          "feedback": "Housekeeping moves rooms, not luggage — and a guest waiting on a promise nobody made is a complaint waiting to happen. That's your delivery to make.",
+          "effects": { "xp": 5, "guest": -5, "team": -2 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The guest called the desk to ask where their bags were. Not a catastrophe — but the front desk had to chase you, and the guest's first impression of your team was a delay.",
+        "effects": { "guest": -3, "xp": 5 }
+      }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "09:00 · [[VIP]] arrival",
+      "title": "The returning guest",
+      "text": [
+        "A black car pulls up. The bell captain says quietly: \"Ms. Alvarez, suite 801 — third stay this year. She checks the lobby before she checks in.\"",
+        "You're the closest staff member to the door. Her driver is already opening the boot."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Open the door, greet her by name from the [[pre-arrival]] note, and walk her to the desk — bags handled after she's settled.",
+          "correct": true,
+          "feedback": "<b>This is the job.</b> The reservation note said she prefers to be acknowledged by name and dislikes waiting at the desk. Service that anticipates beats service that reacts.",
+          "effects": { "xp": 40, "guest": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Take all her bags up to the room immediately so they're waiting for her.",
+          "feedback": "Good instinct, wrong order — she'd arrive at the desk to find her cases already gone upstairs, which reads as her belongings being handled before she'd even registered. Bags go up once she's checked in.",
+          "effects": { "xp": 15, "guest": -2 }
+        },
+        {
+          "label": "Wave her in and stay with the car — there are two more cases.",
+          "feedback": "The driver handles luggage; you handle the welcome. You were the only uniform at the door and you let her walk in unacknowledged.",
+          "effects": { "xp": 10, "guest": -5 }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "10:00 · Opening round",
+      "title": "Public area inspection",
+      "prompt": "Your trainer sends you alone on the opening round of the ground floor. Tick everything that belongs on your list:",
+      "items": [
+        "Empty and reline all lobby waste bins",
+        "Wipe fingerprints from the [[porte-cochere]] glass doors",
+        "Report a flickering corridor light to Maintenance as a [[work order]]",
+        "Straighten chairs and align table settings in the lounge",
+        "Check the restrooms: soap, towels, no standing water",
+        "Knock on a guest room door to see if anyone needs help",
+        "Refill the bell stand luggage trolleys and shoe mitts",
+        "Move the heavy floor plant to catch more sunlight"
+      ],
+      "required": [0, 1, 2, 3, 4, 6],
+      "submitLabel": "Submit round",
+      "passFeedback": "<b>Spotless round.</b> Cleaning, safety reporting, and readiness — all six covered. The plant stays where it is: heavy furniture and decor are engineer work, not yours.",
+      "failFeedback": "<b>Not the full round.</b> A public area is judged on what a guest happens to see — the one bin you skip is the one they photograph.",
+      "passEffects": { "xp": 45, "guest": 4, "team": 2 },
+      "failEffects": { "xp": 10, "guest": -3 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "11:20 · Service corridor",
+      "title": "The spill",
+      "text": [
+        "Turning the corner by the restaurant you find a full coffee cup on the carpet — and a guest standing over it, embarrassed.",
+        "Behind her, another guest is approaching with a pram. Wet carpet, two guests, and a cleaning cart two corridors away."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Escort the guest around the wet area, place a wet-floor sign immediately, then fetch the cart and clean it.",
+          "correct": true,
+          "feedback": "<b>Safety first, then speed.</b> Nobody should walk into a hazard — including the guest with the pram. Sign it, clear it, and the corridor is back to standard in two minutes.",
+          "effects": { "xp": 40, "guest": 5, "team": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Leave the cup and go get the cart — it's faster to clean first, sign second.",
+          "feedback": "The two minutes it takes to fetch the cart is exactly the window someone slips in. Signs go down before you turn your back, every time.",
+          "effects": { "xp": 15, "guest": -5 }
+        },
+        {
+          "label": "Apologise to the guest, then radio housekeeping to handle it.",
+          "feedback": "Radioing is right — but you don't leave the hazard unattended while you wait. Sign it, watch it, and housekeeping arrives to find it already being handled.",
+          "effects": { "xp": 15, "guest": -2, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "13:00 · Front desk",
+      "title": "The watch",
+      "text": [
+        "A guest approaches the desk and says: \"I left my watch in the room this morning — housekeeping must have it.\"",
+        "The desk agent looks at you. Housekeeping hasn't brought anything in. You remember a silver watch on the ledge of the public restroom near the restaurant at 11:50."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Tell them exactly where and when you saw it, walk with them to check, and log it in [[lost and found]] with the time and your name.",
+          "correct": true,
+          "feedback": "<b>Chain of custody.</b> Every found item gets logged: description, location, time, finder. That log is what proves the hotel is trustworthy — and it protects you too.",
+          "effects": { "xp": 40, "guest": 6, "team": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Tell the guest it's probably in the room and send them back upstairs.",
+          "feedback": "\"Probably\" wastes a guest's afternoon. You <i>knew</i> where it might be — a five-minute walk costs nothing.",
+          "effects": { "xp": 10, "guest": -6 }
+        },
+        {
+          "label": "Hand it over directly once you find it — no need to involve the logbook.",
+          "feedback": "Handing valuables over undocumented means nobody can verify what was found or who returned it. The logbook exists for the guest's protection as much as yours.",
+          "effects": { "xp": 10, "guest": -2, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Policy check",
+      "title": "Lost & found rules",
+      "prompt": "You find a wallet containing cash in the lobby lounge. What is the correct procedure?",
+      "options": [
+        { "label": "Seal it, log it with a description, and hand it to the duty manager for the safe", "correct": true },
+        { "label": "Count the cash in front of a colleague and note the amount, then store it at the bell stand" },
+        { "label": "Post it on the staff group chat asking if anyone lost a wallet" },
+        { "label": "Hold it until the end of shift in case someone comes looking" }
+      ],
+      "answer": 0,
+      "explain": "<b>Seal, log, escalate.</b> Never open, never post, never pocket — and never store guest property in an unlocked drawer. Valuables go to the duty manager's safe with a written record.",
+      "effects": { "xp": 30, "guest": 3, "team": 2 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "15:30 · Group check-in",
+      "title": "The tour buses",
+      "text": [
+        "Two coaches pull up with 46 guests and a [[rooming list]] that hasn't been printed. The front desk has two agents and a line forming into the lobby.",
+        "Your bell captain is on a radio call. Luggage is piling up at the door and the first guests are already asking where to check in."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Start a controlled luggage line with tags by surname, keep the door clear, and radio the desk that bags are staged — then help hand out room keys.",
+          "correct": true,
+          "feedback": "<b>This is teamwork.</b> The desk needs the doorway clear, the guests need order, and tagged bags by surname mean the [[bellman]] runs aren't chaos. One porter thinking ahead holds the whole arrival together.",
+          "effects": { "xp": 45, "guest": 5, "team": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Carry bags up one at a time as they arrive — keep the door moving.",
+          "feedback": "Admirable effort, but you'd vanish upstairs exactly when the lobby needs order. Bags can wait ten minutes; a blocked entrance cannot.",
+          "effects": { "xp": 20, "guest": -3, "team": -4 }
+        },
+        {
+          "label": "Stand at the door directing guests to the desk and leave luggage where it falls.",
+          "feedback": "Direction helps, but unclaimed luggage in a doorway is both a trip hazard and a security question. Tag and stage it — that's the piece only you can do.",
+          "effects": { "xp": 15, "guest": -2, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "17:00 · Housekeeping hand-off",
+      "title": "The carts",
+      "text": [
+        "Housekeeping is short-staffed on floor 6 and the linen [[par level]] cart is stuck in the service lift. A housekeeper you've worked with all week looks exhausted.",
+        "Your shift technically ends at 18:00, and the [[turnaround]] queue for tomorrow's early arrivals depends on those carts."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Help free and re-load the cart with her, then radio for a second pair of hands so it doesn't happen again tonight.",
+          "correct": true,
+          "feedback": "<b>Team &gt; department.</b> Hotels don't run on org charts, they run on people who cover for each other. Your trainer notices who helps when it isn't their job — that's who gets promoted.",
+          "effects": { "xp": 40, "team": 8, "guest": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Point her to the freight lift and head for the staff exit.",
+          "feedback": "The freight lift is two corridors away and she'd be making the trip alone with a full cart. Technically your shift was ending. Practically, the floor wasn't done.",
+          "effects": { "xp": 10, "team": -6 }
+        },
+        {
+          "label": "Help, but only until your shift ends at 18:00 exactly.",
+          "feedback": "You helped — that counts. But the cart still needed a second trip, and she finished the floor alone at 21:00. Flexibility is the currency of a good team.",
+          "effects": { "xp": 25, "team": 3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "19:30 · Night shift",
+      "title": "The restaurant question",
+      "text": [
+        "A guest asks you where to eat tonight. You know the hotel restaurant is fully booked — and that the kitchen down the street is, in your opinion, overrated.",
+        "You're off the clock in thirty minutes and this is the last guest you'll speak to today."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Give two honest, current options: the hotel restaurant's last seating at the desk's help, and one nearby place you genuinely endorse.",
+          "correct": true,
+          "feedback": "<b>Honest recommendations build trust.</b> Note that the desk can still try the hotel's last seating first — you routed business to your own property while being straight about what's available.",
+          "effects": { "xp": 40, "guest": 6, "budget": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Say the hotel restaurant is great and send them to the desk to book it.",
+          "feedback": "They'll be turned away at a full desk and remember that you oversold it. Enthusiasm is fine; inaccuracy costs credibility.",
+          "effects": { "xp": 15, "guest": -5, "budget": 1 }
+        },
+        {
+          "label": "Say you don't know — you're just the porter.",
+          "feedback": "\"Just the porter\" isn't how this works. Every employee is a concierge to someone. A shrug is a missed moment.",
+          "effects": { "xp": 5, "guest": -4 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "End of shift",
+      "title": "Handing over the stand",
+      "text": [
+        "You're doing the final pass of the lobby: chairs aligned, stand tidied, trolleys charged, lost-and-found log handed to the night manager.",
+        "The bell captain asks how your first day went. One honest sentence — what do you say?"
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Busy. I learned the greeting standard, the lost-and-found log, and that the lift is slowest at 7:40. I'd like the early shift again Friday.\"",
+          "correct": true,
+          "feedback": "<b>Specifics plus appetite.</b> Trainers remember who can name what they learned and who asks for more responsibility. This is how the laundry posting gets your name on it.",
+          "effects": { "xp": 45, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Good. Ready for tomorrow.\"",
+          "feedback": "Fine — but forgettable. Every promotion conversation starts with what someone noticed on their own.",
+          "effects": { "xp": 20, "team": 1 }
+        },
+        {
+          "label": "\"Tiring. The guests are a lot.\"",
+          "feedback": "Honest, and honesty is valued — but say it as a learning request next time: <i>\"I found the arrival rush hard; can we practise it?\"</i> The first phrasing sounds like the job; the second sounds like you.",
+          "effects": { "xp": 15, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Public Areas — signed off",
+      "text": [
+        "Week one complete. Your trainer's note reads: <b>*visible, useful, honest.*</b> The front desk manager has noticed how you handle arrivals — but first, you're being pulled to the laundry.",
+        "Next up: linen, chemicals, and the machines that keep every bed in the hotel moving.",
+        "Remember what you learned today: every hotel standard exists because a guest once had a bad morning — and somebody wrote down how to prevent it."
+      ]
+    }
+  ]
+}
