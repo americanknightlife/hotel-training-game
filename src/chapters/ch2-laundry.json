@@ -1,0 +1,350 @@
+{
+  "id": "ch2-laundry",
+  "title": "Laundry",
+  "department": "Linen & Uniforms",
+  "completion": "Trainer sign-off: Laundry. You can sort, dose, finish, and defend a PAR level — and you know why the chemical cabinet has rules.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 2 · 06:00 · Laundry",
+      "title": "The river of linen",
+      "text": [
+        "The laundry is the loudest room in the hotel at six in the morning: washers tumbling, steam hissing, the flatwork ironer humming like a train.",
+        "Your trainer shouts over it: <b>\"Every sheet in a 268-room house passes through this room twice a day. Miss our rhythm and housekeeping runs dry by ten.\"</b>",
+        "She draws the flow on the whiteboard: <b>soiled → sort → wash → finish → fold → deliver to floors.</b> \"One river, one direction. Linen never flows backwards — clean never touches soiled again.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Walk me through the sort first — if the sort's wrong, everything downstream is wrong.\"",
+          "correct": true,
+          "feedback": "<b>Start where the errors start.</b> A red towel in a white load can ruin 200 pieces of bath linen in one cycle — and the replacement cost lands on the P&L you'll meet in a few weeks. Sort is quality control's first gate.",
+          "effects": { "xp": 40, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Which machines do I start with?\"",
+          "feedback": "Machines wait for linen; linen doesn't wait for machines. Learn the flow before the buttons — sequence is everything in a room that runs 18-hour days.",
+          "effects": { "xp": 15, "team": -1 }
+        },
+        {
+          "label": "\"How long until I can work the finishers?\"",
+          "feedback": "The flatwork ironer is the fun part — and the part that takes fingers off people who skipped the sort. Earn the finish line by mastering the start of it.",
+          "effects": { "xp": 10, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Chemical safety",
+      "title": "The cabinet rule",
+      "prompt": "The [[sds]] for your chlorine bleach warns: <b>never mix with ammonia-based detergents.</b> What does mixing them produce?",
+      "options": [
+        { "label": "Toxic chlorine gas — evacuate the area and notify the supervisor", "correct": true },
+        { "label": "A stronger cleaning solution, in small doses" },
+        { "label": "Nothing dangerous once diluted in a washing machine" },
+        { "label": "Foam — an annoyance, not a hazard" }
+      ],
+      "answer": 0,
+      "explain": "<b>Chlorine + ammonia = toxic gas.</b> It takes seconds and happens over an open drum, not in a sci-fi movie. Read the [[sds]] before you dose anything, wear your [[ppe]], and if a label says \"do not mix\", that rule outranks your shortcut.",
+      "effects": { "xp": 40, "team": 4 }
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Sort",
+      "title": "The morning cart",
+      "prompt": "A mixed cart arrives from the floors. Tick everything that gets <b>separated into its own stream</b> before washing:",
+      "items": [
+        "White bath towels — standard hot wash",
+        "Guest's personal garment left in a towel pile",
+        "Chef whites heavy with grease",
+        "Coloured banquet napkins (first wash alone)",
+        "Soiled bathroom mats — separate heavy-soil load",
+        "Uniforms with unknown stains — hold for inspection",
+        "Bed linens from a DND room — check for [[incident]] items first",
+        "Fresh tea towels from the executive floor"
+      ],
+      "required": [1, 2, 3, 4, 5],
+      "submitLabel": "Sort the cart",
+      "passFeedback": "<b>Correct split.</b> Personal items never enter a machine (lost-and-found rules apply to laundry, too), grease and dark colours need their own chemistry, heavy soil needs its own cycle, and unknown stains get inspected — not guessed.",
+      "failFeedback": "<b>Wrong split.</b> Every mistake here is either a ruined batch, a ruined guest garment, or a stain set permanently by the wrong temperature.",
+      "passEffects": { "xp": 50, "team": 5, "budget": 4 },
+      "failEffects": { "xp": 15, "budget": -6 }
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Inventory",
+      "title": "Below PAR",
+      "prompt": "Tuesday, 09:30. Housekeeping's towel issue is double normal and your stock board is flashing. <b>What's the call?</b>",
+      "screen": {
+        "app": "LinenTrack — PAR Monitor",
+        "theme": "light",
+        "crumb": "Inventory › Bath linen › By floor",
+        "tabs": ["Stock", "PAR Board", "Usage"],
+        "active": "PAR Board",
+        "table": {
+          "cols": ["Item", "PAR", "On hand", "Status"],
+          "rows": [
+            ["Bath towel", "1,850", "1,120", "BELOW PAR"],
+            ["Hand towel", "1,400", "1,310", "OK"],
+            ["Bath mat", "700", "690", "OK"],
+            ["Pool towel", "420", "180", "BELOW PAR"],
+            ["Duvet king", "980", "940", "OK"]
+          ]
+        },
+        "note": "Pool usage is +80% — festival weekend spillover. Laundry cycle time: 45 min."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Run an emergency towel cycle now, pull pool stock from sister property, and tell the floors the revised issue limits.",
+          "correct": true,
+          "feedback": "<b>Produce, borrow, communicate — in that order.</b> An extra cycle buys 45 minutes, the sister property covers the gap, and telling attendants the limits stops them searching empty shelves. PAR management is communication as much as washing.",
+          "effects": { "xp": 55, "team": 5, "guest": 4, "budget": -2 },
+          "tone": "good"
+        },
+        {
+          "label": "Let housekeeping stretch the towels — they're resourceful.",
+          "correct": false,
+          "feedback": "\"Resourceful\" means your attendants improvising a guest's stay. Short-stocked rooms become \"may I have more towels\" calls, and every call is a room that noticed.",
+          "effects": { "xp": 15, "guest": -6, "team": -4 }
+        },
+        {
+          "label": "Reduce the pool towel issue to one per guest until stock recovers.",
+          "correct": false,
+          "feedback": "A visible cost-cut on a paid amenity during a festival — guests notice the policy, not your stock board. Borrow first, restrict last.",
+          "effects": { "xp": 15, "guest": -5, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "eyebrow": "07:40 · VIP run",
+      "title": "Suite 801 sheets",
+      "timerLabel": "VIP arriving 11:00, room must be ready 10:30",
+      "seconds": 35,
+      "prompt": "The VIP's specific sheet set (hypollergenic, pressed, no crease) is in the last wash of the normal cycle. Housekeeping needs it on the cart by 09:15. <b>What's your move?</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Pull it as soon as the cycle ends, finish it first on the ironer ahead of the queue, and walk it up yourself.",
+          "correct": true,
+          "feedback": "<b>Priority runs on the guest's clock, not the queue's.</b> You broke the normal sequence for one documented exception, then returned to it — that's not favouritism, that's the VIP note system working exactly as designed.",
+          "effects": { "xp": 50, "guest": 6, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Leave it in the queue — the cart can wait for the next batch.",
+          "correct": false,
+          "feedback": "The cart can't wait: an unmade VIP suite at 10:30 unravels an arrival that three departments already prepared for.",
+          "effects": { "xp": 15, "guest": -7 }
+        },
+        {
+          "label": "Run it alone in a fresh machine immediately — skip the cycle wait.",
+          "correct": false,
+          "feedback": "Hot-washing hypollergenic fabric on a rushed, unchecked cycle is how a $400 sheet set comes out shrunken. Speed the <i>finishing</i>, never the chemistry.",
+          "effects": { "xp": 15, "budget": -5, "guest": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The sheets hit the cart at 09:40 — late, and housekeeping resequenced the whole room for it. The VIP note still says \"sheets late\".",
+        "effects": { "guest": -4, "xp": 5 }
+      }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Stains",
+      "title": "Red wine, white sheet",
+      "text": [
+        "A banquet returns its cloth napkins: one has a thumbprint of red wine, already dried. The sorter's instinct is to throw it in with the whites and let the machine argue with it.",
+        "\"Heat sets it,\" your trainer says. \"Once a stain is set, it's a replacement, not a wash.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Treat it cold with the right pre-spray, let it dwell, check it, then send it to the appropriate wash.",
+          "correct": true,
+          "feedback": "<b>Cold first, heat later.</b> Protein and tannin stains are removed by chemistry and dwell time, not temperature. Pre-treating at the sort saves the piece — and every piece saved is PAR you didn't have to buy.",
+          "effects": { "xp": 50, "budget": 4, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Wash it on the hottest cycle — heat and bleach will handle it.",
+          "correct": false,
+          "feedback": "Hot water cooks the stain into the fibre — it'll come out a pale pink souvenir. The napkin is now landfill and the banquet needs a replacement by tonight.",
+          "effects": { "xp": 15, "budget": -5 }
+        },
+        {
+          "label": "Bin it — one napkin isn't worth the queue time.",
+          "correct": false,
+          "feedback": "One napkin, multiplied by 365 days and a banquet programme, is a linen budget line. Replacement is the last resort, not the first reflex.",
+          "effects": { "xp": 10, "budget": -4 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Wash logic",
+      "title": "Temperature matters",
+      "prompt": "A guest's pyjama top has a blood stain, and a gym towel needs sanitising. Which pairing is right?",
+      "options": [
+        { "label": "Blood: cold wash first (heat sets protein). Gym towels: hot wash with sanitiser.", "correct": true },
+        { "label": "Both on the hottest cycle — heat kills everything" },
+        { "label": "Blood: hot to sterilise. Gym towels: cold to preserve colour" },
+        { "label": "Both cold — gentler on fibres across the board" }
+      ],
+      "answer": 0,
+      "explain": "<b>Protein stains coagulate in heat — cold first, always.</b> Meanwhile gym towels carry the loads that genuinely need sanitising: hot water and correct dosing. Laundry is applied chemistry, not one setting for everything.",
+      "effects": { "xp": 40, "budget": 3 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "10:15 · Machine fault",
+      "title": "The door that won't open",
+      "text": [
+        "Washer #3 finishes its cycle but the interlocked door won't release. A queue of six carts is building behind it, and the shift lead is on the radio.",
+        "Your instinct: give the handle one more hard yank."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Stop, log a [[work order]] with the symptom, redirect the queue to washer #4, and stand by — never defeat an interlock.",
+          "correct": true,
+          "feedback": "<b>Interlocks exist because steam and drums don't negotiate.</b> Defeating one has ended careers and hands. Report the symptom precisely (\"cycle complete, latch not releasing, no error code\"), reroute the work, and let engineering do their job safely.",
+          "effects": { "xp": 50, "team": 5, "budget": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Yank harder — the seal is probably just swollen from the heat.",
+          "correct": false,
+          "feedback": "Maybe. Or you've wedged a swollen seal into a worse position and now it can't be opened even by engineering. Interlocked machines are opened by people with tools and training, not enthusiasm.",
+          "effects": { "xp": 15, "team": -4, "budget": -4 }
+        },
+        {
+          "label": "Unplug it and open it yourself — the cycle's done, it's safe.",
+          "correct": false,
+          "feedback": "Steam equipment on a shared circuit, possible residual pressure, and no lockout applied — you've turned a 20-minute repair into a hazard. Machines belong to engineers; queues belong to you.",
+          "effects": { "xp": 15, "team": -5, "budget": -3 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "11:00 · Internal customer",
+      "title": "The F&B complaint",
+      "text": [
+        "The banquet captain is at the laundry door with a caddy of napkins: \"Creased, spotted, and three short for the 12:00 seating. Chef's already asked twice.\"",
+        "Your finisher is mid-run on the flatwork ironer and your folding queue has 40 minutes of work in it."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Stop the run, hand-fold the 12:00 batch first with a spot-check, walk it to the banquet setup yourself, and apologise by name.",
+          "correct": true,
+          "feedback": "<b>Your internal customers are everyone's first customers.</b> A restaurant that runs short on napkins at a seating pays for it in guest experience — and you fixed it at the source with your own hands, which is what teams remember.",
+          "effects": { "xp": 55, "team": 6, "guest": 5, "budget": -1 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Tell them the next batch is 40 minutes — we run on a schedule.\"",
+          "correct": false,
+          "feedback": "The schedule exists to serve the seatings, not the other way round. \"40 minutes\" at 11:20 is a captain improvising with paper napkins.",
+          "effects": { "xp": 15, "guest": -5, "team": -5 }
+        },
+        {
+          "label": "Send the batch as-is — spots show at the table, not from here.",
+          "correct": false,
+          "feedback": "Spots show under dining-room light at arm's length — precisely where you'd see them if you were the guest. Quality isn't checked at the source for your convenience; it's checked so nobody downstream has to.",
+          "effects": { "xp": 15, "guest": -6 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "13:00 · Short on the floor",
+      "title": "The 09:30 rush aftermath",
+      "text": [
+        "Housekeeping is still recovering from the morning rush: two attendants are walking empty-handed between floors looking for bath mats that don't exist right now.",
+        "Your drying racks hold the last of yesterday's pool towels — needed for the 15:00 pool surge."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Release the pool towels early to the floors with a note to hold 40 back for the 15:00 surge, and radio the revised plan to both leads.",
+          "correct": true,
+          "feedback": "<b>Move stock to the pressure, protect tomorrow's pressure.</b> You solved today's gap without mortgaging this afternoon's — and the radio note means nobody plans around a shelf you already emptied.",
+          "effects": { "xp": 55, "team": 7, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Hold everything until the 15:00 surge — PAR is PAR.",
+          "correct": false,
+          "feedback": "PAR is a target, not a religion. Holding pool towels while rooms go unstocked optimises the board and fails the guests the board exists for.",
+          "effects": { "xp": 15, "guest": -5, "team": -4 }
+        },
+        {
+          "label": "Release everything now and hope the pool stays calm.",
+          "correct": false,
+          "feedback": "Festival week, 96% occupancy, 15:00 sun — the pool will not stay calm. You'd be trading a certain afternoon failure for a certain morning one.",
+          "effects": { "xp": 15, "guest": -5 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "15:00 · Incident",
+      "title": "The splash",
+      "text": [
+        "A new starter comes to you wide-eyed: a splash of the descaler hit his forearm during a dosing top-up. It stings, he says, and he's \"fine, really\".",
+        "The [[sds]] binder is on the wall behind you."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Eyewash/skin rinse for 15 minutes, [[ppe]] check for both of you, read the [[sds]] first-aid section together, then [[incident report]] and supervisor notification.",
+          "correct": true,
+          "feedback": "<b>Rinse first, read second, document always.</b> The SDS tells you exactly what the rinse achieves and when to escalate to medical — and filing it means the next person's dosing gets a safer setup. \"I'm fine\" is not a first-aid protocol.",
+          "effects": { "xp": 55, "team": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "\"You're fine — splash some water on it and get back to the line.\"",
+          "correct": false,
+          "feedback": "Chemical exposure doesn't vote on whether it's serious for 24 hours. Skipping the rinse and the record is how a minor exposure becomes a reportable injury — and how the next person dosing inherits the same risk.",
+          "effects": { "xp": 15, "team": -8 }
+        },
+        {
+          "label": "Send him to the clinic first, everything else when he's back.",
+          "correct": false,
+          "feedback": "Clinic if the SDS says so — but only after the rinse, and never skipping the read and the report. Without the SDS details, even the doctor is guessing about the chemical.",
+          "effects": { "xp": 25, "team": 2 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Friday gate",
+      "title": "The laundry week",
+      "prompt": "Friday's board: linen availability, batch quality, and the people who run the room.",
+      "checks": [
+        { "meter": "budget", "min": 65, "label": "Budget — PAR held, replacements down" },
+        { "meter": "team", "min": 65, "label": "Team — no one dosing without [[ppe]]" },
+        { "meter": "guest", "min": 65, "label": "Guest — no room ran dry" }
+      ],
+      "passText": "<b>The river flowed.</b> Linen reached every floor, nothing was ruined, nobody was hurt, and the PAR board didn't scream once. The quietest department is the one doing it right.",
+      "failText": "<b>One line slipped.</b> Laundry failures surface elsewhere — a dry floor, a stained shirt, a dosing shortcut. Trace yours back to its source before next week.",
+      "passEffects": { "xp": 70, "budget": 4, "team": 4 },
+      "failEffects": { "xp": 20 },
+      "cta": "Check the board"
+    },
+    {
+      "type": "end",
+      "title": "Laundry — signed off",
+      "text": [
+        "You can now read a [[sds]], split a mixed cart, defend a PAR board, treat a stain before it sets, and say \"log a work order\" instead of \"give it a yank\".",
+        "Your trainer's note on the way out: <b>*understands the river.*</b>",
+        "Next stop: the floors themselves — where all this linen ends up, and where a room gets turned from departed to sellable in under thirty minutes."
+      ]
+    }
+  ]
+}

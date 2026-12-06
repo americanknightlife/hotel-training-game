@@ -1,0 +1,279 @@
+{
+  "id": "ch9-safety",
+  "title": "Safety: Bring Everyone Home",
+  "department": "Capstone · Emergency & Safety",
+  "win": "Every department, every number, every crisis — handled as one team. And at the end of it, every guest and every colleague went home safe. That's the job. <b>Professional Property Manager.</b>",
+  "completion": "Capstone signed off: Safety. The house runs because nothing on it runs ahead of people.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Graduation day · 07:00",
+      "title": "The last training room",
+      "text": [
+        "Your trainer closes the door and the mood changes — no radios, no boards, no [[p&l]]. Just a slide that reads: <b>\"Nobody has ever had a five-star review.\"</b>",
+        "\"Everything you've learned — the greetings, the linen, the audits — exists to be delivered by people who go home in one piece. Safety isn't a department here. It's the condition on which every other department operates.\"",
+        "Today is the last test. It's the only one where the pass mark is non-negotiable."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Run me through the scenarios — I want the reflexes, not just the answers.\"",
+          "correct": true,
+          "feedback": "<b>Reflexes, exactly.</b> In a real emergency nobody recalls a document — they recall a drill. The scenarios today are designed so the right move becomes the obvious move.",
+          "effects": { "xp": 40, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Is this the part where we memorise extinguisher colours?\"",
+          "effects": { "xp": 20 },
+          "feedback": "Colour codes are ten seconds of study — worth knowing, but the actual life-saving skill is sequence: alarm, account, evacuate, then only then fight a small fire if you're trained and it's safe."
+        },
+        {
+          "label": "\"Safety videos — got it. Can I skim?\"",
+          "effects": { "xp": 10, "team": -3 },
+          "feedback": "The people who skimmed the safety module are the ones the [[incident report]] gets written about later. These ten minutes are the highest-ROI reading in the building."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Emergency",
+      "title": "The alarm sounds",
+      "prompt": "The fire alarm sounds while you're on floor 6 with a full cart. What's your sequence?",
+      "options": [
+        { "label": "Leave the cart, assist guests toward the stairs, account for your team at the assembly point — never the lifts", "correct": true },
+        { "label": "Finish stripping the room first — alarms are usually drills or toasters" },
+        { "label": "Take the lift down with the cart to save time" },
+        { "label": "Call the duty manager to ask if it's a real alarm" }
+      ],
+      "answer": 0,
+      "explain": "<b>People, then stairs, then roll call.</b> Carts, calls, and lifts all cost the two minutes a real fire doesn't give you. Hotels drill monthly so that when it isn't a drill, your legs already know the way.",
+      "effects": { "xp": 45, "team": 5 }
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Evacuation",
+      "title": "Your [[fire drill]] checklist",
+      "prompt": "The real [[fire drill]] just sounded — this time you're the floor lead. Tick what belongs on your list, in the order you'd do it:",
+      "ordered": true,
+      "items": [
+        "Walk your floor, calling out to guests in corridors and rooms",
+        "Account for every guest on your floor at the assembly point",
+        "Leave your cart, door, and lift calls — stuff doesn't evacuate",
+        "Report your floor count to the incident controller, high or low",
+        "Direct guests to the stairs; hold lifts closed to everyone",
+        "Note and report anyone unaccounted for — by room number"
+      ],
+      "required": [4, 2, 0, 5, 3, 1],
+      "submitLabel": "Complete the drill",
+      "passFeedback": "<b>Correct order.</b> Route people to the stairs and shut the lifts first, drop the gear, sweep and call, escalate the unaccounted-for by room number, report the count, then account at assembly. Every number reported is a name attached to it.",
+      "failFeedback": "<b>Out of order.</b> Reporting a count before you've swept for stragglers is a number that lies — and a cart left blocking a corridor is exactly what a real evacuation can't afford.",
+      "passEffects": { "xp": 60, "team": 6, "guest": 4 },
+      "failEffects": { "xp": 15, "team": -4 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Scenario",
+      "title": "The lift, the guest, the stairs",
+      "text": [
+        "Evacuation day. At the stairwell door on 6: an elderly guest with a walker, breathing hard, and a staff lift that <i>could</i> take her down — if anyone were willing to use it.",
+        "The alarm is still sounding. The assembly point is counting."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Stay with her on the stairs at her pace, send a runner ahead with her room number and description to the incident controller, and keep her party together.",
+          "correct": true,
+          "feedback": "<b>Never the lift, always the plan.</b> Lifts fail in fires and trap their occupants — that rule has no exceptions for sympathy. What you <i>can</i> do is slow to her speed, send her identity ahead so nobody searches a floor she's already left, and treat her as a person, not a delay.",
+          "effects": { "xp": 60, "guest": 6, "team": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Put her in the staff lift — it's a controlled descent and she can't manage the stairs.",
+          "correct": false,
+          "feedback": "The controlled descent becomes a vertical coffin the moment the smoke reaches the shaft — which is what shafts are designed to do. The rule exists because the exceptions are how people die.",
+          "effects": { "xp": 20, "guest": -4, "team": -6 }
+        },
+        {
+          "label": "Leave her at the stair door and run ahead to report her to the controller.",
+          "correct": false,
+          "feedback": "Now she's alone, frightened, and stationary in an evacuation zone while you carry a description instead of a person. Never leave a mobility-limited guest unattended on a stairwell.",
+          "effects": { "xp": 20, "guest": -8, "team": -4 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Scenario",
+      "title": "Room 508, silent",
+      "text": [
+        "DND on 508 for 26 hours. The guest's phone goes to voicemail, the Do-Not-Disturb has never lifted, and a colleague jokes that they're \"probably just on holiday from their family\".",
+        "Your trainer's rule: <b>welfare checks follow procedure, not vibes.</b>"
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Notify the duty manager, attempt contact by phone and door knock with a second staff member present, and follow the property's [[welfare check]] escalation to entry if there's still no response.",
+          "correct": true,
+          "feedback": "<b>Procedure, witnesses, escalation.</b> Two staff, documented attempts, a manager informed — and entry only through the established chain. Every hotel has found the reason these procedures exist; you never want to be the one improvising a first.",
+          "effects": { "xp": 60, "guest": 5, "team": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Use your master key and check yourself — better to know.",
+          "correct": false,
+          "feedback": "A lone entry into an occupied room without escalation is a boundary violation even with good intentions — and if something's wrong, you're now an untrained first responder alone with it.",
+          "effects": { "xp": 20, "team": -5, "guest": -4 }
+        },
+        {
+          "label": "Leave it — DND is DND until checkout.",
+          "correct": false,
+          "feedback": "\"Until checkout\" is how a medical emergency becomes a discovery. Twenty-six hours of silence past departure time is the trigger; the procedure exists precisely for this.",
+          "effects": { "xp": 15, "guest": -8, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "timer",
+      "eyebrow": "Scenario",
+      "title": "The spill in the corridor",
+      "timerLabel": "Guests approaching from both ends",
+      "seconds": 40,
+      "prompt": "A cleaning chemical jug has split in the ground-floor corridor — fumes, visible pool, and guests walking toward it from both directions. <b>First minute?</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Stop both guest flows and cordon the area first, ventilate, identify the chemical from its [[sds]], then clean with [[ppe]] — never against the fumes.",
+          "correct": true,
+          "feedback": "<b>People, perimeter, knowledge, then cleanup — in that order.</b> Roping the corridor takes twenty seconds and makes everything after it safe; the SDS tells you whether water or neutraliser is right; and you never walk into a fume cloud to chase a puddle.",
+          "effects": { "xp": 60, "guest": 5, "team": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Grab the mop and bucket immediately — speed limits the exposure.",
+          "correct": false,
+          "feedback": "You become the exposure: an unmixed chemical on an unmapped floor, no [[ppe]], guests still walking into it behind you. Ninety seconds of cordon outperforms sixty seconds of hero.",
+          "effects": { "xp": 20, "team": -5, "guest": -3 }
+        },
+        {
+          "label": "Radio housekeeping to handle it and keep the corridor clear yourself.",
+          "correct": false,
+          "feedback": "Half right — the radio comes, but after the cordon: your first job is the guests, because the right responder is ninety seconds away and the pool isn't waiting.",
+          "effects": { "xp": 30, "guest": 2, "team": 2 }
+        }
+      ],
+      "timeout": {
+        "feedback": "A guest walks through it, tracks it to the lobby carpet, and the fumes reach the breakfast seating. Now it's an [[incident report]], a deep clean, and a complaint — all preventable in twenty seconds.",
+        "effects": { "guest": -6, "xp": 5 }
+      }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Scenario",
+      "title": "The guest on the floor",
+      "text": [
+        "Breakfast queue: a guest collapses. People stand over him, phones out, someone says \"move him to the chair\".",
+        "You are the first trained responder on the scene. The hotel's AED is behind the front desk, 40 seconds away."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Check responsiveness and breathing, send two runners (AED + duty manager + clear the space), and stay with him — don't move him unless he's in danger.",
+          "correct": true,
+          "feedback": "<b>Delegate the running, stay with the patient.</b> One calm person assessing, two runners (AED and manager), a cleared circle for air — this is the whole first-response script. Moving an unassessed collapse causes the injuries people then blame the fall for.",
+          "effects": { "xp": 65, "guest": 6, "team": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Move him into a chair and loosen his collar while someone calls an ambulance.",
+          "correct": false,
+          "feedback": "You've moved an unassessed patient — if it's cardiac or spinal, you've converted a collapse into an injury — and nobody's fetched the AED, which is the intervention that actually buys minutes.",
+          "effects": { "xp": 25, "guest": -5, "team": -4 }
+        },
+        {
+          "label": "Clear everyone away and wait for the ambulance alone with him.",
+          "correct": false,
+          "feedback": "Space and calm, yes — but alone with no AED and no manager means the two most useful minutes of the response are spent waiting instead of running.",
+          "effects": { "xp": 30, "guest": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Scenario",
+      "title": "The lift with everyone in it",
+      "text": [
+        "The staff lift stops between floors with three colleagues inside — the doors won't open and the alarm button seems dead. Guests are waiting for the lift that isn't coming.",
+        "Your radio works. The building has a rescue service contract. Someone has to run this."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Talk to the trapped trio continuously, call the lift rescue contract immediately, keep guests off the lift lobby, and update the duty manager — reassurance with a clock attached.",
+          "correct": true,
+          "feedback": "<b>Communication is the rescue until rescue arrives.</b> People in a stopped lift need a voice more than anything — panic starts at silence. Continuous contact, the contracted response en route, a kept-clear lobby, and management informed means everyone has a job while you wait.",
+          "effects": { "xp": 65, "team": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Pry the doors open yourself with a screwdriver — they can't be in there.",
+          "correct": false,
+          "feedback": "Forcing lift doors releases the car into free space from wherever it actually is — you've turned a stopped lift into a fall. Doors are opened by the rescue crew with the car properly braked.",
+          "effects": { "xp": 20, "team": -8, "guest": -4 }
+        },
+        {
+          "label": "Tell them someone's coming and go back to your floor.",
+          "correct": false,
+          "feedback": "\"Someone's coming\" is the first thirty seconds of a voice — not the whole response. Abandoned voices are how a routine stop becomes a trauma story your team tells for years.",
+          "effects": { "xp": 25, "team": -6 }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "After the fact",
+      "title": "The [[incident report]]",
+      "prompt": "The situation is handled. Now the paperwork — what belongs in the [[incident report]]?",
+      "items": [
+        "What happened, in factual order — no opinions, no blame",
+        "Date, exact time, and location including room or zone numbers",
+        "Names of everyone involved: guest, staff, witnesses",
+        "Action taken immediately, and by whom",
+        "Your opinion of who is at fault",
+        "Notifications made — duty manager, engineer, medical",
+        "Follow-up required and who owns it"
+      ],
+      "required": [0, 1, 2, 3, 5, 6],
+      "submitLabel": "File the report",
+      "passFeedback": "<b>Clean report.</b> Facts, times, places, people, actions, notifications, follow-up — and crucially <i>no blame opinion</i>. Reports are read by insurance, lawyers, and future trainers; every adjective you add is a fact you subtract.",
+      "failFeedback": "<b>Not fileable.</b> Missing the who or the when makes it unusable — and including a fault opinion turns a record into an argument the hotel will lose later.",
+      "passEffects": { "xp": 60, "budget": 4, "team": 4 },
+      "failEffects": { "xp": 15, "budget": -3 }
+    },
+    {
+      "type": "target",
+      "eyebrow": "Final check",
+      "title": "The last three numbers",
+      "prompt": "Before the certificate: one last dashboard — because safety never trades against the other three, it underwrites them.",
+      "checks": [
+        { "meter": "guest", "min": 70, "label": "Guest — cared for in every scenario" },
+        { "meter": "team", "min": 70, "label": "Team — nobody was a hero alone" },
+        { "meter": "budget", "min": 70, "label": "Budget — safe work is cheap work" }
+      ],
+      "passText": "<b>All three held — through everything.</b> That's the complete picture: a property that makes money, a team that trusts its leaders, and guests who were looked after — including on the day the alarm went off for real.",
+      "failText": "<b>One line slipped.</b> Safety is the line that underwrites the other two — revisit whichever one broke before you claim the certificate.",
+      "passEffects": { "xp": 120, "team": 6, "guest": 6 },
+      "failEffects": { "xp": 50 },
+      "cta": "Close the training"
+    },
+    {
+      "type": "end",
+      "title": "Bring everyone home",
+      "text": [
+        "That's the whole curriculum: <b>porter, laundry, housekeeping, maintenance, front desk, sales, supervision, management — and safety underneath all of it.</b>",
+        "You started with a luggage trolley and a brass pin. You end knowing why every rule in the building exists: because somebody, once, had a bad morning — and somebody wrote down how to prevent it.",
+        "<i>Be visible. Be useful. Be honest.</i> Now go run a hotel."
+      ]
+    }
+  ]
+}

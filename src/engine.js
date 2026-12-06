@@ -179,6 +179,13 @@
     return true;
   }
 
+  function completedWinChapter() {
+    for (var i = CHAPTERS.length - 1; i >= 0; i--) {
+      if (CHAPTERS[i].win && state.done.indexOf(CHAPTERS[i].id) !== -1) return CHAPTERS[i];
+    }
+    return null;
+  }
+
   /* ---------- Home screen ---------- */
   function renderHome() {
     if (coachingCheck()) return;
@@ -196,16 +203,14 @@
         '</div>';
     }
 
-    if (state.done.length >= CHAPTERS.length && CHAPTERS.length > 0) {
-      var last = CHAPTERS[CHAPTERS.length - 1];
-      if (last && last.win) {
-        html += '<div class="card">' +
-          '<div class="eyebrow">Career Complete</div>' +
-          '<h2>' + esc(RANKS[RANKS.length - 1]) + '</h2>' +
-          '<p>' + richH(last.win) + '</p>' +
-          '<div class="btn-stack"><button class="btn brass" id="certBtn">View your certificate</button></div>' +
-          '</div>';
-      }
+    var winCh = completedWinChapter();
+    if (winCh) {
+      html += '<div class="card">' +
+        '<div class="eyebrow">Career Complete</div>' +
+        '<h2>' + esc(RANKS[RANKS.length - 1]) + '</h2>' +
+        '<p>' + richH(winCh.win) + '</p>' +
+        '<div class="btn-stack"><button class="btn brass" id="certBtn">View your certificate</button></div>' +
+        '</div>';
     }
 
     html += '<div class="card">' +

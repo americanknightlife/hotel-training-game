@@ -1,0 +1,334 @@
+{
+  "id": "ch4-maintenance",
+  "title": "Maintenance",
+  "department": "Engineering",
+  "completion": "Trainer sign-off: Engineering. You can triage a work-order board, isolate safely, and explain an ETA to a guest without a single false promise.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 4 · 07:00 · Engineering",
+      "title": "The board",
+      "text": [
+        "Engineering's board has three columns: <b>OPEN</b>, <b>IN PROGRESS</b>, <b>WAITING PARTS</b>. This morning OPEN has 23 cards on it and the lift is making \"the noise\" again.",
+        "Your trainer, a 20-year chief engineer, taps the board. \"Porters fix what's in front of them. Engineers fix what's <i>behind</i> everything — water, power, air, heat. Every one of these cards is somebody's night, so we start with the ones that ruin nights.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Walk me through how you rank them — guest impact first?\"",
+          "correct": true,
+          "feedback": "<b>The ranking is the whole trade.</b> Safety risk first, then guest-impact in occupied rooms, then sellability (rooms that can't be sold), then comfort, then cosmetic. Learn to rank and you can work any [[work order]] board in any building on earth.",
+          "effects": { "xp": 40, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Which jobs are quickest? I'll clear the board fast.\"",
+          "feedback": "Fast-clearing boards hide slow disasters: the bathroom leak stays OPEN at the bottom while light bulbs fall. Throughput is an engineer's virtue only after triage.",
+          "effects": { "xp": 15, "team": -2 }
+        },
+        {
+          "label": "\"Is the lift noise on the board, or does that just happen?\"",
+          "feedback": "Everything recurring gets a card — \"just happens\" is how a $400 bearing becomes a $40,000 outage. If it makes noise twice, it's a pattern, and patterns get [[deferred maintenance]] numbers attached.",
+          "effects": { "xp": 25, "team": 2 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Triage",
+      "title": "Monday's OPEN column",
+      "prompt": "07:15. Six cards are on the board and you have one engineer until 08:00. <b>What's first?</b>",
+      "screen": {
+        "app": "MaintainIQ — Work Orders",
+        "crumb": "Work Orders › OPEN › Priority sorted",
+        "tabs": ["OPEN", "In Progress", "Waiting Parts", "Preventive"],
+        "active": "OPEN",
+        "table": {
+          "cols": ["ID", "Location", "Issue", "Impact"],
+          "rows": [
+            ["WO-4412", "612 (occupied)", "Water pooling under vanity — supply line weeping", "GUEST / RISK"],
+            ["WO-4413", "Corridor L6", "One dead lamp", "Cosmetic"],
+            ["WO-4414", "118 (vacant)", "AC not cooling — sellable tonight", "SELLABILITY"],
+            ["WO-4415", "Laundry", "Washer #3 door interlock", "Operations"],
+            ["WO-4416", "801 (VIP ETA 14:00)", "Bathroom extractor rattling", "VIP / COMFORT"],
+            ["WO-4417", "Kitchen", "Freezer door seal torn", "FOOD SAFETY"]
+          ]
+        },
+        "note": "Triage rule: safety &gt; occupied-guest impact &gt; sellability &gt; comfort &gt; cosmetic."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "WO-4412 first — water in an occupied room is a slip and damage risk; WO-4417 (food safety) rides along to the 08:00 handover.",
+          "correct": true,
+          "feedback": "<b>Water in an occupied room outranks everything with a clock on it</b> — slip risk, mould, and a guest watching you work. Freezer seal goes out second because food safety never queues. The rest are real; none of them ruin tonight like 612 can.",
+          "effects": { "xp": 55, "team": 5, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "WO-4414 first — that room sells tonight, revenue is the priority.",
+          "correct": false,
+          "feedback": "Sellability matters, but it's third in the rule — behind safety and occupied guests. A vacant room waits; a weeping supply line under a standing guest doesn't.",
+          "effects": { "xp": 20, "budget": 3, "guest": -5 }
+        },
+        {
+          "label": "WO-4416 first — the VIP arrives at 14:00 and rattles carry.",
+          "correct": false,
+          "feedback": "VIP comfort is real but it's a 14:00 deadline, not a live risk — and a rattle is audible only in the bathroom. Meanwhile 612's guest is standing on wet tile right now.",
+          "effects": { "xp": 20, "guest": -3, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Prevention",
+      "title": "The cheapest work in the building",
+      "prompt": "Chief engineer: \"The [[pm]] schedule is 60% of my job. Why?\" What's the right answer?",
+      "options": [
+        { "label": "Scheduled checks catch failures while they're cheap — reactive repairs cost 5–10× more and close rooms", "correct": true },
+        { "label": "It's easier than real repairs" },
+        { "label": "The brand requires it for insurance premiums only" },
+        { "label": "Preventive work doesn't need parts" }
+      ],
+      "answer": 0,
+      "explain": "<b>Preventive maintenance is deferred money.</b> A $40 bearing replaced on schedule beats a $900 compressor failure in August with a closed room and two engineers on overtime. Every PM completed is a complaint that never exists.",
+      "effects": { "xp": 40, "budget": 5, "team": 3 }
+    },
+    {
+      "type": "timer",
+      "eyebrow": "21:40 · Occupied room",
+      "title": "AC failure in 306",
+      "timerLabel": "Sell-out night, guest sleeping in the room",
+      "seconds": 45,
+      "prompt": "306's AC dies on a 96%-occupancy night: room is occupied, guest is in bed, and the forecast tomorrow is hot. <b>First five minutes?</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "Diagnose at the unit with the guest informed, offer a fan + cool room immediately, and start the fix — escalate only if it needs the on-call part run.",
+          "correct": true,
+          "feedback": "<b>Contain, communicate, fix.</b> A fan and an honest ETA (\"I'll know in twenty minutes\") buys goodwill while you find the actual fault — usually a tripped breaker or a condensate switch. Escalation comes when the fix needs a part or a second pair of hands.",
+          "effects": { "xp": 55, "guest": 6, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Move the guest to another room immediately.",
+          "correct": false,
+          "feedback": "It's a sell-out — there is no other room, and moving an occupied room at 21:40 is a bell-and-luggage production for a problem you might fix in ten minutes. Contain first; relocate only if the fix fails.",
+          "effects": { "xp": 20, "guest": -4, "team": -4 }
+        },
+        {
+          "label": "Log it and let the morning shift handle it — nobody repairs AC in the dark.",
+          "correct": false,
+          "feedback": "The guest is lying there in a hot room reading your card that says \"tomorrow\". Night-shift engineering exists precisely for 21:40. Log it <i>and</i> work it.",
+          "effects": { "xp": 15, "guest": -8, "team": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The guest calls the desk at 22:10, then asks to speak to a manager, then posts a photo of your work order card. Ten minutes of containment would have changed the whole story.",
+        "effects": { "guest": -7, "xp": 5 }
+      }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "22:15 · Priority one",
+      "title": "The pipe in 415",
+      "text": [
+        "Radio: a supply line has burst behind 415's vanity — water is moving into the corridor carpet. The room is occupied; the family is at dinner.",
+        "Water and electricity share that ceiling space."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Isolate the zone's water at the cut-off first, kill power to the affected circuit at the panel second, then contain the water and escalate to the duty manager.",
+          "correct": true,
+          "feedback": "<b>Stop the source, then the hazard, then the damage — in that order.</b> Isolation before investigation is the engineer's equivalent of \"safety first\": no heroics in standing water, [[lockout]] applied, and the manager alerted while there's still time to move the family politely.",
+          "effects": { "xp": 60, "guest": 4, "team": 5, "budget": -3 },
+          "tone": "good"
+        },
+        {
+          "label": "Dive in and clamp the line — every minute of water costs thousands.",
+          "correct": false,
+          "feedback": "Every minute of water costs thousands; every second in an energised, flooded ceiling costs a life. Isolation takes 90 seconds and makes the clamp possible safely.",
+          "effects": { "xp": 20, "team": -8, "budget": -5 }
+        },
+        {
+          "label": "Shut the whole building's water — better safe than sorry.",
+          "correct": false,
+          "feedback": "You've now flooded every guest's shower across 268 rooms with a cold-water outage at 22:15. Know your zone cut-offs: precision IS the safety skill here.",
+          "effects": { "xp": 20, "guest": -9, "team": -4 }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Isolation",
+      "title": "Working on dead",
+      "prompt": "You're about to replace a failed extractor fan on a live circuit. Do the isolation in order:",
+      "ordered": true,
+      "items": [
+        "Test your tester on a known live source",
+        "Apply your personal lock and tag to the isolator",
+        "Notify the area — front desk, housekeeping, the room's occupant",
+        "Isolate the circuit and verify it's the right one",
+        "Confirm dead at the point of work, then work",
+        "Remove lock and tag, restore power, test the equipment",
+        "Sign the card complete and log the hour"
+      ],
+      "required": [2, 3, 1, 0, 4, 5, 6],
+      "submitLabel": "Start the job",
+      "passFeedback": "<b>Textbook [[lockout]].</b> Notify so nobody re-energises under you, isolate and verify it's the right circuit, prove your tester works before trusting it, confirm dead at the actual point of work — and only then hands on. Restore, test, sign, log.",
+      "failFeedback": "<b>Sequence breaks = the lock exists for a reason.</b> Testing your tester after trusting the circuit, or removing the lock before the work is finished, is how the power comes back on with your hands inside.",
+      "passEffects": { "xp": 60, "team": 6, "budget": 3 },
+      "failEffects": { "xp": 15, "team": -6 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "10:00 · Guest-facing",
+      "title": "The TV that won't",
+      "text": [
+        "722's TV is dead — the guest is checked in for four nights and works from the room. The part is two days out from the supplier.",
+        "The front desk is waiting on an ETA from you to give the guest."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Part's Thursday. Tell them now, offer the lounge TV and a $25 service gesture today, and I'll flag it daily until it's fixed.\"",
+          "correct": true,
+          "feedback": "<b>Honest ETA + interim comfort + follow-up.</b> Guests handle bad news better than silence, and \"flagged daily\" is what turns a broken amenity into evidence the hotel cares. The front desk can sell that story — but only if you give them the truth first.",
+          "effects": { "xp": 55, "guest": 6, "team": 4, "budget": -2 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Tell them we're waiting on a part — no ETA, parts are unpredictable.\"",
+          "correct": false,
+          "feedback": "\"Unpredictable\" is not an ETA, and a guest who asks twice stops asking and starts reviewing. Thursday, even if Thursday slips, gives the desk something real to manage with.",
+          "effects": { "xp": 20, "guest": -4 }
+        },
+        {
+          "label": "\"Say it's fixed today — I'll find a spare from 118.\"",
+          "correct": false,
+          "feedback": "Cannibalising a sellable room's TV to promise a same-day fix trades one broken amenity for a future vacant-room failure — and if the swap doesn't hold, you've broken a promise instead of managed one.",
+          "effects": { "xp": 20, "guest": -2, "budget": -4 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "13:00 · The money",
+      "title": "Fix now or defer",
+      "text": [
+        "The corridor carpet on 5 has a $900 restretch scheduled. Finance suggests deferring it to next quarter — it's \"only a trip edge\".",
+        "Meanwhile last quarter's deferred lift guide repair is now a $4,200 job with a closed lift for two days."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Do the $900 stretch now, and present the deferral pattern to the GM with the lift numbers as evidence.",
+          "correct": true,
+          "feedback": "<b>Small fixes now, patterns escalated with receipts.</b> A trip edge in a corridor is a [[incident report]] waiting for a guest's ankle — and showing finance last quarter's deferral arithmetic turns \"we'd like money\" into \"here's what avoidance costs\".",
+          "effects": { "xp": 60, "budget": -2, "guest": 4, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Defer it too — finance sets the budget and next quarter is their problem.",
+          "correct": false,
+          "feedback": "Next quarter's problem arrives with a lawsuit photo attached. [[deferred maintenance]] is a loan, and the interest is paid in closures, complaints, and capital requests twice the size.",
+          "effects": { "xp": 20, "guest": -5, "budget": 2 }
+        },
+        {
+          "label": "Do the stretch quietly without telling anyone it was deferred.",
+          "correct": false,
+          "feedback": "Quiet fixes vanish: nobody learns that deferrals compound, and next quarter they'll defer again with no counter-evidence. Spend the $900 and spend the story.",
+          "effects": { "xp": 35, "budget": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "15:00 · The energy run",
+      "title": "The 03:00 spike",
+      "text": [
+        "The [[energy audit]] dashboard shows a nightly 03:00 spike — something in the building is running hard when everything's asleep.",
+        "Your suspect list: kitchen standby, corridor HVAC schedule, or the laundry's \"off\" dryers nobody switches off."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Walk the building at 03:00 with a meter and find it — then fix the schedule, not just the appliance.",
+          "correct": true,
+          "feedback": "<b>Go look at 03:00.</b> The dashboard says when; only the walk says what. And fixing the <i>schedule</i> means the saving repeats every night forever — energy is the one [[budget]] line that pays you back for finding it.",
+          "effects": { "xp": 60, "budget": 7, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Ask departments to switch things off better — send a reminder email.",
+          "correct": false,
+          "feedback": "Reminder emails to staff who are asleep at 03:00 change nothing. The building only does what its timers and switches are set to do — that's the fix.",
+          "effects": { "xp": 20, "budget": -2 }
+        },
+        {
+          "label": "Ignore it — energy is a rounding error next to repairs.",
+          "correct": false,
+          "feedback": "A nightly spike annualises into four figures, and utilities are one of the largest lines on the [[p&l]] you'll be reading in three weeks. Rounding errors that repeat are budgets.",
+          "effects": { "xp": 15, "budget": -5 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "17:00 · The near-miss",
+      "title": "What you saw",
+      "text": [
+        "On your way out you spot a housekeeper standing on a rolling cart to reach a high shelf — three feet off the floor, cart wheels unlocked.",
+        "Nobody saw you see it. She's been here years."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Stop it warmly, get the proper step-stool, then mention the cart's unlocked wheels and why — publicly enough to be seen caring, privately enough to preserve dignity.",
+          "correct": true,
+          "feedback": "<b>Intervene, equip, educate.</b> The step-stool removes the temptation permanently; the wheel note removes the hazard for everyone. And being <i>seen</i> doing this matters: safety culture is built from witnessed moments, not memos.",
+          "effects": { "xp": 60, "team": 7, "guest": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Report it to her supervisor tomorrow — not your department anyway.",
+          "correct": false,
+          "feedback": "Tomorrow she'll have stood on that cart four more times, and your report will read like paperwork. Near-misses get intervened on in the moment — that's what makes them near instead of missed.",
+          "effects": { "xp": 20, "team": -6 }
+        },
+        {
+          "label": "Say nothing — she's experienced and knows her own limits.",
+          "correct": false,
+          "feedback": "Experience is what tells her she's gotten away with it so far. Falls from cart-height are the classic avoidable hospitality injury — you saw a hazard, so you own it.",
+          "effects": { "xp": 15, "team": -5 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Friday gate",
+      "title": "Engineering's week",
+      "prompt": "Friday close: what the building says about the people who keep it running.",
+      "checks": [
+        { "meter": "budget", "min": 65, "label": "Budget — PMs completed, deferrals fought" },
+        { "meter": "team", "min": 65, "label": "Team — every isolation done correctly" },
+        { "meter": "guest", "min": 65, "label": "Guest — no room stayed broken" }
+      ],
+      "passText": "<b>The building held.</b> Rooms worked when guests needed them, the board shrank instead of grew, and nobody went home with a story about a lock that wasn't applied. Invisible, until it isn't.",
+      "failText": "<b>One line slipped.</b> Engineering failures are quiet until they're loud — find which line slipped before it finds a guest.",
+      "passEffects": { "xp": 70, "budget": 5, "team": 5 },
+      "failEffects": { "xp": 20 },
+      "cta": "Check the board"
+    },
+    {
+      "type": "end",
+      "title": "Engineering — signed off",
+      "text": [
+        "You can now rank a work-order board, isolate a circuit in the right order, give a guest an honest ETA, argue a deferral with evidence, and find a 03:00 energy thief.",
+        "Your chief engineer's note: <b>*knows what's behind the wall.*</b>",
+        "Congratulations — every department in this building has now taught you its trade. Next: the front desk, where all of it meets the guest and the money."
+      ]
+    }
+  ]
+}

@@ -24,6 +24,7 @@ Progress is saved automatically in the browser (`localStorage`).
 | 6 | Sales & P&L | **Full P&L**: ADR, RevPAR, GOP, labor %, channel mix, upselling |
 | 7 | Supervisor → Asst. Manager | Rosters, escalation, complaint handling (LEARN) |
 | 8 | Run the Hotel | Final exam: keep Guest, Team, and Budget healthy through a crisis |
+| 9 | Safety: Bring Everyone Home | Capstone: evacuation, welfare checks, emergency response, incident reports |
 
 Three meters govern everything: **Guest satisfaction**, **Team morale**, **Budget**. You cannot win by sacrificing one for the others — that's the whole philosophy of the game.
 

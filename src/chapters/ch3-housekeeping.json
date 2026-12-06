@@ -1,0 +1,364 @@
+{
+  "id": "ch3-housekeeping",
+  "title": "Housekeeping",
+  "department": "Guest Floors",
+  "completion": "Trainer sign-off: Housekeeping. You can turn a departure in under thirty minutes, pass an inspection, and know exactly when not to enter a room.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 3 · 08:00 · Floor 6",
+      "title": "Thirteen rooms, one cart",
+      "text": [
+        "Your cart is loaded, your radio is on, and your board reads: <b>11 departures, 2 stayovers, 1 VIP arrival by 14:00.</b> Thirteen rooms before the lunch rush.",
+        "Your trainer walks the first room with you. \"Housekeeping isn't speed — it's <i>sequence</i>. Do the steps in order, every room, and the speed arrives on its own. Skip a step and you'll make it up at inspection, in front of everybody.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Show me the sequence in one room until I can do it without being watched.\"",
+          "correct": true,
+          "feedback": "<b>Repetition builds the muscle that speed needs.</b> The sequence — strip, clean, bath, bed, floors, restock, final look — is the same in every hotel you'll ever work in. Learn it once and every property's training week feels like home.",
+          "effects": { "xp": 40, "team": 4, "guest": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Which floors are the fastest to clear?\"",
+          "feedback": "Asking which rooms are easy is asking where standards matter least. Your board is your board — the sequence makes them all the same speed by week's end.",
+          "effects": { "xp": 15, "team": -2 }
+        },
+        {
+          "label": "\"Can I just work ahead on tomorrow's departures?\"",
+          "feedback": "Cleaning a room the guest hasn't left yet is how you walk in on a stayover. Today's board, today's rooms — the system will hand you tomorrow when it's tomorrow.",
+          "effects": { "xp": 10, "guest": -3 }
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Sequence of service",
+      "title": "The room order",
+      "prompt": "Put the room in the right order — tick the steps in the sequence you'd actually perform them:",
+      "ordered": true,
+      "items": [
+        "Strip and bag soiled linen; check pockets and under furniture",
+        "Bathroom: sanitise, glass, fixtures, fresh amenities",
+        "Bed: fresh linen, hospital corners, presentation",
+        "Floors: vacuum edges last so you don't re-dirty your path",
+        "Trash and recycling emptied, liners replaced",
+        "Final look: lights, curtains, [[amenity]] alignment, door re-secure",
+        "Restock: towels to [[par level]], coffee, stationery"
+      ],
+      "required": [0, 4, 1, 2, 6, 3, 5],
+      "submitLabel": "Run the sequence",
+      "passFeedback": "<b>Textbook order.</b> Strip first (you can't clean around a made bed), trash early, bath and bed in the middle, restock once you know what's needed, floors near the end so you walk out clean — and the final look is the guest's first impression of your work, so it goes last.",
+      "failFeedback": "<b>Out of order.</b> Vacuuming before making the bed means the floor gets dirtied again; restocking before stripping means carrying towels you should have replaced anyway. Sequence <i>is</i> the speed.",
+      "passEffects": { "xp": 55, "guest": 5, "team": 4 },
+      "failEffects": { "xp": 15, "guest": -3 }
+    },
+    {
+      "type": "timer",
+      "eyebrow": "11:00 · Departure wave",
+      "title": "The 30-minute turn",
+      "timerLabel": "Arrivals queue at 14:00",
+      "seconds": 45,
+      "prompt": "Four departures just checked out back-to-back and two are early-arrival promises. Housekeeping's board shows all four as <b>vacant</b> now. <b>Which order?</b>",
+      "options": [
+        {
+          "k": "Best",
+          "label": "The two early-arrival promises first, then the others by arrival time — and tell the desk the revised release times now.",
+          "correct": true,
+          "feedback": "<b>Clean by the arrival clock, not the board order.</b> And the radio call is the move people forget: a desk that knows 412 releases at 12:15 can promise it — a desk guessing makes promises you'll break.",
+          "effects": { "xp": 50, "guest": 6, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Top to bottom by room number — it's fair and predictable.",
+          "correct": false,
+          "feedback": "Fair to the board, unfair to the guests: a guest waiting in the lobby doesn't care that 618 sorts before 622. Sequence serves them, not the sheet.",
+          "effects": { "xp": 15, "guest": -5 }
+        },
+        {
+          "label": "Start all four partially — a bit of progress everywhere.",
+          "correct": false,
+          "feedback": "Four half-cleaned rooms are four unsellable rooms. Finish one, release it, move on — completed rooms are the only currency the desk can spend.",
+          "effects": { "xp": 15, "guest": -6, "team": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "Early arrivals stand at the desk while four rooms sit half-finished. The queue grows and every \"fifteen more minutes\" costs credibility.",
+        "effects": { "guest": -5, "xp": 5 }
+      }
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Policy",
+      "title": "The DND at 11:30",
+      "prompt": "Room 508 shows <b>[[dnd]]</b> since yesterday evening. It's 11:30 and it's a departure day. What do you do?",
+      "options": [
+        { "label": "Skip it, flag it on the board for the supervisor, and continue — re-check after the standard departure window", "correct": true },
+        { "label": "Knock loudly three times and enter anyway — the guest has checked out" },
+        { "label": "Open the door an inch and shout that you're cleaning" },
+        { "label": "Leave it all day and let the next shift deal with it" }
+      ],
+      "answer": 0,
+      "explain": "<b>DND means do not disturb until a supervisor clears it.</b> The guest may still be asleep, resting, or unwell — a departure-day [[welfare check]] by the supervisor at the right hour is the correct escalation. Never enter on assumption; never shout through a cracked door.",
+      "effects": { "xp": 40, "guest": 5, "team": 3 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "13:00 · Stayover",
+      "title": "The room that's still occupied",
+      "text": [
+        "You knock, announce \"Housekeeping!\" and wait — twice. Behind the door, a guest calls back: \"Come in, I'm on a call, just doing the bathroom please.\"",
+        "He's in the room. His laptop is open. His jacket is on the chair."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Confirm what he wants done, clean only the bathroom and vacate quickly, leave the rest untouched, and note the room as stayover-serviced.",
+          "correct": true,
+          "feedback": "<b>The guest scripts the service.</b> Knock, announce, wait, ask, do exactly what was agreed, leave quietly — and the note means the next attendant doesn't knock twice more. Stayover service is hospitality at its most respectful.",
+          "effects": { "xp": 50, "guest": 7, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "Do the full clean quickly while he's on the call.",
+          "correct": false,
+          "feedback": "Making his bed while he presents to his board is not service — it's an intrusion with a laundry basket. Full service goes to rooms you've been given; occupied rooms go as invited.",
+          "effects": { "xp": 15, "guest": -7 }
+        },
+        {
+          "label": "Mark it done and skip it — he can call for service later.",
+          "correct": false,
+          "feedback": "He asked for the bathroom; you've now recorded work nobody did. A false \"serviced\" flag is how the next attendant walks past a guest's explicit request.",
+          "effects": { "xp": 10, "guest": -6, "team": -3 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Room status",
+      "title": "The board at 13:45",
+      "prompt": "Your board, 15 minutes before the arrival wave. <b>Which room gets your hands next?</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Housekeeping › Floor 6 › Status",
+        "tabs": ["Board", "Arrivals", "Inspections", "Out of Order"],
+        "active": "Board",
+        "table": {
+          "cols": ["Room", "Status", "Guest", "Notes"],
+          "rows": [
+            ["612", "Vacant dirty", "Alvarez (VIP) — ETA 14:00", "Early-arrival promise"],
+            ["614", "Vacant dirty", "Chen — ETA 15:30", ""],
+            ["618", "Vacant ready", "—", "Inspected 12:10"],
+            ["620", "Occupied", "Osei — stayover", "Service refused at 13:10"],
+            ["622", "Vacant dirty", "Group — ETA 16:00", "Rooming list pending"]
+          ]
+        },
+        "note": "Inspection takes ~5 minutes. Your supervisor is on floors 7–8."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "612 — VIP with an early-arrival promise, then request the supervisor down for its inspection.",
+          "correct": true,
+          "feedback": "<b>Promise first, then sequence the rest by clock.</b> 612 has a commitment attached to it; 614's guest isn't due for 90 minutes. And calling the supervisor for the VIP inspection now means the room releases the minute it's clean.",
+          "effects": { "xp": 55, "guest": 6, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "620 — finish the occupied room while the board is quiet.",
+          "correct": false,
+          "feedback": "Its guest just refused service — the room isn't waiting on you, and there's a promised VIP two doors down. Read the notes as loud as the statuses.",
+          "effects": { "xp": 15, "guest": -5 }
+        },
+        {
+          "label": "614 — closest to the lift, quickest win.",
+          "correct": false,
+          "feedback": "Quickest for you, not for the guest waiting at 14:00. The board isn't a to-do list sorted by convenience — it's sorted by promises.",
+          "effects": { "xp": 15, "guest": -6 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "14:20 · Inspection",
+      "title": "The red tag",
+      "text": [
+        "Your supervisor's red tag is on room 618 — which you cleaned at 11:40. The note: <b>*hair on bath mat, amenity tray crooked, second drawer dusty.*</b>",
+        "Two attendants are passing in the corridor. Your face is hot."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Thanks — I'll fix all three now.\" Re-clean it yourself, thank her privately, and add \"under drawers\" to your own final-look routine.",
+          "correct": true,
+          "feedback": "<b>Accept, fix, adjust — in public, without flinching.</b> Inspections exist to protect the guest, not to grade you; the attendants watching saw someone take a red tag like a professional. And you turned three notes into a personal checklist item.",
+          "effects": { "xp": 55, "team": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"It was fine when I left — someone must have used it after.\"",
+          "correct": false,
+          "feedback": "Maybe — and you'll never prove it. The moment you argue a red tag is the moment inspections become adversarial. Fix it first; discuss patterns privately if you believe you have one.",
+          "effects": { "xp": 15, "team": -5 }
+        },
+        {
+          "label": "Re-clean the three items only, quietly, and skip mentioning it.",
+          "correct": false,
+          "feedback": "The work got done; the learning didn't. A private word to your supervisor — \"what else should I be checking?\" — is how red tags turn into skills instead of resentment.",
+          "effects": { "xp": 25, "team": 1 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "15:00 · Minibar",
+      "title": "The disputed bottle",
+      "text": [
+        "Your minibar check shows two sodas consumed in 622. The guest at the desk says: \"We haven't touched it — we only arrived an hour ago.\"",
+        "The usage card and the restock log both show yesterday's entries."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Pull both logs before answering, show the timestamps, and if yesterday's entry wasn't cleared at check-out, void it and log the housekeeping error.",
+          "correct": true,
+          "feedback": "<b>Verify before you accuse — including yourself.</b> A restock that didn't clear at departure is a housekeeping miss, not a guest lie. Catching your own department's error before the guest does is what earns the benefit of the doubt next time.",
+          "effects": { "xp": 55, "guest": 6, "team": 4, "budget": -2 },
+          "tone": "good"
+        },
+        {
+          "label": "Point at the usage card — two records agree, so the guest must have them.",
+          "correct": false,
+          "feedback": "Two records agree because one copied the other — yesterday's entries were never cleared. Agreement between logs isn't proof when the timeline says the guest wasn't in the room.",
+          "effects": { "xp": 15, "guest": -8, "team": -3 }
+        },
+        {
+          "label": "Void it without checking — it's only two sodas, not worth the argument.",
+          "correct": false,
+          "feedback": "Right instinct about the money, wrong lesson for the process: if you never check, you'll one day void a real charge — and the [[incident report]] that would have caught the pattern never gets written.",
+          "effects": { "xp": 20, "budget": -3, "guest": 2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "15:40 · Found",
+      "title": "Under the mattress",
+      "text": [
+        "Stripping 614, you find a folded $100 note under the mattress edge. The room was a three-night stay — guest now departed to the airport.",
+        "Nobody saw you find it. The [[lost and found]] envelope book is in the closet."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Seal it in an envelope with room, date, finder's name, and a description; log it and hand it to the supervisor immediately.",
+          "correct": true,
+          "feedback": "<b>Chain of custody, every time — especially when nobody's watching.</b> The log protects the guest's money, the hotel's reputation, and you. Cash found alone and pocketed is the fastest way to end a hospitality career.",
+          "effects": { "xp": 55, "team": 6, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Leave it in the room — the next guest or the returning guest will find it.",
+          "correct": false,
+          "feedback": "The \"next guest\" is the most expensive possible outcome: an unclaimed bill goes to whoever picks it up, and the real owner gets nothing while the hotel absorbs a complaint either way.",
+          "effects": { "xp": 15, "guest": -4, "team": -4 }
+        },
+        {
+          "label": "Hand it to the desk loose with a verbal note, no envelope.",
+          "correct": false,
+          "feedback": "Cash without a sealed, described, signed envelope is a dispute waiting to happen at 17:00 when amounts don't match. Paperwork isn't bureaucracy here — it's the only proof of honesty.",
+          "effects": { "xp": 25, "team": 1 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "17:30 · VIP turndown",
+      "title": "The evening detail",
+      "text": [
+        "Suite 801 gets [[turn-down]] tonight: bed prepared, curtains drawn, amenities refreshed — and a note says the guest travels with a CPAP machine and prefers the outlet side clear.",
+        "Your cart has the standard amenity tray. The note says nothing about the tray."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Clear and dust the outlet side completely, position the tray away from the machine's tubing, and leave the note's preference on tomorrow's briefing.",
+          "correct": true,
+          "feedback": "<b>Serve the person, not the pattern.</b> The standard tray placement would have pushed the machine off its surface — one inch of awareness separated a great turndown from a medical annoyance. And passing the preference forward means the next shift doesn't learn it the hard way.",
+          "effects": { "xp": 55, "guest": 7, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Standard turndown exactly to the checklist — the note didn't ask for changes.",
+          "correct": false,
+          "feedback": "Checklists describe the average guest; this isn't one. The note existed precisely so someone would think — ignoring it makes the whole preference system pointless.",
+          "effects": { "xp": 20, "guest": -5 }
+        },
+        {
+          "label": "Skip the tray entirely to be safe — nothing near the machine.",
+          "correct": false,
+          "feedback": "Safe from the machine, wrong for the guest: he still expects his water and chocolates. Remove the hazard, keep the welcome — both are possible with an inch of thought.",
+          "effects": { "xp": 25, "guest": -2, "budget": -1 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "18:00 · Handover",
+      "title": "The board before you go",
+      "text": [
+        "End of shift. The night board still shows two rooms you touched, one [[work order]] you reported, and a supervisor question about tomorrow's VIP setup.",
+        "Your replacement clocks in in four minutes."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Update both room statuses, confirm the work order number, write the VIP setup note — then a 60-second verbal walk-through before you badge out.",
+          "correct": true,
+          "feedback": "<b>The board is the handover.</b> Accurate statuses, a real work-order number, and a written VIP note mean your replacement never has to guess — and the verbal 60 seconds catches what the board can't say.",
+          "effects": { "xp": 55, "team": 6, "guest": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Leave a verbal note only — you remember everything anyway.",
+          "correct": false,
+          "feedback": "You remember until the elevator. Statuses left stale become rooms sold that aren't clean, or cleaned twice — and memory isn't a system the next person can read.",
+          "effects": { "xp": 15, "guest": -4, "team": -3 }
+        },
+        {
+          "label": "Hand over the physical board and let them read it.",
+          "correct": false,
+          "feedback": "A board is a state, not a story: it won't say <i>why</i> 604's drawer is stuck or that the VIP asked about the outlet. Notes carry the state; voices carry the context. You need both.",
+          "effects": { "xp": 25, "team": 1 }
+        }
+      ]
+    },
+    {
+      "type": "target",
+      "eyebrow": "Friday gate",
+      "title": "The floor's week",
+      "prompt": "Friday night: your floors' numbers, your team's week, and tomorrow's arrivals already promised.",
+      "checks": [
+        { "meter": "guest", "min": 65, "label": "Guest — rooms passed inspection first time" },
+        { "meter": "team", "min": 65, "label": "Team — red tags coached, not weaponised" },
+        { "meter": "budget", "min": 65, "label": "Budget — linen and amenities held to PAR" }
+      ],
+      "passText": "<b>Your floors held.</b> Rooms released when the desk needed them, inspections taught instead of shamed, and nothing ran dry. This is what a good floor looks like from the outside — invisible until you've done it.",
+      "failText": "<b>One number slipped.</b> On a floor, failures travel: a late room becomes a lobby wait, a squeezed attendant becomes a missed detail. Find which one — that's your Monday focus.",
+      "passEffects": { "xp": 70, "guest": 5, "team": 5 },
+      "failEffects": { "xp": 20 },
+      "cta": "Check the board"
+    },
+    {
+      "type": "end",
+      "title": "Housekeeping — signed off",
+      "text": [
+        "You can now run the sequence from muscle memory, turn a room against the arrival clock, handle a DND correctly, survive a red tag, and put $100 in an envelope instead of a pocket.",
+        "Your trainer's note: <b>*guests never see this department working — that's the point.*</b>",
+        "Next: the other side of the wall — when the room you just cleaned needs a repair, you're calling Maintenance. Time to learn what happens on their end of the radio."
+      ]
+    }
+  ]
+}

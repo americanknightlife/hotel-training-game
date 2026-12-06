@@ -56,5 +56,21 @@
   "department head": "The manager responsible for one department — housekeeping, front office, F&B, engineering. Reports to the GM.",
   "pickup": "New reservations booked since the last report for a given date. Watching daily pickup is how revenue managers spot demand changes early.",
   "walk-in": "A guest who arrives without a reservation. Usually charged the best available rate, and a chance to earn a direct guest.",
-  "service recovery": "What you do after a service failure to restore the guest's trust — the fix, done promptly and generously, often turns a complainer into a loyal guest."
+  "service recovery": "What you do after a service failure to restore the guest's trust — the fix, done promptly and generously, often turns a complainer into a loyal guest.",
+  "sds": "Safety Data Sheet — the manufacturer's document for a chemical: hazards, first aid, handling, and storage. Kept where the chemical is used; read before mixing anything.",
+  "uniform": "Staff clothing issued and maintained by the hotel. Laundry cleans, presses, and replaces worn uniforms — a team that looks cared for works cared for.",
+  "inspection": "A supervisor's check of a cleaned room against the standard before release. Failures get re-cleaned — the system catches misses, not blame.",
+  "amenity": "The guest-experience items in a room: bottled water, stationery, toiletries, welcome treats. Small things, noticed when missing.",
+  "stayover": "A guest still in house on a departure day — the room is cleaned around them, by request, never intrusively.",
+  "departure": "Check-out day. The room becomes a departure to be stripped, cleaned, inspected, and returned to sellable status.",
+  "deep clean": "Scheduled heavy cleaning beyond the daily routine: baseboards, vents, behind furniture, carpets. Protects the asset and passes brand inspections.",
+  "lockout": "Lockout/Tagout: isolate and lock a power source before working on it, so nobody can re-energise it while your hands are inside.",
+  "deferred maintenance": "Repairs postponed to save money now. They compound — a $200 fix becomes a $2,000 failure and a closed room.",
+  "triage": "Sorting work by urgency and impact so the worst problems get attention first.",
+  "ppe": "Personal Protective Equipment: gloves, goggles, aprons, masks — worn because the hazard doesn't negotiate.",
+  "fire drill": "A practised evacuation response. Hotels drill regularly so the first real alarm feels like a rehearsal.",
+  "welfare check": "Checking on a guest you haven't seen or heard from — especially a silent DND room. Done by procedure, never casually.",
+  "ergonomics": "Fitting the work to the body: lift with legs, push don't carry, adjust heights. The cheapest injury prevention there is.",
+  "incident report": "The written record of anything that went wrong: what, when, who, action taken. Filed the same shift, every time.",
+  "energy audit": "A systematic check of where and when a building uses energy — meters, schedules, standby loads. Finds the 03:00 spikes that quietly become four figures."
 }
