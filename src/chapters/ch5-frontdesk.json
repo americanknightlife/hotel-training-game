@@ -1,0 +1,473 @@
+{
+  "id": "ch5-frontdesk",
+  "title": "Front Desk: The PMS",
+  "department": "Front Office · Property Management System",
+  "completion": "Trainer sign-off: Front Office. You can now sit down at any PMS in the industry and know exactly where to look.",
+  "scenes": [
+    {
+      "type": "narrative",
+      "eyebrow": "Week 6 · Front desk",
+      "title": "Your first login",
+      "text": [
+        "After the laundry floor and housekeeping corridors, the front desk feels quiet. It isn't — it's just thinking faster than your feet did.",
+        "Your trainer slides the keyboard over. On screen: the [[pms]] — the Property Management System. Every reservation, every key, every dollar in the building passes through this screen.",
+        "\"Forget the buttons,\" she says. \"Every PMS in the world has the same five organs: <b>reservations, rooms, folios, reports, and the business date.</b> Learn the organs and you can drive any software they throw at us next year.\""
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Walk me through the five organs on this one — I'll recognise them on the next.\"",
+          "correct": true,
+          "feedback": "<b>Exactly the right attitude.</b> Software changes every few years; the structure doesn't. Reservations tell you who's coming, rooms tell you what you have, the [[folio]] tells you what they owe, reports tell you how you did, and the business date is the hotel's clock.",
+          "effects": { "xp": 40, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Can I just get the quick-reference card for the buttons?\"",
+          "feedback": "Button cards go stale the day the vendor updates. Understanding <i>what the system is trying to tell you</i> survives every upgrade — that's the point of this training.",
+          "effects": { "xp": 15, "team": -2 }
+        },
+        {
+          "label": "\"I'm more comfortable on the floor than on a computer.\"",
+          "feedback": "Honest — and worth saying out loud, because your trainer can now pace you. But the desk is where the floor work turns into revenue, so let's get comfortable here too.",
+          "effects": { "xp": 15, "guest": -1 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Reservations",
+      "title": "Finding the guest",
+      "prompt": "Marcus Chen arrives tonight. The guest standing in front of you says he has a confirmation. The screen shows a search form — what do you enter first?",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Reservations › Search",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Reservations",
+        "fields": [
+          { "l": "Search by", "v": "Surname / Confirmation / Email" },
+          { "l": "Value", "v": "— enter —" },
+          { "l": "Arrival from", "v": "Today" },
+          { "l": "Arrival to", "v": "Today + 3" }
+        ],
+        "note": "Three guests named <b>Chen</b> arrive in the next 48 hours."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Enter the confirmation number — it points to one reservation, no guessing.",
+          "correct": true,
+          "feedback": "<b>Confirmation first, always.</b> Surname searches produce multiple hits (the screen already warns you), and picking the wrong Marcus Chen means checking a guest into someone else's rate and room type — a privacy problem and a billing mess.",
+          "effects": { "xp": 40, "guest": 5 },
+          "tone": "good"
+        },
+        {
+          "label": "Search \"Chen\" and pick today's arrival from the list.",
+          "correct": false,
+          "feedback": "It works <i>until</i> it doesn't — two Chen arrivals on the same day is routine in a 268-room hotel. Always confirm with a second field: confirmation number, email, or arrival date.",
+          "effects": { "xp": 15, "guest": -4 }
+        },
+        {
+          "label": "Ask the guest to spell his name while you type slowly.",
+          "correct": false,
+          "feedback": "Engaging the guest is good — but the confirmation number is already on his phone. Search tools exist to be precise; use them before you start interviewing your guest.",
+          "effects": { "xp": 15, "guest": -2 }
+        }
+      ],
+      "timeout": {
+        "feedback": "The queue behind him grows and the guest repeats himself. Searching live under pressure is exactly why hotels pre-assign arrivals before the shift starts.",
+        "effects": { "guest": -3, "xp": 5 }
+      }
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Rate codes",
+      "title": "What a rate code really is",
+      "prompt": "Your trainer points at the reservation line: <b>rate code <i>BAR-CORP</i></b>. What does the rate code control?",
+      "options": [
+        { "label": "The price plan: rate amount, cancellation rules, deposit policy, and who may book it", "correct": true },
+        { "label": "Only the nightly price shown on the screen" },
+        { "label": "Which floor the guest is assigned to" },
+        { "label": "The guest's loyalty tier" }
+      ],
+      "answer": 0,
+      "explain": "<b>The whole contract of the rate.</b> [[bar]] (Best Available) is flexible and refundable; corporate rates need an ID; group rates need a contract; promo codes have date windows. When a guest argues about a cancellation fee, the rate code is where the answer lives.",
+      "effects": { "xp": 35, "budget": 3 }
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Arrivals",
+      "title": "The arrivals board",
+      "prompt": "It's 14:00 and the arrivals list is filling up. Your trainer asks: <b>which guest do you action first?</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Front Office › Arrivals › Today",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Arrivals",
+        "fields": [{ "l": "Arrivals", "v": "41 of 63 checked in" }, { "l": "Rooms ready", "v": "38 vacant ready" }],
+        "table": {
+          "cols": ["ETA", "Guest", "Room", "Rate code", "Status"],
+          "rows": [
+            ["12:00", "Alvarez, R. (VIP)", "801", "BAR-VIP", "EARLY — waiting"],
+            ["14:00", "Osei, K.", "511", "CORP3", "Guaranteed"],
+            ["15:30", "Brennan (walk-in)", "—", "BAR", "Not checked in"],
+            ["16:00", "Tour group (22)", "301–318", "GRP", "Rooming list pending"]
+          ]
+        },
+        "note": "Housekeeping reports: 801 is <b>being cleaned now</b>, ready ~14:25."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Ms. Alvarez — she's already here, she's a VIP, and her room isn't ready yet.",
+          "correct": true,
+          "feedback": "<b>Handle the waiting guest first.</b> An early VIP standing in the lobby with an unfinished room is the highest-risk moment on this screen: acknowledge her, confirm the 14:25 promise, offer a seat and a drink, and <i>keep updating her</i> rather than letting her chase you.",
+          "effects": { "xp": 45, "guest": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "The walk-in — they haven't been assigned a room yet.",
+          "correct": false,
+          "feedback": "Walk-ins are important, but a guaranteed guest who is physically waiting outranks a reservation that hasn't arrived. Work the clock, not the list order.",
+          "effects": { "xp": 15, "guest": -3 }
+        },
+        {
+          "label": "The tour group — 22 guests with no rooming list is the biggest problem.",
+          "correct": false,
+          "feedback": "Big, yes — but their coach is still en route. You have a guest <i>in the building</i> with an unmet promise. Group arrivals get staged with the bell team once the lobby is under control.",
+          "effects": { "xp": 15, "guest": -4, "team": -2 }
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Check-in",
+      "title": "The three checks",
+      "text": [
+        "Ms. Alvarez is at the desk at 14:26 — the room released early. Now the actual check-in: three checks before a key is encoded.",
+        "1. <b>Identity</b> — name and ID match the reservation.<br>2. <b>Guarantee</b> — the [[incidentals]] deposit or card authorization is in place.<br>3. <b>Consent</b> — she sees the rate, the total, and the departure date before she signs."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Run all three out loud, show her the rate and estimate on screen, then encode the key.",
+          "correct": true,
+          "feedback": "<b>Transparent check-in.</b> Guests don't read folios — they read the moment you show them the number. Saying \"three nights at 489, including tax, departing Thursday\" out loud prevents the dispute at check-out that becomes a review online.",
+          "effects": { "xp": 45, "guest": 6, "budget": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "Encode the key quickly — she's been waiting and wants to get upstairs.",
+          "correct": false,
+          "feedback": "Speed feels like service, but skipping the guarantee check is how a disputed folio becomes a bad debt. Thirty seconds now saves an hour of reconciliation later.",
+          "effects": { "xp": 15, "guest": 2, "budget": -5 }
+        },
+        {
+          "label": "Slide the registration slip over and ask her to sign without reading it.",
+          "correct": false,
+          "feedback": "Unsigned-by-understanding registrations are exactly what chargebacks and complaints are made of. The rate read-back is the cheapest insurance in the building.",
+          "effects": { "xp": 10, "guest": -5 }
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Room assignment",
+      "title": "Which room?",
+      "prompt": "You need a room for tonight's late arrival: <b>Mr. Osei, corporate, second stay this month.</b> Which assignment?",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Front Office › Room Assignment",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Arrivals",
+        "fields": [
+          { "l": "Guest", "v": "Osei, K. — CORP3" },
+          { "l": "Preference", "v": "High floor, quiet side" },
+          { "l": "Sell-out?", "v": "No — 62% occupancy" }
+        ],
+        "table": {
+          "cols": ["Room", "Type", "Status", "Notes"],
+          "rows": [
+            ["412", "King", "Vacant ready", "Next to ice machine"],
+            ["715", "King", "Vacant ready", "Quiet side, high floor"],
+            ["305", "2 Queen", "Vacant ready", "Adjoining family in 307"],
+            ["718", "King", "Out of order", "A/C repair — work order open"]
+          ]
+        },
+        "note": "Housekeeping has released 715 at 13:50."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "715 — high floor, quiet side, matches his recorded preference, and it's vacant ready.",
+          "correct": true,
+          "feedback": "<b>Preference + status + sellability.</b> He's a repeat corporate guest: honouring \"quiet side, high floor\" from his profile is what makes him book direct next month. And you only assign [[vacant ready]] rooms — never one still being cleaned or [[ooo]].",
+          "effects": { "xp": 45, "guest": 6, "budget": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "412 — it's ready and closest to the lifts.",
+          "correct": false,
+          "feedback": "Ready, yes — but beside the ice machine, and his profile says quiet side. He'll notice, and next month he'll book the hotel that remembered.",
+          "effects": { "xp": 15, "guest": -3 }
+        },
+        {
+          "label": "718 — it's a king and free tonight, so the repair can wait.",
+          "correct": false,
+          "feedback": "Never sell an [[ooo]] room. An open [[work order]] means an unfixable night for a guest, a guaranteed complaint, and an engineer working past midnight.",
+          "effects": { "xp": 10, "guest": -8, "team": -5 }
+        }
+      ]
+    },
+    {
+      "type": "folio",
+      "eyebrow": "Folio",
+      "title": "Posting night",
+      "prompt": "Ms. Alvarez hands you a restaurant receipt and asks you to \"put it on the room\". Before you post anything: check the folio. <b>Select every line that belongs on her folio — and nothing else.</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Folio › 801 › Alvarez, R.",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Folio",
+        "fields": [
+          { "l": "Folio", "v": "801-1 · Alvarez, R." },
+          { "l": "Balance", "v": "$211.68" },
+          { "l": "Status", "v": "In-house · departure Thu" }
+        ],
+        "note": "Today's postings still to be made. The restaurant receipt is <b>The Terrace, $64.20</b>."
+      },
+      "items": [
+        { "label": "Room charge — Monday night, BAR $189.00", "amount": 189.00 },
+        { "label": "City tax — 12% of room, $22.68", "amount": 22.68 },
+        { "label": "The Terrace restaurant — dinner $64.20 (her receipt)", "amount": 64.20 },
+        { "label": "Minibar — 2 sodas, $9.00 (housekeeping report)", "amount": 9.00 },
+        { "label": "Comp breakfast — service recovery, GM approved $0.00", "amount": 0 },
+        { "label": "Room charge — Mr. Osei, 511, $189.00", "amount": 189.00 },
+        { "label": "The Terrace restaurant — dinner $64.20 (posted again)", "amount": 64.20 },
+        { "label": "Spa treatment — booked, then cancelled, $120.00", "amount": 120.00 }
+      ],
+      "required": [0, 1, 2, 3, 4],
+      "submitLabel": "Post selected charges",
+      "passFeedback": "<b>Clean folio.</b> Room and tax for the night, her dinner, the minibar, and the comp breakfast — the comp is posted at zero so there's a <i>record</i> of the service recovery. Nothing of anyone else's.",
+      "failFeedback": "<b>Folio error.</b> Every wrong posting is either a guest disputing a charge or revenue that never got counted.",
+      "passEffects": { "xp": 50, "guest": 4, "budget": 4 },
+      "failEffects": { "xp": 10, "guest": -5, "budget": -5 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "In-house",
+      "title": "The room move",
+      "text": [
+        "Mr. Osei knocks at the desk at 22:10: a party has started in the adjoining room of 307 and his wall is thumping.",
+        "You have one [[vacant ready]] king left — 715. A [[room move]] at this hour touches three departments: the desk (new key + folio address), housekeeping (old room to dirty, new room to reset), and the bell (luggage)."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Apologise, confirm he keeps his rate and folio, radio housekeeping and bell together, then walk him to 715 yourself.",
+          "correct": true,
+          "feedback": "<b>Move as a team, in one radio call.</b> \"Housekeeping, bell, and front desk — moving 307's issue to 715\" means nobody duplicates work. And confirming the rate doesn't change is what stops him worrying about a second charge at midnight.",
+          "effects": { "xp": 50, "guest": 7, "team": 4 },
+          "tone": "good"
+        },
+        {
+          "label": "Issue the new key and tell him housekeeping will sort the old room tomorrow.",
+          "effects": { "xp": 20, "guest": -4, "team": -5 },
+          "feedback": "His bags would still be in 307, the folio would still point at the old room, and housekeeping would find an \"occupied\" room that nobody occupies. Half-done moves create tomorrow's chaos."
+        },
+        {
+          "label": "Offer him a drink voucher and ask him to tolerate it until morning.",
+          "effects": { "xp": 15, "guest": -7, "budget": -2 },
+          "feedback": "A voucher for a sleepless night isn't service recovery — it's a booking complaint with a paper trail. When you have the room, make the move."
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "eyebrow": "Policy",
+      "title": "The no-show",
+      "prompt": "It's 23:00. A guaranteed reservation for tonight — CARD guarantee, flexible [[rate code]] — has not arrived. What do you do?",
+      "options": [
+        { "label": "Apply the hotel's no-show policy per the rate code, release the room, and note it on the reservation", "correct": true },
+        { "label": "Do nothing — the guest may still come and the room is theirs until midnight anyway" },
+        { "label": "Charge the full stay, whatever the rate code says" },
+        { "label": "Call the guest's mobile repeatedly until they answer" }
+      ],
+      "answer": 0,
+      "explain": "<b>The rate code decides.</b> Most flexible rates charge one night as a [[no-show]]; prepaid rates are charged in full; some promo rates are non-refundable. The system usually flags it — your job is to check the code, apply it, and leave a note so the guest understands when they call.",
+      "effects": { "xp": 35, "budget": 4 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "22:40 · Sell-out",
+      "title": "The overbooking",
+      "text": [
+        "The board reads <b>268 sold / 268 available</b> — a full [[house count]] — and the phone rings: a group coach is 40 minutes out with 12 guests whose confirmations were never cancelled.",
+        "You are [[overbooking]] by 12 rooms. This is planned revenue management — and now it's a guest experience problem with a clock on it."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "Call the duty manager now, check nearby sister hotels for availability, and prepare a comp-night + transfer offer before the coach arrives.",
+          "correct": true,
+          "feedback": "<b>Escalate early, arrive with options.</b> [[escalation]] isn't dumping the problem — it's giving the manager time to authorise compensation. Guests who are rebooked <i>before</i> they unload their luggage complain a fraction as much as those refused at 23:00.",
+          "effects": { "xp": 55, "guest": 5, "team": 4, "budget": -6 },
+          "tone": "good"
+        },
+        {
+          "label": "Turn the coach away — their confirmations were never guaranteed.",
+          "effects": { "xp": 15, "guest": -10, "team": -3 },
+          "feedback": "Legally defensible, commercially disastrous: 12 people on a coach with nowhere to sleep will post about it everywhere, and the hotel pays for that in commissions for months."
+        },
+        {
+          "label": "Upgrade 12 in-house suites down to standards and shuffle everyone silently.",
+          "effects": { "xp": 20, "guest": -6, "team": -4 },
+          "feedback": "Now you've moved the problem into the house: guests who paid for suites find themselves relocated. Overbooking is solved with <i>new</i> rooms — comp nights, sister properties, transfers — not by recycling your own guests' bookings."
+        }
+      ]
+    },
+    {
+      "type": "pms",
+      "eyebrow": "Night audit",
+      "title": "The discrepancy",
+      "prompt": "02:00. You're running the [[night audit]] and one figure on the summary doesn't reconcile. <b>Which line is wrong?</b>",
+      "screen": {
+        "app": "HorizonPMS",
+        "crumb": "Night Audit › Manager Summary",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Night Audit",
+        "fields": [
+          { "l": "Business date", "v": "Tue → Wed" },
+          { "l": "Rooms available", "v": "268" },
+          { "l": "Rooms out of order", "v": "6" }
+        ],
+        "table": {
+          "cols": ["Line", "Figure"],
+          "rows": [
+            ["Rooms sold", "233"],
+            ["Occupancy", "86.9%"],
+            ["ADR", "$181.00"],
+            ["Rooms revenue", "$44,680.00"],
+            ["Out of order", "6 rooms"]
+          ]
+        },
+        "note": "233 × $181.00 = ? Grab a calculator before you sign the day off."
+      },
+      "options": [
+        {
+          "k": "Best",
+          "label": "Rooms revenue — 233 × $181 is $42,173.00, not $44,680.00.",
+          "correct": true,
+          "feedback": "<b>Caught it.</b> The revenue line is inflated by $2,507 — likely a posting from the banqueting system landing in rooms. Sign off a wrong number and tomorrow's [[adr]] and [[revpar]] reports lie to the whole leadership team.",
+          "effects": { "xp": 55, "budget": 6 },
+          "tone": "good"
+        },
+        {
+          "label": "Occupancy — 233 of 268 is closer to 87%, so 86.9% is off.",
+          "correct": false,
+          "feedback": "86.9% <i>is</i> 233÷268 — the occupancy line is correct to one decimal. Check the arithmetic on the money before you distrust the percentages.",
+          "effects": { "xp": 15, "budget": -2 }
+        },
+        {
+          "label": "Rooms out of order — the housekeeping report says 4.",
+          "correct": false,
+          "feedback": "Plausible, but the audit summary agrees with engineering's board: six rooms were held. Before you change a figure, reconcile three sources — don't guess from memory at 02:00.",
+          "effects": { "xp": 15, "budget": -3 }
+        }
+      ],
+      "timeout": {
+        "feedback": "You sign off the summary as-is. The GM's morning report shows a phantom $2,507 in rooms revenue — and you'll be the one explaining it.",
+        "effects": { "budget": -6, "guest": -2 }
+      }
+    },
+    {
+      "type": "checklist",
+      "eyebrow": "Night audit",
+      "title": "Closing the business day",
+      "prompt": "Your trainer lets you run tomorrow's audit alone. Enter the steps in the correct sequence:",
+      "ordered": true,
+      "items": [
+        "Set up tomorrow's arrivals (early arrivals flagged, preferences attached)",
+        "Roll the business date forward",
+        "Verify room statuses against the housekeeping board",
+        "Post room, tax, and [[incidentals]] to every folio",
+        "Balance and reconcile the day's revenue",
+        "Run the audit report and hand it to the duty manager"
+      ],
+      "required": [2, 3, 4, 5, 1, 0],
+      "submitLabel": "Run night audit",
+      "passFeedback": "<b>Textbook audit.</b> Statuses first (so you post to the right rooms), then postings, then reconciliation, then the report — <i>then</i> roll the date — and only once the day is closed do you set up tomorrow. Rolling early destroys the day you just balanced.",
+      "failFeedback": "<b>Sequence matters.</b> A step done out of order means either posting to rooms that moved, or rolling a date you haven't balanced.",
+      "passEffects": { "xp": 60, "budget": 5, "team": 3 },
+      "failEffects": { "xp": 15, "budget": -4 }
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "07:00 · Handover",
+      "title": "The early arrival promise",
+      "text": [
+        "The morning shift arrives to a message: Ms. Alvarez's colleague is landing at 09:00 and wants an 11:00 check-in. The first rooms won't release until 11:30.",
+        "Yesterday you promised her room would be early. Today the honest answer is <i>no</i> — but \"no\" delivered well is still service."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Rooms finish at 11:30 — I'll store the bags now, hold the room as a priority, and message you the moment it's ready. Alternatively I can seat you in the lounge with coffee.\"",
+          "correct": true,
+          "feedback": "<b>Realistic promise, immediate comfort, clear next step.</b> Never promise a time you don't control; promise a <i>process</i> you do control. Guests accept delay far more easily than they accept silence or a broken commitment.",
+          "effects": { "xp": 50, "guest": 6, "team": 2 },
+          "tone": "good"
+        },
+        {
+          "label": "\"Yes, of course, we'll have it ready by 11:00.\"",
+          "effects": { "xp": 15, "guest": -8, "team": -4 },
+          "feedback": "Now housekeeping is chasing an impossible promise you made for them — and at 11:01 you'll be the one lying. Under-promise, over-deliver isn't a cliché; it's logistics."
+        },
+        {
+          "label": "\"No, standard check-in is 15:00, I'm afraid.\"",
+          "effects": { "xp": 15, "guest": -5 },
+          "feedback": "Technically true, uselessly delivered. You had a real option — 11:30 with bags and coffee — and you gave her a policy instead of a plan."
+        }
+      ]
+    },
+    {
+      "type": "narrative",
+      "eyebrow": "Week 6 · Debrief",
+      "title": "Why this transfers",
+      "text": [
+        "Your trainer walks you past the desk one last time. \"New software next quarter. You know what the last one did — reservations, rooms, folios, reports, business date. The buttons will move; the organs won't.\"",
+        "That's the whole lesson of the front desk: <b>you didn't learn a product, you learned the shape of the job.</b>",
+        "Tomorrow you're being cross-trained with the reservations and sales team — because next, someone has to explain why the hotel makes money."
+      ],
+      "choices": [
+        {
+          "k": "Recommended",
+          "label": "\"Send me the rate report before the shift — I want to see how last weekend performed.\"",
+          "correct": true,
+          "feedback": "<b>That's the sound of a future property manager.</b> Asking for the numbers unprompted is the single habit most often cited in promotion decisions.",
+          "effects": { "xp": 50, "budget": 4, "team": 3 },
+          "tone": "good"
+        },
+        {
+          "label": "\"I'll be at my station on time.\"",
+          "effects": { "xp": 25, "team": 2 },
+          "feedback": "Reliable — the floor's respect. Now add curiosity to it, and you'll be reading P&Ls before long."
+        },
+        {
+          "label": "\"As long as I don't have to run the audit again.\"",
+          "effects": { "xp": 15, "team": -3 },
+          "feedback": "The night audit is where the hotel's truth is made. Avoid it and you avoid the one process that shows you everything at once."
+        }
+      ]
+    },
+    {
+      "type": "end",
+      "title": "Front Office — signed off",
+      "text": [
+        "You can now open any property management system and find your way: <b>reservations → rooms → folio → reports → business date.</b>",
+        "You've handled a VIP wait, a room move at midnight, a folio with traps in it, an overbooking, and a 02:00 reconciliation — the real texture of a front office week.",
+        "Next: the numbers. Sales, rates, and the statement that decides whether the hotel you just ran is a success — the <b>profit and loss</b>."
+      ]
+    }
+  ]
+}

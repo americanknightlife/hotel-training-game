@@ -80,6 +80,16 @@
     return null;
   }
 
+  // richHTML: authors may use <b>, <i>, <br> in their own content JSON;
+  // still converts [[term]] into tappable glossary buttons.
+  function richH(s) {
+    return String(s).replace(/\[\[([^\]]+)\]\]/g, function (_, t) {
+      var key = t.toLowerCase().trim();
+      var known = Object.prototype.hasOwnProperty.call(GLOSSARY, key) ? key : findKey(t);
+      return '<button class="term" data-term="' + esc(known || key) + '">' + t + '</button>';
+    });
+  }
+
   function chapterIndex(id) {
     for (var i = 0; i < CHAPTERS.length; i++) if (CHAPTERS[i].id === id) return i;
     return -1;
@@ -192,7 +202,7 @@
         html += '<div class="card">' +
           '<div class="eyebrow">Career Complete</div>' +
           '<h2>' + esc(RANKS[RANKS.length - 1]) + '</h2>' +
-          '<p>' + rich(last.win) + '</p>' +
+          '<p>' + richH(last.win) + '</p>' +
           '<div class="btn-stack"><button class="btn brass" id="certBtn">View your certificate</button></div>' +
           '</div>';
       }
@@ -336,18 +346,53 @@
     screen.innerHTML = body;
     var host = document.getElementById('sceneBody');
 
-    if (s.type === 'narrative' || s.type === 'quiz') renderText(host, s, i);
+    if (s.type === 'narrative' || s.type === 'quiz' || s.type === 'pms') renderText(host, s, i);
     else if (s.type === 'timer') renderTimer(host, s, i);
-    else if (s.type === 'checklist') renderChecklist(host, s, i);
+    else if (s.type === 'checklist' || s.type === 'folio') renderChecklist(host, s, i);
     else renderText(host, s, i); // fallback
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  /* ----- fake PMS screen mock ----- */
+  function screenBlock(sc) {
+    if (!sc) return '';
+    var html = '<div class="pms">';
+    html += '<div class="pms-bar"><span class="pms-dot"></span><b>' + esc(sc.app || 'HorizonPMS') + '</b>' +
+      '<span class="pms-crumb">' + esc(sc.crumb || '') + '</span></div>';
+    if (sc.tabs && sc.tabs.length) {
+      html += '<div class="pms-tabs">';
+      sc.tabs.forEach(function (t) {
+        html += '<span class="' + (t === sc.active ? 'on' : '') + '">' + esc(t) + '</span>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="pms-body">';
+    if (sc.fields && sc.fields.length) {
+      html += '<div class="pms-fields">';
+      sc.fields.forEach(function (f) {
+        html += '<div class="pf"><b>' + esc(f.l) + '</b><span>' + esc(f.v) + '</span></div>';
+      });
+      html += '</div>';
+    }
+    if (sc.table && sc.table.rows && sc.table.rows.length) {
+      html += '<div class="pms-tablewrap"><table class="pms-table"><tr>';
+      (sc.table.cols || []).forEach(function (c) { html += '<th>' + esc(c) + '</th>'; });
+      html += '</tr>';
+      sc.table.rows.forEach(function (r) {
+        html += '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+      });
+      html += '</table></div>';
+    }
+    if (sc.note) html += '<div class="pms-note">' + richH(sc.note) + '</div>';
+    html += '</div></div>';
+    return html;
+  }
+
   function textBlock(s) {
-    var out = '';
-    if (s.prompt) out += '<p>' + rich(s.prompt) + '</p>';
-    (s.text || []).forEach(function (p) { out += '<p>' + rich(p) + '</p>'; });
+    var out = screenBlock(s.screen);
+    if (s.prompt) out += '<p>' + richH(s.prompt) + '</p>';
+    (s.text || []).forEach(function (p) { out += '<p>' + richH(p) + '</p>'; });
     return out;
   }
 
@@ -368,18 +413,22 @@
 
   /* ----- narrative: prompt + choices ----- */
   function renderText(host, s, i) {
-    if (s.type === 'quiz' && s.options && !s.choices) {
+    if (s.options && !s.choices) {
+      var hasAnswer = typeof s.answer === 'number';
       s = Object.assign({}, s, {
         choices: s.options.map(function (o, oi) {
-          var right = oi === (typeof s.answer === 'number' ? s.answer : -1);
+          var right = hasAnswer ? oi === s.answer : o.correct === true;
           return {
             label: o.label,
+            k: o.k,
             correct: right,
-            tone: right ? 'good' : 'bad',
-            feedback: right
-              ? (s.explain || 'Correct.')
-              : (s.explain || 'Not quite — review the standard.'),
-            effects: right ? s.effects : (s.wrongEffects || { xp: 5 })
+            tone: hasAnswer ? (right ? 'good' : 'bad') : (o.tone || ''),
+            feedback: hasAnswer
+              ? (s.explain || (right ? 'Correct.' : 'Not quite — review the standard.'))
+              : (o.feedback || 'Handled.'),
+            effects: hasAnswer
+              ? (right ? s.effects : (s.wrongEffects || { xp: 5 }))
+              : (o.effects || {})
           };
         })
       });
@@ -405,7 +454,7 @@
           var tone = c.tone || '';
           if (c.correct === true) b.classList.add('correct');
           if (c.correct === false) b.classList.add('wrong');
-          showFeedback(host, tone, rich(c.feedback || 'Your trainer notes your decision.'), c.effects,
+          showFeedback(host, tone, richH(c.feedback || 'Your trainer notes your decision.'), c.effects,
             'Continue', function () {
               goTo(typeof c.next === 'number' ? c.next : i + 1);
             });
@@ -468,7 +517,7 @@
         finish(function () {
           if (o.correct === true) b.classList.add('correct');
           if (o.correct === false) b.classList.add('wrong');
-          showFeedback(host, o.tone || '', rich(o.feedback || 'Handled.'), o.effects,
+          showFeedback(host, o.tone || '', richH(o.feedback || 'Handled.'), o.effects,
             'Continue', function () { goTo(i + 1); });
         });
       };
@@ -481,7 +530,7 @@
         finish(function () {
           var t = s.timeout || {};
           showFeedback(host, 'bad',
-            '<b>Too late.</b> ' + rich(t.feedback || 'The moment passed — in a hotel, delays become guest complaints.'), t.effects,
+            '<b>Too late.</b> ' + richH(t.feedback || 'The moment passed — in a hotel, delays become guest complaints.'), t.effects,
             'Learn from it', function () { goTo(i + 1); });
         });
         return;
@@ -490,36 +539,67 @@
     }, 1000);
   }
 
-  /* ----- checklist ----- */
+  /* ----- checklist / folio ----- */
   function renderChecklist(host, s, i) {
     var picked = {};
+    var selOrder = [];
+    var items = (s.items || []).map(function (it) {
+      return typeof it === 'string' ? { label: it } : it;
+    });
+    var hasAmounts = items.some(function (it) { return typeof it.amount === 'number'; });
+    var ordered = !!s.ordered;
+
     var html = textBlock(s);
     html += '<div class="checklist">';
-    (s.items || []).forEach(function (it, ii) {
+    items.forEach(function (it, ii) {
       html += '<button class="check-item" data-ii="' + ii + '">' +
-        '<span class="box">✓</span><span>' + rich(it) + '</span></button>';
+        '<span class="box">✓</span><span class="ci-label">' + rich(it.label) + '</span>' +
+        (typeof it.amount === 'number'
+          ? '<span class="ci-amt">' + (it.amount === 0 ? 'comp' : (it.amount < 0 ? '−$' : '$') + Math.abs(it.amount).toFixed(2)) + '</span>'
+          : '') +
+        '</button>';
     });
     html += '</div>';
+    if (hasAmounts) {
+      html += '<div class="folio-total" id="folioTotal"><span>' + (s.totalLabel || 'Folio balance') + '</span><b>$0.00</b></div>';
+    }
+    if (ordered) {
+      html += '<p class="muted" style="margin-top:10px">Steps must be entered in the correct sequence.</p>';
+    }
     html += feedbackBlock();
     html += '<div class="btn-stack"><button class="btn" id="submitChk" disabled>' + (s.submitLabel || 'Submit checklist') + '</button></div>';
     host.innerHTML = html;
 
     var submit = host.querySelector('#submitChk');
+    var totalEl = host.querySelector('#folioTotal');
+
+    function refreshTotal() {
+      if (!hasAmounts || !totalEl) return;
+      var sum = 0;
+      Object.keys(picked).forEach(function (k) { if (picked[k]) sum += items[+k].amount || 0; });
+      totalEl.querySelector('b').textContent = '$' + sum.toFixed(2);
+      totalEl.classList.toggle('posted', sum !== 0);
+    }
+
     Array.prototype.forEach.call(host.querySelectorAll('.check-item'), function (b) {
       b.onclick = function () {
-        var ii = b.getAttribute('data-ii');
+        var ii = +b.getAttribute('data-ii');
         picked[ii] = !picked[ii];
+        if (picked[ii]) selOrder.push(ii);
+        else selOrder = selOrder.filter(function (x) { return x !== ii; });
         b.classList.toggle('on', !!picked[ii]);
-        submit.disabled = Object.keys(picked).filter(function (k) { return picked[k]; }).length === 0;
+        refreshTotal();
+        submit.disabled = selOrder.length === 0;
       };
     });
 
     submit.onclick = function () {
-      var chosen = Object.keys(picked).filter(function (k) { return picked[k]; }).map(Number);
       var required = s.required || [];
-      var missed = required.filter(function (r) { return chosen.indexOf(r) === -1; });
-      var extra = chosen.filter(function (c) { return required.indexOf(c) === -1; });
-      var pass = missed.length === 0 && extra.length === 0;
+      var chosenSet = Object.keys(picked).filter(function (k) { return picked[k]; }).map(Number);
+      var missed = required.filter(function (r) { return chosenSet.indexOf(r) === -1; });
+      var extra = chosenSet.filter(function (c) { return required.indexOf(c) === -1; });
+      var orderOk = !ordered || selOrder.join(',') === required.join(',');
+      var pass = missed.length === 0 && extra.length === 0 && orderOk;
 
       Array.prototype.forEach.call(host.querySelectorAll('.check-item'), function (b, bi) {
         b.disabled = true;
@@ -529,8 +609,16 @@
       submit.disabled = true;
 
       var msg = pass
-        ? (s.passFeedback || '<b>Perfect round.</b> Nothing missed.')
-        : (s.failFeedback || '<b>Not quite.</b> Missed: ' + missed.length + ', wrong extras: ' + extra.length + '.');
+        ? richH(s.passFeedback || '<b>Perfect round.</b> Nothing missed.')
+        : richH(s.failFeedback || '<b>Not quite.</b>');
+      if (!pass) {
+        var detail = [];
+        if (missed.length) detail.push('Missed: ' + missed.map(function (m) { return items[m].label; }).join('; '));
+        if (extra.length) detail.push('Should not have been included: ' + extra.map(function (m) { return items[m].label; }).join('; '));
+        if (ordered && !orderOk && !missed.length && !extra.length) detail.push('The steps are right but the sequence is wrong.');
+        if (detail.length) msg += '<br><span class="muted">' + esc(detail.join(' · ')) + '</span>';
+      }
+
       showFeedback(host, pass ? 'good' : 'bad', msg,
         pass ? s.passEffects : s.failEffects,
         'Continue', function () { goTo(i + 1); });
@@ -542,7 +630,7 @@
     var html = '<div class="card">' +
       '<div class="eyebrow">' + esc(ch.title) + ' — Debrief</div>' +
       '<h2>' + esc(s.title || 'Shift complete') + '</h2>' +
-      (s.text || []).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
+      (s.text || []).map(function (p) { return '<p>' + richH(p) + '</p>'; }).join('') +
       '<div class="summary-grid">' +
         '<div class="s"><b>Guest</b><span>' + state.guest + '</span></div>' +
         '<div class="s"><b>Team</b><span>' + state.team + '</span></div>' +

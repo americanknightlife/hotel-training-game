@@ -217,6 +217,56 @@
     box-shadow: 0 6px 18px rgba(20,33,61,.3); cursor: pointer;
   }
 
+  /* ---------- PMS screen mock ---------- */
+  .pms {
+    background: #101728; border-radius: 10px; overflow: hidden;
+    margin: 4px 0 14px; box-shadow: inset 0 0 0 1px #2a3654;
+    font-size: 13px; line-height: 1.45;
+  }
+  .pms-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: #1b2542; padding: 8px 10px; color: #dfe6f5;
+  }
+  .pms-bar b { font-size: 12px; letter-spacing: .04em; color: #9fb4e8; }
+  .pms-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brass); flex: 0 0 8px; }
+  .pms-crumb { margin-left: auto; font-size: 11px; color: #7f8db3; text-align: right; }
+  .pms-tabs { display: flex; gap: 2px; background: #16203a; padding: 4px 6px 0; overflow-x: auto; }
+  .pms-tabs span {
+    padding: 5px 9px; font-size: 11px; color: #8e9cc4; white-space: nowrap;
+    border-radius: 5px 5px 0 0; background: transparent;
+  }
+  .pms-tabs span.on { background: #26335a; color: #fff; font-weight: 700; }
+  .pms-body { padding: 10px; background: #131b30; color: #d7def0; }
+  .pms-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-bottom: 8px; }
+  .pf b { display: block; font-size: 9.5px; letter-spacing: .1em; color: #6f7fae; text-transform: uppercase; }
+  .pf span { font-size: 13px; color: #eef2fb; font-variant-numeric: tabular-nums; }
+  .pms-tablewrap { overflow-x: auto; margin: 0 -4px; }
+  .pms-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .pms-table th {
+    text-align: left; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase;
+    color: #6f7fae; padding: 5px 8px 5px 0; border-bottom: 1px solid #2a3654;
+  }
+  .pms-table td { padding: 5px 8px 5px 0; border-bottom: 1px solid #1e2946; color: #d7def0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .pms-note {
+    margin-top: 8px; padding: 7px 9px; border-radius: 6px;
+    background: #1d2846; border-left: 3px solid var(--brass); color: #b9c6e8; font-size: 12px;
+  }
+  .pms-note .term { color: #e7cf7a; border-bottom-color: #e7cf7a; }
+
+  /* ---------- Checklist amounts / folio ---------- */
+  .check-item .ci-label { flex: 1; min-width: 0; }
+  .ci-amt {
+    font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums;
+    font-size: 14px; white-space: nowrap;
+  }
+  .folio-total {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--navy); color: #fff; border-radius: 10px;
+    padding: 11px 14px; margin-top: 10px; font-size: 14px;
+  }
+  .folio-total b { font-size: 17px; color: var(--brass-soft); font-variant-numeric: tabular-nums; }
+  .folio-total.posted b { color: #fff; }
+
   /* ---------- End / summary ---------- */
   .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
   .summary-grid .s { background: #f4f6fb; border-radius: 10px; padding: 10px 12px; }

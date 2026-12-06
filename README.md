@@ -63,7 +63,7 @@ If you only change text, the game still works when opened without rebuilding —
   "completion": "Trainer sign-off text…",
   "scenes": [
     {
-      "type": "narrative",          // narrative | quiz | timer | checklist | end
+      "type": "narrative",          // narrative | pms | quiz | timer | checklist | folio | end
       "eyebrow": "Day 1 · 06:45",
       "title": "Your first morning",
       "text": ["Paragraph one…", "Paragraph two with [[folio]] inside."],
@@ -74,6 +74,16 @@ If you only change text, the game still works when opened without rebuilding —
           "effects": { "xp": 30, "guest": 3, "team": 0, "budget": 0 } }
       ]
     },
+    { "type": "pms",                // renders a fake PMS window above the scene
+      "screen": {
+        "app": "HorizonPMS", "crumb": "Reservations › Search",
+        "tabs": ["Reservations", "Arrivals", "In-House", "Folio", "Night Audit"],
+        "active": "Arrivals",
+        "fields": [{ "l": "Arrivals", "v": "41 of 63" }],
+        "table": { "cols": ["ETA", "Guest"], "rows": [["12:00", "Alvarez"]] },
+        "note": "Optional hint line, HTML allowed."
+      },
+      "prompt": "What do you do?", "options": [ /* same as choices */ ] },
     { "type": "quiz", "prompt": "Question?",
       "options": [{ "label": "A" }, { "label": "B" }],
       "answer": 0, "explain": "Why A is right.",
@@ -85,12 +95,19 @@ If you only change text, the game still works when opened without rebuilding —
       "items": ["Item 1", "Item 2"], "required": [0, 1],
       "passFeedback": "…", "failFeedback": "…",
       "passEffects": {}, "failEffects": {} },
+    { "type": "folio",               // checklist with money: shows amounts + running balance
+      "items": [{ "label": "Room charge $189.00", "amount": 189 },
+                { "label": "Comp breakfast", "amount": 0 }],
+      "required": [0, 1], "totalLabel": "Folio balance" },
+    { "type": "checklist", "ordered": true,   // steps must be chosen in sequence
+      "items": ["Step C", "Step A", "Step B"], "required": [1, 2, 0] },
     { "type": "end", "title": "Debrief", "text": ["Closing text…"] }
   ]
 }
 ```
 
 - **`[[term]]`** anywhere in text makes the word tappable and opens its glossary entry (add terms to `src/content/glossary.json`).
+- **HTML is allowed** in `text`, `prompt`, `feedback`, `explain`, `pass/failFeedback`, and `screen.note` (`<b>`, `<i>`, `<br>`). Plain fields (labels, items) are shown literally.
 - **Effects** adjust `guest`, `team`, `budget` (0–100) and `xp`. Timers are *light* — running out costs points, it never ends the game.
 - Chapters unlock in order; each completed chapter grants +200 XP.
 
