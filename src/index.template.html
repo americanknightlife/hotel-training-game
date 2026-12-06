@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#14213d">
 <title>General Manager — Hotel Training Game</title>
+<meta name="description" content="Start as a porter and work every department of a hotel — laundry, housekeeping, maintenance, front desk PMS, P&amp;L, supervision — to Professional Property Manager. Free, phone-friendly, 9 chapters of real hospitality training.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314213d'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23c9a227' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="General Manager — Hotel Training Game">
+<meta property="og:description" content="Start as a porter. Run the hotel. 9 chapters of real hospitality training — PMS, P&amp;L, safety — in one phone-friendly game.">
+<meta property="og:url" content="https://americanknightlife.github.io/hotel-training-game/">
+<meta property="og:image" content="https://americanknightlife.github.io/hotel-training-game/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="General Manager — Hotel Training Game">
+<meta name="twitter:description" content="Start as a porter. Run the hotel. 9 chapters of real hospitality training in one phone-friendly game.">
+<meta name="twitter:image" content="https://americanknightlife.github.io/hotel-training-game/og-image.png">
 <style>
   :root {
     --navy: #14213d;
@@ -321,11 +334,19 @@
   .cert-skills { text-align: left; display: inline-block; margin: 0 auto 14px; padding-left: 26px; font-size: 15px; }
   .cert-skills li { margin-bottom: 5px; }
   .cert-statement { font-size: 14.5px; color: var(--ink-soft); font-style: italic; max-width: 420px; margin: 0 auto 6px; }
+  .cert-name-row { max-width: 420px; margin: 0 auto 14px; text-align: left; }
+  .cert-name-row label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .cert-name-row input {
+    width: 100%; padding: 10px 12px; font-size: 16px; font-family: inherit;
+    border: 1px solid var(--line); border-radius: 8px; background: var(--cream);
+    color: var(--ink); text-align: center; font-weight: 700;
+  }
+  .cert-name-row input:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
 
   /* ---------- Print: certificates only ---------- */
   @media print {
     @page { margin: 16mm; }
-    header, .fab, .modal, .footer-note, .banner, .btn-stack { display: none !important; }
+    header, .fab, .modal, .footer-note, .banner, .btn-stack, .cert-name-row { display: none !important; }
     body { background: #fff; font-size: 14px; }
     main { max-width: none; padding: 0; margin: 0; }
     .card { box-shadow: none; border: none; padding: 0; margin: 0; }

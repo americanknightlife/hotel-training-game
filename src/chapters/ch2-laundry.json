@@ -72,7 +72,7 @@
         "Coloured banquet napkins (first wash alone)",
         "Soiled bathroom mats — separate heavy-soil load",
         "Uniforms with unknown stains — hold for inspection",
-        "Bed linens from a DND room — check for [[incident]] items first",
+        "Bed linens from a DND room — flag anything needing an [[incident report]] first",
         "Fresh tea towels from the executive floor"
       ],
       "required": [1, 2, 3, 4, 5],

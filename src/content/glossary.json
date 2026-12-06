@@ -43,7 +43,7 @@
   "early arrival": "A guest arriving before standard check-in time. Requires a ready room or a realistic promise with luggage storage.",
   "late departure": "A guest staying past standard check-out time. May require a late-checkout fee or an approval.",
   "turn-down": "Evening service in occupied rooms: beds prepared, curtains closed, amenities refreshed.",
-  "LEARN": "A complaint-handling method: Listen, Empathize, Apologize, Resolve, Notify. Used in the front office and by every department.",
+  "learn": "A complaint-handling method: Listen, Empathize, Apologize, Resolve, Notify. Used in the front office and by every department.",
   "p&l": "Profit and Loss statement. The monthly summary of everything the hotel earned and spent, ending in Gross Operating Profit. The single page the owner reads.",
   "commission": "The percentage an OTA takes from every booking it delivers — typically 15–25%. Comes straight off the top of the room rate.",
   "forecast": "The projected demand for future dates based on bookings already on the books, history, and local events. Drives pricing and staffing decisions.",

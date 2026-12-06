@@ -36,7 +36,8 @@
       budget: 70,
       done: [],          // completed chapter ids
       cur: null,         // { ch: chapterId, i: sceneIndex }
-      plays: 0
+      plays: 0,
+      name: ''           // learner name, printed on certificates
     };
   }
 
@@ -46,8 +47,35 @@
       if (!raw) return null;
       var s = JSON.parse(raw);
       if (typeof s.xp !== 'number' || !Array.isArray(s.done)) return null;
+      if (typeof s.name !== 'string') s.name = ''; // saves from before names
       return s;
     } catch (e) { return null; }
+  }
+
+  function learnerName() {
+    return (state.name || '').trim();
+  }
+
+  // Input row shared by both certificates: typing updates state + the
+  // printed line live, without re-rendering (keeps focus in the field).
+  function certNameRow() {
+    return '<div class="cert-name-row">' +
+      '<label for="certName">Name on certificate</label>' +
+      '<input type="text" id="certName" maxlength="60" ' +
+      'placeholder="Learner name (leave blank to print \u201cthe holder\u201d)" ' +
+      'value="' + esc(learnerName()) + '">' +
+      '</div>';
+  }
+
+  function bindCertName() {
+    var input = document.getElementById('certName');
+    if (!input) return;
+    input.addEventListener('input', function () {
+      state.name = input.value;
+      save();
+      var line = document.getElementById('certNameText');
+      if (line) line.textContent = learnerName() || 'the holder';
+    });
   }
 
   function save() {
@@ -255,7 +283,10 @@
 
     document.getElementById('resetBtn').onclick = function () {
       if (confirm('Erase all progress and start over as a new porter?')) {
-        state = freshState(); save(); renderHome();
+        var keepName = state.name; // identity isn't progress
+        state = freshState();
+        state.name = keepName;
+        save(); renderHome();
       }
     };
 
@@ -699,7 +730,8 @@
       '<div class="card cert" id="certCard">' +
       '<div class="eyebrow">Certificate of Completion</div>' +
       '<h2>' + esc(BRAND.brandName || 'Hotel Training') + '</h2>' +
-      '<p class="cert-lede">This certifies that the holder has completed the practical training and assessment in</p>' +
+      certNameRow() +
+      '<p class="cert-lede">This certifies that <b id="certNameText">' + esc(learnerName() || 'the holder') + '</b> has completed the practical training and assessment in</p>' +
       '<p class="cert-competency">' + esc(c.competency || ch.title) + '</p>' +
       '<ul class="cert-skills">' + skills + '</ul>' +
       '<p class="cert-statement">' + esc(c.statement || 'Completed all practical scenarios to standard.') + '</p>' +
@@ -717,6 +749,7 @@
       '</div>';
     document.getElementById('printCert').onclick = function () { window.print(); };
     document.getElementById('backDebrief').onclick = function () { renderScene(); };
+    bindCertName();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -727,7 +760,8 @@
       '<div class="card cert" id="certCard">' +
       '<div class="eyebrow">Certificate of Completion</div>' +
       '<h2 style="font-size:24px">' + esc(BRAND.brandName || 'Hotel Management') + '</h2>' +
-      '<p style="font-size:15px;margin-top:14px">This certifies that the holder has completed every department —</p>' +
+      certNameRow() +
+      '<p style="font-size:15px;margin-top:14px">This certifies that <b id="certNameText">' + esc(learnerName() || 'the holder') + '</b> has completed every department —</p>' +
       '<p style="font-size:16px"><b>Porter · Laundry · Housekeeping · Maintenance · Front Desk · Sales &amp; P&amp;L · Supervision</b></p>' +
       '<p style="font-size:15px">— and demonstrated the standards required of</p>' +
       '<p style="font-size:22px;font-weight:800;color:var(--navy);margin:10px 0">Professional Property Manager</p>' +
@@ -745,6 +779,7 @@
       '</div>';
     document.getElementById('printCert').onclick = function () { window.print(); };
     document.getElementById('backHome').onclick = renderHome;
+    bindCertName();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 

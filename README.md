@@ -12,7 +12,9 @@ Built for phones first: portrait layout, big touch targets, tap-to-define glossa
 
 Progress is saved automatically in the browser (`localStorage`), with a copyable progress code as backup.
 
-**Certificates:** every chapter debrief has a **View certificate** button — print it or save it as a PDF from the browser dialog (works per chapter and for the final Professional Property Manager certificate).
+**Certificates:** every chapter debrief has a **View certificate** button — type the learner's name on it, then print or save as a PDF from the browser dialog (works per chapter and for the final Professional Property Manager certificate). The name is remembered on this device and survives progress resets.
+
+**Sharing:** the page ships with social preview metadata and an `og-image.png`, so links pasted into WhatsApp, Slack, or iMessage show a proper title card.
 
 ## The career path
 
